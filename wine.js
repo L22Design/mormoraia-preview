@@ -7,9 +7,9 @@
   // Extra scroll distance inside the film. Keep the bottle and card clocks separate.
   const tourLength=4;
   const afterTour=time=>time-clamp((time-1.55)/tourLength)*tourLength;
-  const places=[['Pisa',84,124],['Livorno',74,151],['Firenze',190,115],['Siena',198,191],['San Gimignano',164,164],['TUSCANY',192,251],['La Mormoraia',165,150]];
+  const places=[['Pisa',84,124],['Livorno',74,151],['Firenze',190,115],['Siena',198,191],['San Gimignano',164,164],['TUSCANY',192,251]];
   const mapMarkup=`<div class="wine-map" role="img" aria-label="Tuscany · La Mormoraia, San Gimignano">
-    <img class="estate-logo" src="assets/site-opening-wordmark.svg" alt="Mormoraia">
+    <img class="estate-logo" src="assets/8d20d.svg" alt="Mormoraia">
     <svg class="tuscany" viewBox="0 0 327 352" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 13.642 0.031 C 20.962 -0.215 24.263 1.026 28.363 3.603 C 29.492 14.602 38.842 15.527 46.207 20.126 C 52.349 23.963 57.283 31.916 64.497 34.417 L 75.167 33.854 C 80.137 36.458 84.062 38.512 89.032 41.115 L 94.831 50.494 C 97.971 54.915 103.217 58.228 108.214 60.765 C 114.058 59.372 114.847 51.329 124.273 53.62 C 130.688 55.178 144.423 70.116 151.039 68.357 C 153.818 67.053 155.308 64.177 156.838 61.658 C 160.991 62.23 160.924 64.4 163.529 65.231 C 171.546 67.781 185.482 64.279 192.079 62.998 C 189.8 59.791 188.805 58.612 187.172 54.959 C 196.522 52.686 204.061 46.89 210.851 41.982 L 212.604 42.464 C 214.973 48.229 223.15 55.169 230.599 53.253 L 230.889 53.62 L 229.551 56.299 L 237.135 57.639 L 236.689 59.872 L 247.395 60.318 C 246.034 67.481 241.399 71.255 237.135 75.502 C 237.639 80.079 240.119 81.584 241.596 84.88 C 247.81 98.733 252.315 106.074 266.577 111.674 L 273.714 112.568 C 278.702 114.698 281.798 119.793 288.436 121.053 C 290.706 121.486 310.74 123.732 310.74 123.732 L 311.186 123.732 C 314.345 122.91 316.936 118.489 321.893 120.159 C 324.373 121.075 327.362 123.594 326.353 125.518 C 323.476 131.284 317.851 126.979 312.971 130.431 C 304.138 136.674 303.201 152.429 293.343 157.225 C 294.77 159.708 296.135 161.365 297.357 164.37 C 294.984 168.332 289.908 170.27 285.759 172.409 L 287.097 174.195 C 288.146 174.682 297.986 186.824 300.034 188.932 L 298.696 195.184 C 300.734 195.89 301.573 196.769 302.711 198.31 C 300.663 201.977 291.879 200.686 287.097 201.436 C 284.091 203.816 285.264 207.568 283.082 210.814 C 276.337 220.862 269.12 210.881 272.822 233.143 C 276.204 233.616 277.332 233.603 278.621 236.269 C 276.4 243.883 275.445 261.603 271.484 267.529 L 258.547 276.014 C 256.576 276.488 254.207 274.567 251.856 276.014 C 250.892 276.961 250.968 277.551 250.964 279.587 L 257.209 288.965 C 255.665 291.658 253.671 291.904 253.194 295.664 C 254.002 297.316 255.103 299.763 254.532 301.469 C 252.342 307.596 231.666 316.112 229.105 321.119 C 227.334 327.268 230.724 331.577 231.782 336.302 C 228.097 338.035 220.777 337.99 217.061 340.321 C 214.246 342.085 214.446 346.622 211.261 347.913 C 204.913 345.627 191.227 339.133 184.05 343.447 L 176.466 351.486 L 175.128 350.593 C 172.746 349.543 172.09 348.127 172.005 344.787 C 176.341 344.148 180.195 342.371 183.157 340.321 C 187.052 328.148 179.406 322.391 172.897 316.653 L 166.652 305.042 L 159.514 301.469 C 156.633 296.981 155.361 291.461 151.039 288.518 L 128.734 280.034 C 135.193 270.361 129.189 256.53 119.366 253.239 C 110.698 250.332 101.219 253.677 95.277 255.472 L 95.277 250.113 L 101.522 231.357 C 108.053 196.895 79.503 183.252 72.526 159.905 C 68.355 145.954 70.403 129.229 67.173 113.461 C 63.586 95.937 51.81 78.659 38.177 71.036 L 39.961 64.337 C 35.781 60.193 39.288 63.726 36.839 58.979 L 28.363 54.066 C 27.386 52.762 27.221 49.851 26.579 48.707 C 22.702 47.944 20.94 47.89 17.657 48.261 C 18.585 45.193 18.348 43.13 17.211 40.222 L 14.534 41.562 C 13.66 35.498 8.106 28.861 2.342 24.222 C -0.816 21.681 -0.78 16.871 2.449 14.424 C 7.437 10.646 11.434 5.113 13.642 0.031 Z"/></svg>
     <svg class="farm" viewBox="0 0 181 119" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 3.875 2.182 C 11.376 0.375 14.437 -0.227 18.264 0.074 C 22.091 0.375 23.928 2.182 25.459 2.182 C 26.99 2.182 27.755 0.224 30.204 2.182 C 32.654 4.14 34.95 4.743 37.399 6.249 C 39.848 7.755 40.308 8.207 42.91 10.165 C 45.512 12.122 45.206 12.725 47.655 14.231 C 55.156 16.038 59.136 20.255 64.494 10.165 C 69.852 0.074 79.343 6.249 82.404 6.249 C 85.466 6.249 96.794 6.249 105.825 6.249 C 114.857 6.249 113.326 10.165 121.439 10.165 C 129.552 10.165 142.411 8.056 147.156 6.249 C 151.902 4.442 154.198 -1.884 159.709 2.182 C 165.22 6.249 168.128 8.357 169.965 14.231 C 171.802 20.104 175.017 24.171 177.16 27.183 C 179.303 30.195 180.834 33.809 180.068 39.532 C 179.303 45.255 180.68 49.773 175.323 53.99 C 169.965 58.207 164.913 67.545 164.607 69.653 C 164.301 71.762 163.995 75.978 161.852 79.141 C 159.709 82.304 162.005 82.454 159.709 86.22 C 157.413 89.985 155.882 94.051 155.269 95.858 C 154.657 97.665 150.218 104.744 148.687 105.346 C 147.156 105.949 145.166 106.551 141.186 107.455 C 137.206 108.358 137.053 111.973 133.379 109.714 C 124.348 107.455 123.582 108.208 121.439 109.714 C 119.725 110.919 116.541 112.425 115.163 113.027 C 113.377 114.282 109.009 117.033 105.825 117.997 C 101.845 119.202 91.895 117.997 87.15 117.997 C 82.404 117.997 78.271 116.34 69.546 115.738 C 60.82 115.136 60.055 118.449 49.492 115.738 C 38.93 113.027 38.318 118.449 30.204 109.714 C 22.091 100.979 8.161 82.756 6.018 72.364 C 3.875 61.972 2.957 66.49 1.732 56.4 C 0.507 46.31 -0.717 46.159 0.507 38.478 C 1.732 30.797 -0.717 35.165 0.507 27.183 C 3.875 14.231 1.732 2.694 3.875 2.182 Z"/></svg>
     ${places.map(([name],i)=>'<div class="place p'+i+'"><b>'+name+'</b></div>').join('')}
@@ -42,12 +42,10 @@
     move(farm,cx-size/2,y+150*scale-size*.33,detail*(1-out));
     places.forEach(([,px,py],i)=>{
       const label=layer.querySelector('.p'+i);
-      const reveal=i===6?at(3.89,4.26):at(1.85+i*.055,2.28+i*.055);
-      const fade=i===4||i===6?out:at(2.84,3.54);
-      const dx=i===6?(small?-size/2:size*.56):(px-164)*scale;
-      const dy=i===6?(small?size*.41:0):0;
-      move(label,cx+dx,y+py*scale+dy,reveal*(1-fade));
-      label.style.fontSize=(small?(i>=5?16:12):(i===5?26:i===6?21:15)+zoom*3)+'px';
+      const reveal=at(1.85+i*.055,2.28+i*.055);
+      const fade=i===4?out:at(2.84,3.54);
+      move(label,cx+(px-164)*scale,y+py*scale,reveal*(1-fade));
+      label.style.fontSize=(small?(i>=5?16:12):(i===5?26:15)+zoom*3)+'px';
       label.querySelector('b').style.transform='translateY('+(105*(1-reveal-fade))+'%)';
     });
   }
@@ -244,9 +242,10 @@
     <p>The handwriting has faded. The vineyards remain.</p></header>
     <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
     <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
-    ${transcript}</div>
-    <div class="cellar-run"><div class="cellar-view">
+    ${transcript}
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
+    </div>
+    <div class="cellar-run"><div class="cellar-view">
       <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
         <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3>${mapMarkup}</div>
       <div class="art-title">The Art<br><em>of Wine</em></div>
@@ -255,11 +254,15 @@
       ${wines.map(([title,type,year,copy,url])=>`<article class="cellar-card" inert>
       <div><h4>${title}</h4><label>${type}</label></div>
       <small>${year}</small>
-      <div><p lang="it">${copy}</p><a href="https://wineclub.mormoraia.it/en/shop/vino/${url}/" aria-label="Shop ${title}">Shop now</a></div></article>`).join('')}
+      <div><p lang="it">${copy}</p><a href="https://wineclub.mormoraia.it/en/shop/vino/${url}/" aria-label="Explore ${title}">Explore</a></div></article>`).join('')}
     </div></div>`;
   section.append(mobile);
   const one=s=>mobile.querySelector(s), all=s=>Array.from(mobile.querySelectorAll(s));
-  const run=one('.cellar-run'), view=one('.cellar-view'), cover=one('.cellar-cover');
+  const run=one('.cellar-run'), view=one('.cellar-view'), opening=one('.cellar-opening');
+  // One native sticky layer for the transcript and photograph, in both directions.
+  new ResizeObserver(([entry])=>{
+    opening.style.setProperty('--opening-height',entry.contentRect.height+'px');
+  }).observe(opening);
   const movie=one('video'), screen=one('.cellar-film'), line=one('.cellar-line');
   const pen=one('.cellar-ink'), glass=one('.cellar-spin'), brush=glass.getContext('2d');
   const details=all('article'), intro=all('header strong,header p'), headlines=all('h3 span');
@@ -330,8 +333,6 @@
     if(rect.top>h*4||rect.bottom<-h){movie.pause();return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
-    const lock=Math.min(unit*1.1,Math.max(0,-rect.top));
-    one('.cellar-opening').style.transform='translate3d(0,'+lock+'px,0)';
     // Retain every completed reveal, including when reversing partway through.
     if(introProgress.some(value=>value<1)){
       const start=one('header').getBoundingClientRect().top;
@@ -348,10 +349,6 @@
     write(penProgress,pen);
     if(penProgress===1)one('.transcript').style.opacity=1;
     if(t< -1.1){movie.pause();return}
-    cover.style.visibility=t<1?'visible':'hidden';
-    // Keep the preceding transcript visible until the centered image pins.
-    const inset=Math.max(0,(h-innerWidth+48)/2);
-    cover.style.clipPath='inset('+inset+'px 0 0)';
     view.style.setProperty('--under-film',t<1?'hidden':'visible');
     const entering=step(0,1), leaving=step(1.67,2.4);
     move(screen,0,h*(1-entering));
