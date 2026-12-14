@@ -16,7 +16,7 @@
 .archive strong{display:block;margin-bottom:1.85vw}
 .harvest{filter:grayscale(1);width:48.09%;height:55.44%;object-fit:cover;left:0;top:0}
 .estate-words{width:100%;left:0;top:50%;translate:0 -50%;text-align:center;font:500 min(3.704vw,7.11svh)/1.40625 Satoshi;letter-spacing:0}
-.estate-words span{margin-inline:auto;background:linear-gradient(90deg,black var(--fill),#c7c4c0 var(--fill));background-clip:text;color:transparent;white-space:nowrap;width:max-content}
+.estate-words span{margin-inline:auto;background:linear-gradient(90deg,black var(--fill),rgba(0,0,0,0.2) var(--fill));background-clip:text;color:transparent;white-space:nowrap;width:max-content}
 .yulus{transform-origin:50% 50%;will-change:transform;left:50%;top:50%;height:min(500px,82.444svh);max-height:500px;width:auto;z-index:3;pointer-events:none}
 .wine-film{inset:0;z-index:4;overflow:hidden}
 .wine-film video{width:100%;height:100%;object-fit:cover}
