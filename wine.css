@@ -11,7 +11,9 @@
 .vintage h2{left:7.407%;top:14.22%}
 .vineyard-window{top:7.111%;right:7.407%;width:min(26.852%,51.556svh);aspect-ratio:464/436;overflow:hidden;pointer-events:none}
 .vineyard-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;will-change:transform}
-.ink{width:31.13%;left:7.407%;top:50%;translate:0 -50%}
+.record{width:31.13%;left:7.407%;top:40%}
+.record .ink{display:block;width:100%;aspect-ratio:538/154}
+.record .transcript{margin:32px 0 0 18.216%}
 .archive{width:26.85%;left:65.74%;bottom:14.22%}
 .archive strong{display:block;margin-bottom:1.85vw}
 .harvest{filter:grayscale(1);width:48.09%;height:55.44%;object-fit:cover;left:0;top:0}
@@ -57,12 +59,13 @@
  .cellar-square,.cellar-ink{display:block;width:calc(100% - 48px);margin:auto}
  .cellar-square{aspect-ratio:1;object-fit:cover}
  .cellar-bw{filter:grayscale(1)}
- .cellar-ink{aspect-ratio:1614/462;margin-block:64px}
+ .cellar-ink{aspect-ratio:1614/462;margin-block:64px 32px}
  .cellar-run{position:relative;height:calc(650svh + 100dvh)}
  .cellar-view{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
  .cellar-view>*{position:absolute;inset:0}
  .cellar-cover{background:white;z-index:4}
- .cellar-cover img{position:relative;top:50%;translate:0 -50%}
+ .cellar .transcript{margin:0 24px;padding-bottom:64px;transition:opacity .65s ease}
+ #n1688{padding-top:128px}
  .cellar-film{z-index:5;overflow:hidden;background:#27231e;display:flex;align-items:center;padding:24px;color:white}
  .cellar-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
  .cellar-film h3{position:relative}
@@ -102,4 +105,15 @@
  html.wine-fullscreen:has(.masthead.scrolled:not(.away)) .cellar-card>div:first-child{
    transform:translateY(calc(84px - 5svh))
  }
+}
+
+#n1623 img,#n1621 img{object-position:13.5% center}
+#n1761 .transcript{opacity:0;color:#798691;font:italic 400 12px/1.4 Satoshi,sans-serif;letter-spacing:.48px;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+ :is(.vintage,.cellar) h2 span{opacity:0;transform:translateX(-56px);transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .8s}
+ :is(.vintage,.cellar) h2 span+span{transform:translateX(56px);transition-delay:.12s}
+ :is(.vintage,.cellar) h2.entered span{opacity:1;transform:none}
+ .cellar-square{transition:clip-path 1.2s cubic-bezier(.65,0,.2,1);clip-path:inset(0)}
+ .cellar-bw:not(.entered){clip-path:inset(0 0 0 100%)}
+ .cellar-cover img:not(.entered){clip-path:inset(0 100% 0 0)}
 }

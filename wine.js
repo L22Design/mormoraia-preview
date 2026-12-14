@@ -2,14 +2,15 @@
   const section=document.querySelector('#n1761'), pin=section.querySelector('.wine-pin');
   const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:721px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere detto La Mormoraia, con casa per suo uso. Terre lavorative di 46 staiora, 5 staiora di vigna, terreni incolti e boschi. 50 barili di vino.”</p>';
   const scene=document.createElement('div');
   scene.className='vintage';
   scene.innerHTML=`
     <h2><span>Written</span><span>in Wine</span></h2>
     <div class="vineyard-window"><img src="assets/wine-vineyard.jpg" alt="" decoding="async"></div>
-    <canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
+    <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
     <div class="archive"><strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
-    <div>Long before our time, a handwritten record described a property belonging to Giomo Giomi.<br>Its name was La Mormoraia. Among its fields and woodland, over half a hectare was already dedicated to growing grapes.<br><br>The handwriting has faded. The vineyards remain.</div></div>
+    <div>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
     <img class="harvest" alt="" src="assets/MIGLIORI-VINI-ROSSI-ITALIANI-41.jpg">
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
     <canvas class="yulus" width="238" height="900" role="img" aria-label="Yulus"></canvas>
@@ -94,12 +95,7 @@
     // White to #E4ACAC under the full film, then #F5F4F2 with the side cards.
     const rose=filmStep(1.14,1.34);
     pin.style.background='rgb('+(255-27*rose+17*finish)+','+(255-83*rose+72*finish)+','+(255-83*rose+70*finish)+')';
-    const titleGone=filmStart;
-    const titleExit=step(.55,titleGone);
-    get('h2').querySelectorAll('span').forEach((el,i)=>{
-      const t=step(-.83+i*.1,.08+i*.1);
-      move(el,(i?1:-1)*80*(1-t),-h*.35*titleExit,t*(1-step(.78,titleGone)));
-    });
+    move(get('h2'),0,-h*Math.max(0,p-.47));
     const copyReady=.78;
     // One scroll distance for the column, with no intermediate holds.
     const archiveTravel=Math.min(1.1,Math.max(0,p-copyReady));
@@ -110,8 +106,12 @@
     // Lead the copy while retaining the centered Figma crop at rest.
     const drift=.24*(step(copyReady,copyReady+.54)-1+step(-.83,copyReady));
     get('.vineyard-window img').style.transform='translate3d(0,'+(100*drift)+'%,0) scale('+(1+2*Math.abs(drift))+')';
-    write(step(writingStart,.62));
-    move(ink,0,-h*.68*up);
+    const written=step(writingStart,.55);
+    write(written);
+    const record=get('.record');
+    get('.transcript').style.opacity=step(.55,.65);
+    const clearance=record.offsetHeight+24+h*(photoSpeed*(p-writingStart)-.6);
+    move(record,0,-Math.max(h*.68*up,clearance));
     [...get('.archive').children].forEach((el,i)=>{
       const t=step(.34+i*.14,i===0 ? .63 : copyReady);
       move(el,0,42*(1-t)-h*archiveTravel,t);
@@ -140,7 +140,7 @@
       move(el,(i?1:-1)*60*(1-t),0,t);
     });
     const text=get('.estate-words');
-    move(text,0,h*(.12*(1-filmStep(1.95,2.53))-.97*back),filmStep(1.95,2.53));
+    move(text,0,(h+text.offsetHeight)*.5*(1-filmStep(1.95,3.8))-h*.97*back,filmStep(1.95,2.53));
     [...text.children].forEach((line,i)=>line.style.setProperty('--fill',100*clamp((filmTime-2.51)*5/2.54-i)+'%'));
     stage.inert=filmTime<6.1;
     stage.style.visibility=filmTime>5.26?'visible':'hidden';
@@ -176,10 +176,11 @@
   mobile.innerHTML=`
     <header><h2><span>Written</span><span>in Wine.</span></h2>
     <strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
-    <p>Long before our time, a handwritten record described a property belonging to Giomo Giomi.<br>Its name was La Mormoraia. Among its fields and woodland,<br>over half a hectare was already dedicated to growing grapes.</p>
+    <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
     <img class="cellar-square cellar-bw" src="assets/MIGLIORI-VINI-ROSSI-ITALIANI-41.jpg" alt="">
     <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
+    ${transcript}
     <div class="cellar-run"><div class="cellar-view">
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
       <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
@@ -203,8 +204,19 @@
   const stills=[front,new Image(),new Image()];
   let lastView='', pending=0, unit=1, progress=0, snap=0, settling=0;
   movie.muted=true;
-  function paintWine(index,angle){
-    const key=index+':'+angle.toFixed(4);
+  let penProgress=0;
+  const entrance=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      target.classList.add('entered');
+      entrance.unobserve(target);
+    }
+  });
+  for(const element of [get('h2'),one('h2'),one('.cellar-bw'),one('.cellar-cover img')])
+    entrance.observe(element);
+
+  function paintWine(index,angle,solo=false){
+    const key=solo+':'+index+':'+angle.toFixed(4);
     if(key===lastView||!front.naturalWidth)return;
     lastView=key;
     brush.clearRect(0,0,438,1000);
@@ -224,7 +236,7 @@
         brush.drawImage(sheet,tile%8*219,Math.floor(tile/8)*500,219,500,0,0,438,1000);
       }
     }
-    const change=ease(clamp((angle-.33)/.34));
+    const change=solo?0:ease(clamp((angle-.33)/.34));
     paint(index,1-change);
     if(change)paint(index+1,change);
     brush.globalAlpha=1;brush.globalCompositeOperation='source-over';
@@ -243,16 +255,15 @@
     const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
     const start=one('header').getBoundingClientRect().top;
     intro.forEach((el,i)=>{
+      if(i<2)return;
       const f=quiet?1:ease(clamp((h-start-el.offsetTop-i*16)/(.32*h)));
-      move(el,i<2?(i?1:-1)*56*(1-f):0,i<2?0:24*(1-f),f);
+      move(el,0,24*(1-f),f);
     });
     const curtain=(el,f)=>el.style.clipPath='inset(0 0 '+(100-100*f)+'% 0)';
-    const bw=one('.cellar-bw');
-    curtain(bw,fromBottom(bw,.54));
-    write(fromBottom(pen,.3),pen);
+    penProgress=Math.max(penProgress,fromBottom(pen,.3));
+    write(penProgress,pen);
+    if(penProgress===1)one('.transcript').style.opacity=1;
     if(t< -1.1){movie.pause();return}
-    const vine=one('.cellar-cover img');
-    curtain(vine,quiet?1:step(-.77,-.05));
     cover.style.visibility=t<1?'visible':'hidden';
     const entering=step(.02,1), leaving=step(1.67,2.4);
     move(screen,0,h*(1-entering));
@@ -275,7 +286,8 @@
     const bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
     glass.style.height=bh+'px';
     glass.style.transform='translate(-50%,-50%) translateY('+(h*(.055*rise-.072*exit))+'px) rotate('+(quiet?0:15*lean)+'deg)';
-    if(t>=.96)paintWine(index,quiet?Math.round(angle):angle);
+    if(!quiet&&t>=.96&&t<4.13)paintWine(0,step(2.42,3.63),true);
+    else if(t>=.96)paintWine(index,quiet?Math.round(angle):angle);
     details.forEach((el,i)=>{
       const delta=i-index-angle, f=card*(1-ease(clamp(Math.abs(delta)*1.95)));
       move(el,0,quiet?0:(1-card)*20+delta*36,f);
@@ -290,7 +302,7 @@
     if(desktop.matches)return;
     if(!stills[1].src){
       for(const img of [front,original,atlas,...sheets.slice(1),...stills.slice(1)]){
-        img.addEventListener('load',()=>{lastView='';lastInk=-1;scheduleMobile()});
+        img.addEventListener('load',()=>{lastView='';lastInk=lastFrame=-1;scheduleMobile()});
       }
       stills[1].src='assets/d76cb.png';stills[2].src='assets/e5335.png';
       sheets[1].src='assets/spin-antalis.webp';sheets[2].src='assets/spin-ostrea.webp';
