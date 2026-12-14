@@ -17,17 +17,17 @@
   function tour(root,time,w,h,small){
     const at=(a,b)=>ease(clamp((time-a)/(b-a)));
     const layer=root.querySelector('.wine-map');
-    const endTime=1.55+tourLength;
-    layer.style.visibility=time>1.55&&time<endTime?'visible':'hidden';
-    if(time<=1.55||time>=endTime)return;
+    // The parent film clips the stationary mark during the curtain close.
+    const active=time>1.55 && time<tourLength+(small?2.4:2.32);
+    layer.style.visibility=active?'visible':'hidden';
+    if(!active)return;
     const appear=at(1.69,2.38), zoom=at(2.52,4.27), out=at(4.34,4.95);
-    const dim=at(1.55,2.12)*(1-at(5.23,endTime));
-    layer.style.backgroundColor='rgba(0,0,0,'+(.2*dim)+')';
+    layer.style.backgroundColor='rgba(0,0,0,'+(.2*at(1.55,2.12))+')';
     const logo=layer.querySelector('.estate-logo');
-    const revealLogo=at(4.42,4.99), hideLogo=at(5.23,endTime);
-    logo.style.opacity=revealLogo*(1-hideLogo);
-    logo.style.clipPath='inset('+(hideLogo*100)+'% 0 '+(100*(1-revealLogo))+'% 0)';
-    logo.style.translate='0 '+(12*(1-revealLogo-hideLogo))+'px';
+    const revealLogo=at(4.42,4.99);
+    logo.style.opacity=revealLogo;
+    logo.style.clipPath='inset(0 0 '+(100*(1-revealLogo))+'% 0)';
+    logo.style.translate='0 '+(12*(1-revealLogo))+'px';
     const base=small?Math.min((w-48)/327,h/455):Math.min(w/1100,h/710);
     const end=small?Math.min(w/59,h/118):Math.min(w/116,h/60);
     const scale=base*Math.pow(end/base,zoom);
@@ -281,8 +281,7 @@
       entrance.unobserve(target);
     }
   });
-  for(const element of [get('h2'),one('h2'),one('.cellar-bw'),one('.cellar-cover img')])
-    entrance.observe(element);
+  entrance.observe(get('h2'));
 
   function paintWine(index,angle,solo=false){
     const key=solo+':'+index+':'+angle.toFixed(4);
@@ -310,7 +309,27 @@
     if(change)paint(index+1,change);
     brush.globalAlpha=1;brush.globalCompositeOperation='source-over';
   }
-  const introProgress=intro.map(()=>0);
+  // Read offsets from the unpinned section, not the sticky layer's viewport box.
+  const openingItems=[one('h2'),...intro,one('.cellar-bw'),one('.cellar-cover img')];
+  let nextItem=0, furthest=-Infinity;
+  function revealOpening(h,quiet){
+    if(nextItem===openingItems.length && penProgress===1){
+      write(1,pen);
+      return;
+    }
+    const distance=h-mobile.getBoundingClientRect().top;
+    if(!quiet && distance<=furthest){write(penProgress,pen);return}
+    furthest=distance;
+    while(nextItem<openingItems.length){
+      const item=openingItems[nextItem];
+      if(!quiet && distance<item.offsetTop+Math.min(h*.12,72))break;
+      item.classList.add('entered');
+      nextItem++;
+    }
+    penProgress=quiet?1:Math.max(penProgress,ease(clamp((distance-pen.offsetTop-h*.08)/(h*.29))));
+    write(penProgress,pen);
+    if(penProgress===1)one('.transcript').style.opacity=1;
+  }
   let smoothTour=null,lastTourTime=0;
   function mobileFrame(){
     pending=0;
@@ -332,22 +351,8 @@
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
     if(rect.top>h*4||rect.bottom<-h){movie.pause();return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
-    const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
-    // Retain every completed reveal, including when reversing partway through.
-    if(introProgress.some(value=>value<1)){
-      const start=one('header').getBoundingClientRect().top;
-      intro.forEach((el,i)=>{
-        const f=quiet?1:ease(clamp((h-start-el.offsetTop-(i+2)*16)/(.32*h)));
-        if(f>introProgress[i]||!el.style.transform){
-          introProgress[i]=f;
-          move(el,0,24*(1-f),f);
-        }
-      });
-    }
+    revealOpening(h,quiet);
     const curtain=(el,f)=>el.style.clipPath='inset(0 0 '+(100-100*f)+'% 0)';
-    if(penProgress<1)penProgress=Math.max(penProgress,fromBottom(pen,.3));
-    write(penProgress,pen);
-    if(penProgress===1)one('.transcript').style.opacity=1;
     if(t< -1.1){movie.pause();return}
     view.style.setProperty('--under-film',t<1?'hidden':'visible');
     const entering=step(0,1), leaving=step(1.67,2.4);

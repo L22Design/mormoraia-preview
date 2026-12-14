@@ -5,6 +5,7 @@
   const roomAnchors = roomSequence ? [...roomSequence.querySelectorAll(':scope > .room-position')] : [];
   const desktopRooms = matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
   const nativeHubScroll = document.documentElement.matches('.experiences-v2,.offers-hub');
+  const home = !!document.querySelector('[data-name="wine-shop"]#n1761');
   const roomWheelThreshold = 32;
   const roomWheelQuiet = 180;
   let frame = 0, target = 0, lastPosition = 0, lastTime = 0;
@@ -88,7 +89,10 @@
     if (Math.abs(scrollY - lastPosition) > 2) { stop(); return; }
     const elapsed = Math.max(1, now - lastTime);
     const remaining = target - scrollY;
-    const move = remaining * (1 - Math.exp(-elapsed / 90));
+    const eased = remaining * (1 - Math.exp(-elapsed / 90));
+    // Bound velocity independently of the wheel event frequency and refresh rate.
+    const limit = innerHeight * 1.35 * Math.min(elapsed, 32) / 1000;
+    const move = home ? Math.sign(eased) * Math.min(Math.abs(eased), limit) : eased;
     const done = Math.abs(remaining) <= 1;
     window.scrollTo({top: done ? target : scrollY + Math.sign(move) * Math.max(1, Math.abs(move)), behavior:'instant'});
     lastPosition = scrollY;
@@ -145,7 +149,7 @@
       return;
     }
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const gain = event.deltaMode === 2 ? 1 : 1.4;
+    const gain = home || event.deltaMode === 2 ? 1 : 1.4;
     const distance = dy * unit * gain;
     const now = performance.now();
     const canSnapRooms = roomSequence && desktopRooms.matches;
@@ -191,7 +195,10 @@
     }
     if (!frame || Math.abs(scrollY - lastPosition) > 2 || Math.sign(target - scrollY) !== Math.sign(dy)) target = scrollY;
     event.preventDefault();
-    moveTo(target + distance);
+    // Discard excess momentum instead of replaying it after the gesture ends.
+    const ahead = innerHeight * .32;
+    const requested = target + distance;
+    moveTo(home ? Math.max(scrollY-ahead, Math.min(scrollY+ahead, requested)) : requested);
   }, {passive:false});
   for (const event of ['pointerdown','pagehide','hashchange','blur']) window.addEventListener(event, stop);
   preference.addEventListener('change', stop);

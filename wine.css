@@ -118,6 +118,10 @@
  :is(.vintage,.cellar) h2 span{opacity:0;transform:translateX(-56px);transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .8s}
  :is(.vintage,.cellar) h2 span+span{transform:translateX(56px);transition-delay:.12s}
  :is(.vintage,.cellar) h2.entered span{opacity:1;transform:none}
+ .cellar header :is(strong,p){opacity:0;transform:translateY(24px);transition:opacity .72s ease,transform .92s cubic-bezier(.22,1,.36,1)}
+ .cellar header :is(strong,p).entered{opacity:1;transform:none}
+ .cellar header p{transition-delay:.09s}
+ .cellar header p+p{transition-delay:.18s}
  .cellar-square{transition:clip-path 1.2s cubic-bezier(.65,0,.2,1);clip-path:inset(0)}
  .cellar-bw:not(.entered){clip-path:inset(0 0 0 100%)}
  .cellar-cover img:not(.entered){clip-path:inset(0 100% 0 0)}
