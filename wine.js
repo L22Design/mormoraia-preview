@@ -237,6 +237,7 @@
     unit=(rect.height-h)/6.5;
     progress=-rect.top/unit;
     const t=progress, quiet=reducedMotion.matches;
+    document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
     if(rect.top>h*4||rect.bottom<-h){movie.pause();return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
@@ -361,7 +362,7 @@
       cards.forEach(c=>{c.style.translate='';c.style.opacity=''});
       delete pin.wineAngle;pin.refreshBottles();initMobile();return;
     }
-    movie.pause();
+    document.documentElement.classList.remove("wine-fullscreen");movie.pause();
     name.textContent='YULUS';
     purchase.href='https://wineclub.mormoraia.it/en/shop/vino/yulus-syrah-rosso-toscana/';
     variety.textContent='Toscana Syrah';
