@@ -244,7 +244,8 @@
       <p class="cellar-line"></p>
       <canvas class="cellar-spin" width="438" height="1000" aria-hidden="true"></canvas>
       ${wines.map(([title,type,year,copy,url])=>`<article class="cellar-card" inert>
-      <div><h4>${title}<small>${year}</small></h4><label>${type}</label></div>
+      <div><h4>${title}</h4><label>${type}</label></div>
+      <small>${year}</small>
       <div><p lang="it">${copy}</p><a href="https://wineclub.mormoraia.it/en/shop/vino/${url}/" aria-label="Shop ${title}">Shop now</a></div></article>`).join('')}
     </div></div>`;
   section.append(mobile);
@@ -358,7 +359,7 @@
     const lean=step(2.42,2.94)*(1-exit);
     const bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
     glass.style.height=bh+'px';
-    glass.style.transform='translate(-50%,-50%) translateY('+(h*(.055*rise-.072*exit))+'px) rotate('+(quiet?0:15*lean)+'deg)';
+    glass.style.transform='translate(-50%,-50%) translateY('+(h*(.055*rise-.073*exit))+'px) rotate('+(quiet?0:15*lean)+'deg)';
     if(!quiet&&t>=.96&&t<4.13)paintWine(0,step(2.42,3.63),true);
     else if(t>=.96)paintWine(index,quiet?Math.round(angle):angle);
     details.forEach((el,i)=>{

@@ -78,7 +78,7 @@
  .cellar-view .cellar-spin{inset:50% auto auto 50%;width:auto;height:100%;pointer-events:none;z-index:2}
  .cellar-card{padding:8.53svh 24px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
  .cellar-card h4{display:flex;justify-content:space-between;align-items:flex-start}
- .cellar-card small{padding-top:4.4svh;font:400 16px/1.4 Satoshi}
+ .cellar-card small{position:absolute;right:32px;top:48.2%;translate:0 -50%;width:min(111px,29.6vw);text-align:right;font:400 16px/1.4 Satoshi;letter-spacing:.04em}
  .cellar-card label{display:block;font:400 12px/1.4 Satoshi;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
  .cellar-card a{display:grid;place-items:center;margin-top:24px;height:48px;color:black;border:1px solid;text-decoration:none;letter-spacing:.08em}
  .cellar-card:not([inert]) a{pointer-events:auto}
