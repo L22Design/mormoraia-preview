@@ -2,13 +2,14 @@
   const section=document.querySelector('#n1761'), pin=section.querySelector('.wine-pin');
   const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:721px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere detto La Mormoraia, con casa per suo uso. Terre lavorative di 46 staiora, 5 staiora di vigna, terreni incolti e boschi. 50 barili di vino.”</p>';
+  const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere<br class="trans-mobile"> detto La Mormoraia,<br class="trans-wide"> con casa per suo uso.<br class="trans-mobile"> Terre lavorative di 46 staiora, 5 staiora di vigna,<br> terreni incolti e boschi. 50 barili di vino.”</p>';
 
   // Extra scroll distance inside the film. Keep the bottle and card clocks separate.
-  const tourLength=3.2;
+  const tourLength=4;
   const afterTour=time=>time-clamp((time-1.55)/tourLength)*tourLength;
   const places=[['Pisa',84,124],['Livorno',74,151],['Firenze',190,115],['Siena',198,191],['San Gimignano',164,164],['TUSCANY',192,251],['La Mormoraia',165,150]];
   const mapMarkup=`<div class="wine-map" role="img" aria-label="Tuscany · La Mormoraia, San Gimignano">
+    <img class="estate-logo" src="assets/site-opening-wordmark.svg" alt="Mormoraia">
     <svg class="tuscany" viewBox="0 0 327 352" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 13.642 0.031 C 20.962 -0.215 24.263 1.026 28.363 3.603 C 29.492 14.602 38.842 15.527 46.207 20.126 C 52.349 23.963 57.283 31.916 64.497 34.417 L 75.167 33.854 C 80.137 36.458 84.062 38.512 89.032 41.115 L 94.831 50.494 C 97.971 54.915 103.217 58.228 108.214 60.765 C 114.058 59.372 114.847 51.329 124.273 53.62 C 130.688 55.178 144.423 70.116 151.039 68.357 C 153.818 67.053 155.308 64.177 156.838 61.658 C 160.991 62.23 160.924 64.4 163.529 65.231 C 171.546 67.781 185.482 64.279 192.079 62.998 C 189.8 59.791 188.805 58.612 187.172 54.959 C 196.522 52.686 204.061 46.89 210.851 41.982 L 212.604 42.464 C 214.973 48.229 223.15 55.169 230.599 53.253 L 230.889 53.62 L 229.551 56.299 L 237.135 57.639 L 236.689 59.872 L 247.395 60.318 C 246.034 67.481 241.399 71.255 237.135 75.502 C 237.639 80.079 240.119 81.584 241.596 84.88 C 247.81 98.733 252.315 106.074 266.577 111.674 L 273.714 112.568 C 278.702 114.698 281.798 119.793 288.436 121.053 C 290.706 121.486 310.74 123.732 310.74 123.732 L 311.186 123.732 C 314.345 122.91 316.936 118.489 321.893 120.159 C 324.373 121.075 327.362 123.594 326.353 125.518 C 323.476 131.284 317.851 126.979 312.971 130.431 C 304.138 136.674 303.201 152.429 293.343 157.225 C 294.77 159.708 296.135 161.365 297.357 164.37 C 294.984 168.332 289.908 170.27 285.759 172.409 L 287.097 174.195 C 288.146 174.682 297.986 186.824 300.034 188.932 L 298.696 195.184 C 300.734 195.89 301.573 196.769 302.711 198.31 C 300.663 201.977 291.879 200.686 287.097 201.436 C 284.091 203.816 285.264 207.568 283.082 210.814 C 276.337 220.862 269.12 210.881 272.822 233.143 C 276.204 233.616 277.332 233.603 278.621 236.269 C 276.4 243.883 275.445 261.603 271.484 267.529 L 258.547 276.014 C 256.576 276.488 254.207 274.567 251.856 276.014 C 250.892 276.961 250.968 277.551 250.964 279.587 L 257.209 288.965 C 255.665 291.658 253.671 291.904 253.194 295.664 C 254.002 297.316 255.103 299.763 254.532 301.469 C 252.342 307.596 231.666 316.112 229.105 321.119 C 227.334 327.268 230.724 331.577 231.782 336.302 C 228.097 338.035 220.777 337.99 217.061 340.321 C 214.246 342.085 214.446 346.622 211.261 347.913 C 204.913 345.627 191.227 339.133 184.05 343.447 L 176.466 351.486 L 175.128 350.593 C 172.746 349.543 172.09 348.127 172.005 344.787 C 176.341 344.148 180.195 342.371 183.157 340.321 C 187.052 328.148 179.406 322.391 172.897 316.653 L 166.652 305.042 L 159.514 301.469 C 156.633 296.981 155.361 291.461 151.039 288.518 L 128.734 280.034 C 135.193 270.361 129.189 256.53 119.366 253.239 C 110.698 250.332 101.219 253.677 95.277 255.472 L 95.277 250.113 L 101.522 231.357 C 108.053 196.895 79.503 183.252 72.526 159.905 C 68.355 145.954 70.403 129.229 67.173 113.461 C 63.586 95.937 51.81 78.659 38.177 71.036 L 39.961 64.337 C 35.781 60.193 39.288 63.726 36.839 58.979 L 28.363 54.066 C 27.386 52.762 27.221 49.851 26.579 48.707 C 22.702 47.944 20.94 47.89 17.657 48.261 C 18.585 45.193 18.348 43.13 17.211 40.222 L 14.534 41.562 C 13.66 35.498 8.106 28.861 2.342 24.222 C -0.816 21.681 -0.78 16.871 2.449 14.424 C 7.437 10.646 11.434 5.113 13.642 0.031 Z"/></svg>
     <svg class="farm" viewBox="0 0 181 119" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 3.875 2.182 C 11.376 0.375 14.437 -0.227 18.264 0.074 C 22.091 0.375 23.928 2.182 25.459 2.182 C 26.99 2.182 27.755 0.224 30.204 2.182 C 32.654 4.14 34.95 4.743 37.399 6.249 C 39.848 7.755 40.308 8.207 42.91 10.165 C 45.512 12.122 45.206 12.725 47.655 14.231 C 55.156 16.038 59.136 20.255 64.494 10.165 C 69.852 0.074 79.343 6.249 82.404 6.249 C 85.466 6.249 96.794 6.249 105.825 6.249 C 114.857 6.249 113.326 10.165 121.439 10.165 C 129.552 10.165 142.411 8.056 147.156 6.249 C 151.902 4.442 154.198 -1.884 159.709 2.182 C 165.22 6.249 168.128 8.357 169.965 14.231 C 171.802 20.104 175.017 24.171 177.16 27.183 C 179.303 30.195 180.834 33.809 180.068 39.532 C 179.303 45.255 180.68 49.773 175.323 53.99 C 169.965 58.207 164.913 67.545 164.607 69.653 C 164.301 71.762 163.995 75.978 161.852 79.141 C 159.709 82.304 162.005 82.454 159.709 86.22 C 157.413 89.985 155.882 94.051 155.269 95.858 C 154.657 97.665 150.218 104.744 148.687 105.346 C 147.156 105.949 145.166 106.551 141.186 107.455 C 137.206 108.358 137.053 111.973 133.379 109.714 C 124.348 107.455 123.582 108.208 121.439 109.714 C 119.725 110.919 116.541 112.425 115.163 113.027 C 113.377 114.282 109.009 117.033 105.825 117.997 C 101.845 119.202 91.895 117.997 87.15 117.997 C 82.404 117.997 78.271 116.34 69.546 115.738 C 60.82 115.136 60.055 118.449 49.492 115.738 C 38.93 113.027 38.318 118.449 30.204 109.714 C 22.091 100.979 8.161 82.756 6.018 72.364 C 3.875 61.972 2.957 66.49 1.732 56.4 C 0.507 46.31 -0.717 46.159 0.507 38.478 C 1.732 30.797 -0.717 35.165 0.507 27.183 C 3.875 14.231 1.732 2.694 3.875 2.182 Z"/></svg>
     ${places.map(([name],i)=>'<div class="place p'+i+'"><b>'+name+'</b></div>').join('')}
@@ -16,9 +17,17 @@
   function tour(root,time,w,h,small){
     const at=(a,b)=>ease(clamp((time-a)/(b-a)));
     const layer=root.querySelector('.wine-map');
-    layer.style.visibility=time>1.55&&time<4.75?'visible':'hidden';
-    if(time<=1.55||time>=4.75)return;
-    const appear=at(1.69,2.38), zoom=at(2.52,4.27), out=at(4.44,4.75);
+    const endTime=1.55+tourLength;
+    layer.style.visibility=time>1.55&&time<endTime?'visible':'hidden';
+    if(time<=1.55||time>=endTime)return;
+    const appear=at(1.69,2.38), zoom=at(2.52,4.27), out=at(4.34,4.95);
+    const dim=at(1.55,2.12)*(1-at(5.23,endTime));
+    layer.style.backgroundColor='rgba(0,0,0,'+(.2*dim)+')';
+    const logo=layer.querySelector('.estate-logo');
+    const revealLogo=at(4.42,4.99), hideLogo=at(5.23,endTime);
+    logo.style.opacity=revealLogo*(1-hideLogo);
+    logo.style.clipPath='inset('+(hideLogo*100)+'% 0 '+(100*(1-revealLogo))+'% 0)';
+    logo.style.translate='0 '+(12*(1-revealLogo-hideLogo))+'px';
     const base=small?Math.min((w-48)/327,h/455):Math.min(w/1100,h/710);
     const end=small?Math.min(w/59,h/118):Math.min(w/116,h/60);
     const scale=base*Math.pow(end/base,zoom);
@@ -42,8 +51,8 @@
       label.querySelector('b').style.transform='translateY('+(105*(1-reveal-fade))+'%)';
     });
   }
-  function filmTitle(el,i,enter,raw,h){
-    const leave=ease(clamp((raw-1.55-i*.075)/.6));
+  function filmTitle(el,enter,raw,h){
+    const leave=ease(clamp((raw-1.55)/.6));
     el.style.clipPath='inset(0 0 '+(100*(1-enter))+'% 0)';
     move(el,0,44*(1-enter)-h*.85*leave,enter*(1-leave));
   }
@@ -186,7 +195,7 @@
     if(filmTime>-.62&&filmTime<2.33){if(video.paused)video.play().catch(()=>{})}else if(!video.paused)video.pause();
     get('h3').querySelectorAll('span').forEach((el,i)=>{
       const t=filmStep(1.03+i*.08,1.38+i*.08);
-      filmTitle(el,i,t,rawFilm,h);
+      filmTitle(el,t,rawFilm,h);
     });
     const text=get('.estate-words');
     const ascentText=filmStep(2.36,3.9);
@@ -253,7 +262,7 @@
   const run=one('.cellar-run'), view=one('.cellar-view'), cover=one('.cellar-cover');
   const movie=one('video'), screen=one('.cellar-film'), line=one('.cellar-line');
   const pen=one('.cellar-ink'), glass=one('.cellar-spin'), brush=glass.getContext('2d');
-  const details=all('article'), intro=all('h2 span,header strong,header p'), headlines=all('h3 span');
+  const details=all('article'), intro=all('header strong,header p'), headlines=all('h3 span');
   const words=get('.estate-words').textContent.trim().split(/\s+/).map(word=>{
     const span=document.createElement('span');span.textContent=word;line.append(span,' ');return span;
   });
@@ -298,6 +307,7 @@
     if(change)paint(index+1,change);
     brush.globalAlpha=1;brush.globalCompositeOperation='source-over';
   }
+  const introProgress=intro.map(()=>0);
   let smoothTour=null,lastTourTime=0;
   function mobileFrame(){
     pending=0;
@@ -308,7 +318,7 @@
     const native=-rect.top/unit, now=performance.now();
     // Ease just the map, preserving native scroll and exact snap destinations.
     let raw=native;
-    if(native>1.46&&native<4.96&&!reducedMotion.matches&&smoothTour!==null&&Math.abs(native-smoothTour)<1.2){
+    if(native>1.46&&native<1.75+tourLength&&!reducedMotion.matches&&smoothTour!==null&&Math.abs(native-smoothTour)<1.2){
       raw=smoothTour+(native-smoothTour)*(1-Math.exp(-Math.min(50,now-lastTourTime)/110));
       if(Math.abs(raw-native)>.0005)scheduleMobile();else raw=native;
     }
@@ -322,14 +332,19 @@
     const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
     const lock=Math.min(unit*1.1,Math.max(0,-rect.top));
     one('.cellar-opening').style.transform='translate3d(0,'+lock+'px,0)';
-    const start=one('header').getBoundingClientRect().top;
-    intro.forEach((el,i)=>{
-      if(i<2)return;
-      const f=quiet?1:ease(clamp((h-start-el.offsetTop-i*16)/(.32*h)));
-      move(el,0,24*(1-f),f);
-    });
+    // Retain every completed reveal, including when reversing partway through.
+    if(introProgress.some(value=>value<1)){
+      const start=one('header').getBoundingClientRect().top;
+      intro.forEach((el,i)=>{
+        const f=quiet?1:ease(clamp((h-start-el.offsetTop-(i+2)*16)/(.32*h)));
+        if(f>introProgress[i]||!el.style.transform){
+          introProgress[i]=f;
+          move(el,0,24*(1-f),f);
+        }
+      });
+    }
     const curtain=(el,f)=>el.style.clipPath='inset(0 0 '+(100-100*f)+'% 0)';
-    penProgress=Math.max(penProgress,fromBottom(pen,.3));
+    if(penProgress<1)penProgress=Math.max(penProgress,fromBottom(pen,.3));
     write(penProgress,pen);
     if(penProgress===1)one('.transcript').style.opacity=1;
     if(t< -1.1){movie.pause();return}
@@ -345,7 +360,7 @@
     if(t>-.5&&t<2.4&&!quiet){if(movie.paused)movie.play().catch(()=>{})}else movie.pause();
     headlines.forEach((el,i)=>{
       const f=step(.89+.11*i,1.29+.11*i);
-      filmTitle(el,i,f,raw,h);
+      filmTitle(el,f,raw,h);
     });
     const rise=step(2.5,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
     const lineTop=Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
@@ -391,6 +406,7 @@
     cancelAnimationFrame(snap);
     clearTimeout(settling);
     const start=scrollY, distance=run.getBoundingClientRect().top+(4.5+i+tourLength)*unit;
+    snap=0;
     if(Math.abs(distance)<1)return;
     const began=performance.now();
     function glide(now){
@@ -400,25 +416,35 @@
     }
     snap=requestAnimationFrame(glide);
   }
-  function changeWine(direction){
-    if(desktop.matches||progress<4.42||progress>6.54)return false;
+  function changeWine(direction,from=progress){
+    if(desktop.matches||from<4.13||from>6.54)return false;
     if(snap)return true;
-    const next=Math.round(progress-4.5)+direction;
+    const next=Math.round(from-4.5)+direction;
     if(next<0||next>2)return false;
     goToWine(next);return true;
   }
   let touch=null, wheelStamp=0;
   view.addEventListener('touchstart',e=>{
-    touch=e.touches.length===1?{y:e.touches[0].clientY,x:e.touches[0].clientX,used:false}:null;
+    clearTimeout(settling);
+    const start=e.touches[0];
+    const from=afterTour(-run.getBoundingClientRect().top/unit);
+    touch=e.touches.length===1&&from>=4.13&&from<=6.54
+      ?{y:start.clientY,x:start.clientX,from,used:false}:null;
   },{passive:true});
   view.addEventListener('touchmove',e=>{
-    if(!touch||e.touches.length!==1||!e.cancelable)return;
+    if(!touch||e.touches.length!==1)return;
+    if(touch.used){if(e.cancelable)e.preventDefault();return}
     const dy=touch.y-e.touches[0].clientY;
-    if(touch.used){e.preventDefault();return}
-    if(Math.abs(dy)<5||Math.abs(dy)<Math.abs(touch.x-e.touches[0].clientX))return;
-    if(changeWine(Math.sign(dy))){touch.used=true;e.preventDefault()}
-    else touch=null;
+    if(!dy||Math.abs(dy)<Math.abs(touch.x-e.touches[0].clientX))return;
+    const dir=Math.sign(dy), index=Math.round(touch.from-4.5);
+    // Leave the first and last cards in the native scroll direction.
+    if(index+dir<0||index+dir>2){touch=null;return}
+    if(e.cancelable)e.preventDefault();
+    if(Math.abs(dy)>=4)touch.used=changeWine(dir,touch.from);
   },{passive:false});
+  for(const type of ['touchend','touchcancel']){
+    view.addEventListener(type,()=>{touch=null},{passive:true});
+  }
   view.addEventListener('wheel',e=>{
     if(e.ctrlKey||!e.deltaY||!e.cancelable)return;
     const now=performance.now();
@@ -428,7 +454,7 @@
   },{passive:false});
   addEventListener('scroll',()=>{
     scheduleMobile();
-    if(desktop.matches||snap)return;
+    if(desktop.matches||snap||touch)return;
     clearTimeout(settling);
     settling=setTimeout(()=>{
       if(!desktop.matches&&!snap&&progress>=4.37&&progress<6.5)

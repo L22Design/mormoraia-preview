@@ -1,6 +1,6 @@
 .vintage{display:none}
 @media(min-width:721px){
-#n1761{height:1253svh;background:var(--chalk,#f5f4f2);opacity:1;transform:none;transition:none}
+#n1761{height:1333svh;background:var(--chalk,#f5f4f2);opacity:1;transform:none;transition:none}
 #n1761>:not(.vintage,.wine-pin){display:none}
 #n1761 .wine-pin{position:sticky;top:0;height:100svh;overflow:hidden;--u:min(.05787037vw,.111111svh)}
 .vintage{display:block;position:absolute;inset:0;color:black;font:400 clamp(14px,.926vw,20px)/1.4 Satoshi;letter-spacing:.04em}
@@ -60,7 +60,7 @@
  .cellar-square{aspect-ratio:1;object-fit:cover}
  .cellar-bw{filter:grayscale(1)}
  .cellar-ink{aspect-ratio:1614/462;margin-block:64px 32px}
- .cellar-run{position:relative;height:calc(970svh + 100dvh)}
+ .cellar-run{position:relative;height:calc(1050svh + 100dvh)}
  .cellar-view{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
  .cellar-view>*{position:absolute;inset:0}
  .cellar-cover{background:white;z-index:4}
@@ -112,7 +112,7 @@
 }
 
 #n1623 img,#n1621 img{object-position:center;filter:saturate(1.62)}
-#n1761 .transcript{opacity:0;color:#798691;font:italic 400 12px/1.4 Satoshi,sans-serif;letter-spacing:.48px;text-align:left}
+#n1761 .transcript{opacity:0;color:#798691;font:italic 400 12px/1.4 Satoshi,sans-serif;letter-spacing:.48px;text-align:right}
 @media(prefers-reduced-motion:no-preference){
  :is(.vintage,.cellar) h2 span{opacity:0;transform:translateX(-56px);transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .8s}
  :is(.vintage,.cellar) h2 span+span{transform:translateX(56px);transition-delay:.12s}
@@ -154,9 +154,19 @@
  .wine-stage .layout237{align-items:center}
  .wine-stage .layout135{font-size:calc(48 * var(--u))}
  .wine-stage .layout238{font-size:max(10px,calc(12 * var(--u)));width:calc(210 * var(--u))}
- .wine-stage .layout239{position:absolute;top:calc(565 * var(--u));width:calc(327 * var(--u));font-size:calc(16 * var(--u));line-height:1.4}
- .wine-stage .ds-button{position:absolute;bottom:0}
+ .wine-stage .layout239{position:relative;margin:0;width:calc(327 * var(--u));font-size:calc(16 * var(--u));line-height:1.4}
+ .wine-stage .layout237{height:calc(565 * var(--u));flex:none}
+ .wine-stage .ds-button{position:relative;margin-top:min(48px,calc(48 * var(--u)))}
  #n1761 .wine-stage .bottle-view{height:calc(400 * var(--u));width:calc(175.2 * var(--u));top:calc(133 * var(--u));right:calc(100 * var(--u))}
  .wine-stage>div::after{position:absolute;left:calc(284 * var(--u));top:calc(323 * var(--u));content:"2024";font:400 calc(16 * var(--u))/1.25 Satoshi;letter-spacing:.04em}
  #n1205::after{content:"2020"}
+}
+
+.wine-map .estate-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:auto;filter:brightness(0) invert(1);opacity:0}
+.record .trans-mobile,.cellar .trans-wide{display:none}
+@media(max-width:720px){
+ .wine-map .estate-logo{width:180px}
+}
+@media(min-width:721px) and (max-width:1640px), (max-width:364px){
+ #n1761 .transcript br{display:none}
 }
