@@ -11,7 +11,8 @@
     <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
     <div class="archive"><strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
     <div>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
-    <img class="harvest" alt="" src="assets/MIGLIORI-VINI-ROSSI-ITALIANI-41.jpg">
+    <img class="harvest" alt="" src="assets/wine-16-desktop.webp">
+    <div class="art-title">The Art <em>of Wine</em></div>
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
     <canvas class="yulus" width="238" height="900" role="img" aria-label="Yulus"></canvas>
     <div class="wine-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
@@ -95,7 +96,7 @@
     // White to #E4ACAC under the full film, then #F5F4F2 with the side cards.
     const rose=filmStep(1.14,1.34);
     pin.style.background='rgb('+(255-27*rose+17*finish)+','+(255-83*rose+72*finish)+','+(255-83*rose+70*finish)+')';
-    move(get('h2'),0,-h*Math.max(0,p-.47));
+    move(get('h2'),0,-h*Math.max(0,p-.36));
     const copyReady=.78;
     // One scroll distance for the column, with no intermediate holds.
     const archiveTravel=Math.min(1.1,Math.max(0,p-copyReady));
@@ -110,7 +111,7 @@
     write(written);
     const record=get('.record');
     get('.transcript').style.opacity=step(.55,.65);
-    const clearance=record.offsetHeight+24+h*(photoSpeed*(p-writingStart)-.6);
+    const clearance=record.offsetHeight+(w>1024?97:24)+h*(photoSpeed*(p-writingStart)-.6);
     move(record,0,-Math.max(h*.68*up,clearance));
     [...get('.archive').children].forEach((el,i)=>{
       const t=step(.34+i*.14,i===0 ? .63 : copyReady);
@@ -122,7 +123,7 @@
     // Lock the pivot until the final card alignment. Axial spin follows the film.
     spin(filmStep(2.34,5.07));
     const x=92*u*finish;
-    const y=h*.576*(1-step(-.17,.35))+96*u*finish;
+    const y=h*.576*(1-step(-.24,w>1024?.70:.35))+96*u*finish;
     const baseHeight=Math.min(w<=1024?w*.45:500,h*.82444);
     const scale=1+(Math.min(500,500*u)/baseHeight-1)*shrink;
     bottle.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotate('+(22*tilt*(1-back))+'deg) scale('+scale+')';
@@ -140,7 +141,9 @@
       move(el,(i?1:-1)*60*(1-t),0,t);
     });
     const text=get('.estate-words');
-    move(text,0,(h+text.offsetHeight)*.5*(1-filmStep(1.95,3.8))-h*.97*back,filmStep(1.95,2.53));
+    const ascentText=filmStep(2.36,3.9);
+    move(get('.art-title'),0,-h*ascentText,filmStep(1.8,2.28)*(1-back));
+    move(text,0,(h+text.offsetHeight)*.5*(1-ascentText)-h*.97*back,ascentText>0?1:0);
     [...text.children].forEach((line,i)=>line.style.setProperty('--fill',100*clamp((filmTime-2.51)*5/2.54-i)+'%'));
     stage.inert=filmTime<6.1;
     stage.style.visibility=filmTime>5.26?'visible':'hidden';
@@ -154,7 +157,7 @@
   }
   function tick(now){
     raf=0;
-    p+=(target-p)*(1-Math.exp(-Math.min(80,now-previous)/83));
+    p+=(target-p)*(1-Math.exp(-Math.min(80,now-previous)/(innerWidth>1024&&p<.8?145:83)));
     previous=now;
     if(Math.abs(target-p)<.0005)p=target;
     render();
@@ -178,13 +181,14 @@
     <strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
     <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
-    <img class="cellar-square cellar-bw" src="assets/MIGLIORI-VINI-ROSSI-ITALIANI-41.jpg" alt="">
+    <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
     <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
     ${transcript}
     <div class="cellar-run"><div class="cellar-view">
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
       <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
         <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3></div>
+      <div class="art-title">The Art of Wine</div>
       <p class="cellar-line"></p>
       <canvas class="cellar-spin" width="438" height="1000" aria-hidden="true"></canvas>
       ${wines.map(([title,type,year,copy,url])=>`<article class="cellar-card" inert>
@@ -265,7 +269,10 @@
     if(penProgress===1)one('.transcript').style.opacity=1;
     if(t< -1.1){movie.pause();return}
     cover.style.visibility=t<1?'visible':'hidden';
-    const entering=step(.02,1), leaving=step(1.67,2.4);
+    // Keep the preceding transcript visible until the centered image pins.
+    const inset=Math.max(0,(h-innerWidth+48)/2);
+    view.style.clipPath=t<1?'inset('+Math.max(0,inset-Math.max(0,-rect.top))+'px 0 0)':'none';
+    const entering=step(0,1), leaving=step(1.67,2.4);
     move(screen,0,h*(1-entering));
     curtain(screen,1-leaving);
     screen.style.visibility=t>0&&t<2.4?'visible':'hidden';
@@ -274,8 +281,9 @@
       const f=step(.89+.11*i,1.29+.11*i);
       move(el,(i?1:-1)*45*(1-f),0,f);
     });
-    const rise=step(2.42,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
+    const rise=step(2.5,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
     const lineTop=Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
+    move(one('.art-title'),0,-h*rise,step(1.85,2.38)*(1-exit));
     move(line,0,h*(1-rise)+lineTop*rise-(lineTop+line.offsetHeight+12)*exit, rise>0?1:0);
     const lit=clamp((t-2.52)/1.1)*words.length;
     words.forEach((word,i)=>word.style.setProperty('--lit',100*clamp(lit-i)+'%'));
