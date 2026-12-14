@@ -309,27 +309,60 @@
     if(change)paint(index+1,change);
     brush.globalAlpha=1;brush.globalCompositeOperation='source-over';
   }
-  // Read offsets from the unpinned section, not the sticky layer's viewport box.
-  const openingItems=[one('h2'),...intro,one('.cellar-bw'),one('.cellar-cover img')];
-  let nextItem=0, furthest=-Infinity;
-  function revealOpening(h,quiet){
-    if(nextItem===openingItems.length && penProgress===1){
-      write(1,pen);
-      return;
-    }
-    const distance=h-mobile.getBoundingClientRect().top;
-    if(!quiet && distance<=furthest){write(penProgress,pen);return}
-    furthest=distance;
-    while(nextItem<openingItems.length){
-      const item=openingItems[nextItem];
-      if(!quiet && distance<item.offsetTop+Math.min(h*.12,72))break;
-      item.classList.add('entered');
-      nextItem++;
-    }
-    penProgress=quiet?1:Math.max(penProgress,ease(clamp((distance-pen.offsetTop-h*.08)/(h*.29))));
-    write(penProgress,pen);
-    if(penProgress===1)one('.transcript').style.opacity=1;
+  // Wait for the opening curtain to clear before consuming any one-shot cues.
+  let openingReady=false;
+  function enableOpening(){
+    const curtain=document.querySelector('.site-opening');
+    if(curtain?.isConnected && curtain.getAnimations().length){
+      Promise.allSettled(curtain.getAnimations().map(a=>a.finished)).then(startOpening);
+    }else startOpening();
   }
+  function startOpening(){
+    openingReady=true;
+    scheduleMobile();
+  }
+  if(document.documentElement.hasAttribute('data-site-opening')){
+    addEventListener('site-opening-reveal',enableOpening,{once:true});
+  }else requestAnimationFrame(enableOpening);
+
+  const firstPhoto=one('.cellar-bw'), secondPhoto=one('.cellar-cover img');
+  const translation=one('.transcript');
+  const cues=[one('h2'),...intro,firstPhoto,pen,translation,secondPhoto];
+  // Minimum separation when a deep link or a fast swipe brings several cues into view.
+  const intervals=[0,440,185,165,200,280,0,230];
+  let cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
+  function revealOpening(h,quiet){
+    if(!openingReady||document.hidden)return;
+    if(cue===cues.length){write(1,pen);return}
+    const now=performance.now();
+    const top=mobile.getBoundingClientRect().top;
+    const edge=h-top-Math.min(96,h*.14);
+    // Keep progress monotonic. A reverse scroll never removes or restarts a cue.
+    while(eligible<cues.length && (quiet||edge>=cues[eligible].offsetTop))eligible++;
+    if(quiet||edge>=secondPhoto.offsetTop)inkTarget=1;
+    else inkTarget=Math.max(inkTarget,ease(clamp((edge-pen.offsetTop)/Math.min(h*.22,160))));
+    while(cue<eligible){
+      const item=cues[cue];
+      const skip=quiet||top+item.offsetTop+item.offsetHeight<0;
+      if(!skip&&now-lastCue<intervals[cue]){scheduleMobile();break}
+      if(item===pen){
+        if(!original.naturalWidth&&!original.complete)return;
+        const dt=inkTime?Math.min(48,now-inkTime):16;
+        inkTime=now;
+        penProgress=skip?1:Math.min(inkTarget,penProgress+dt/640);
+        write(penProgress,pen);
+        if(penProgress<1){
+          if(penProgress<inkTarget)scheduleMobile();
+          break;
+        }
+      }else if(item===translation){
+        translation.style.opacity=1;
+      }else item.classList.add('entered');
+      lastCue=skip?-Infinity:now;
+      cue++;
+    }
+  }
+  document.addEventListener('visibilitychange',scheduleMobile);
   let smoothTour=null,lastTourTime=0;
   function mobileFrame(){
     pending=0;
