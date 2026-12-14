@@ -1,6 +1,6 @@
 .vintage{display:none}
 @media(min-width:1025px){
-#n1761{height:856svh;background:var(--chalk,#f5f4f2);opacity:1;transform:none;transition:none}
+#n1761{height:933svh;background:var(--chalk,#f5f4f2);opacity:1;transform:none;transition:none}
 #n1761>:not(.vintage,.wine-pin){display:none}
 #n1761 .wine-pin{position:sticky;top:0;height:100svh;overflow:hidden;--u:min(.05787037vw,.111111svh)}
 .vintage{display:block;position:absolute;inset:0;color:black;font:400 clamp(14px,.926vw,20px)/1.4 Satoshi;letter-spacing:.04em}

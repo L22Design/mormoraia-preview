@@ -84,13 +84,16 @@
     const step=(a,b)=>ease(clamp((p-a)/(b-a)));
     const writingStart=.19, photoSpeed=.72, photoHeight=.5544;
     const filmStart=writingStart+photoHeight/photoSpeed;
-    const filmTime=p-filmStart;
+    // Stretch only the ascent. Keep expansion and subsequent cues at their original pace.
+    const ascent=1.19, elapsed=p-filmStart;
+    const filmTime=elapsed<0 ? elapsed : elapsed<ascent ? .42*elapsed/ascent : elapsed-ascent+.42;
     const filmStep=(a,b)=>ease(clamp((filmTime-a)/(b-a)));
     const up=step(.59,1.43), tilt=filmStep(1.95,2.97), back=filmStep(5.16,6.14);
     const finish=filmStep(5.26,6.53), shrink=filmStep(5.55,6.25);
     const retract=filmStep(1.62,2.32);
-    const beige=filmStep(1.14,1.34);
-    pin.style.background='rgb('+(255-10*beige)+','+(255-11*beige)+','+(255-13*beige)+')';
+    // White to #E4ACAC under the full film, then #F5F4F2 with the side cards.
+    const rose=filmStep(1.14,1.34);
+    pin.style.background='rgb('+(255-27*rose+17*finish)+','+(255-83*rose+72*finish)+','+(255-83*rose+70*finish)+')';
     const titleGone=filmStart;
     const titleExit=step(.55,titleGone);
     get('h2').querySelectorAll('span').forEach((el,i)=>{
@@ -159,7 +162,7 @@
   }
   function update(){
     if(!desktop.matches)return;
-    target=reducedMotion.matches?7.56:Math.max(-1,Math.min(7.56,-section.getBoundingClientRect().top/innerHeight));
+    target=reducedMotion.matches?8.33:Math.max(-1,Math.min(8.33,-section.getBoundingClientRect().top/innerHeight));
     if(!raf&&target!==p){previous=performance.now();raf=requestAnimationFrame(tick)}
   }
   function setup(){
