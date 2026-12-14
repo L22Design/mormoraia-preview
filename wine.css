@@ -1,5 +1,5 @@
 .vintage{display:none}
-@media(min-width:1025px){
+@media(min-width:721px){
 #n1761{height:933svh;background:var(--chalk,#f5f4f2);opacity:1;transform:none;transition:none}
 #n1761>:not(.vintage,.wine-pin){display:none}
 #n1761 .wine-pin{position:sticky;top:0;height:100svh;overflow:hidden;--u:min(.05787037vw,.111111svh)}
@@ -25,4 +25,67 @@
 #n1761 .wine-stage>div{top:calc(96 * var(--u));transition:none!important;transform:none!important;opacity:1}
 #n1761 #n1205 .bottle-view{display:none}
 @media(prefers-reduced-motion:reduce){#n1761{height:100svh}}
+}
+.cellar{display:none}
+@media(min-width:721px) and (max-width:1024px){
+ #n1761{display:block;padding:0}
+ #n1761 .wine-stage{display:block;padding:0;min-height:0;overflow:visible}
+ #n1761 .wine-stage>div{--u:inherit;position:absolute;inset:auto;top:calc(96 * var(--u));width:calc(400 * var(--u));height:calc(600 * var(--u));min-height:0}
+ #n1761 #n1195{left:calc(201 * var(--u))}
+ #n1761 #n1205{left:calc(665 * var(--u))}
+ #n1761 #n1215{left:calc(1129 * var(--u))}
+ #n1761 .wine-stage .layout236{left:calc(26 * var(--u));top:calc(32 * var(--u));width:88%;transform:none;gap:12px}
+ #n1761 .wine-stage .layout238{font-size:9px}
+ #n1761 .wine-stage .layout239{font-size:10px;width:50%}
+ #n1761 .wine-stage .bottle-view{max-width:none;transform:none;width:calc(219 * var(--u));height:calc(500 * var(--u));top:calc(200 * var(--u))}
+ #n1761 .wine-stage .ds-button{padding:7px 10px}
+ #n1761 .wine-stage .ds-button span{font-size:10px}
+ .archive{font-size:clamp(11px,1.48vw,14px)}
+ .vintage h2,.vintage h3{font-size:4.25vw}
+ .yulus{height:min(45vw,82.444svh)}
+}
+@media(max-width:720px){
+ #n1761{display:block;padding:0;background:white;opacity:1;transform:none}
+ #n1761>:not(.cellar){display:none!important}
+ .cellar{display:block;color:#000;font:400 16px/1.375 Satoshi,sans-serif;letter-spacing:.04em}
+ .cellar header{display:block;position:static;padding:32px 32px 64px}
+ .cellar :is(h2,h3,h4){margin:0;font:700 clamp(38px,12.8vw,48px)/1.4 Boska,serif;letter-spacing:0}
+ .cellar :is(h2,h3) span{display:block}
+ .cellar :is(h2,h3) span+span{font-style:italic;font-weight:300}
+ .cellar header strong{display:block;margin-top:48px}
+ .cellar header p{margin:16px 0 0}
+ .cellar-square,.cellar-ink{display:block;width:calc(100% - 48px);margin:auto}
+ .cellar-square{aspect-ratio:1;object-fit:cover}
+ .cellar-bw{filter:grayscale(1)}
+ .cellar-ink{aspect-ratio:1614/462;margin-block:64px}
+ .cellar-run{position:relative;height:calc(650svh + 100dvh)}
+ .cellar-view{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
+ .cellar-view>*{position:absolute;inset:0}
+ .cellar-cover{background:white;z-index:4}
+ .cellar-cover img{position:relative;top:50%;translate:0 -50%}
+ .cellar-film{z-index:5;overflow:hidden;background:#27231e;display:flex;align-items:center;padding:24px;color:white}
+ .cellar-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+ .cellar-film h3{position:relative}
+ .cellar-view .cellar-line{inset:0 24px auto;text-align:center;font:500 min(6.4vw,24px)/1.4167 Satoshi;letter-spacing:0}
+ .cellar-line span{color:transparent;background:linear-gradient(to right,#000 var(--lit),#0003 var(--lit));background-clip:text}
+ .cellar-view .cellar-spin{inset:50% auto auto 50%;width:auto;height:100%;pointer-events:none;z-index:2}
+ .cellar-card{padding:8.53svh 24px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+ .cellar-card h4{display:flex;justify-content:space-between;align-items:flex-start}
+ .cellar-card small{padding-top:4.4svh;font:400 16px/1.4 Satoshi}
+ .cellar-card label{display:block;font:400 12px/1.4 Satoshi;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+ .cellar-card a{display:grid;place-items:center;margin-top:24px;height:48px;color:black;border:1px solid;text-decoration:none;letter-spacing:.08em}
+ .cellar-card:not([inert]) a{pointer-events:auto}
+ @media(max-height:700px){
+ .cellar-card{padding-block:5svh;font-size:14px}
+ .cellar-card h4,.cellar-film h3{font-size:min(11vw,6.2svh)}
+ .cellar-card a{margin-top:12px;height:42px}
+ .cellar-card label{margin-top:2px}
+ }
+ @media(max-height:510px){
+ .cellar-card{padding-inline:16px;font-size:12px}
+ .cellar-card label{font-size:10px}
+ .cellar-card a{height:32px;margin-top:5px}
+ .cellar-card small{padding:0}
+ .cellar-view .cellar-line{font-size:16px}
+ }
 }
