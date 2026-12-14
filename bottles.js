@@ -20,7 +20,7 @@
     const end=(parseFloat(getComputedStyle(stage).top)||0)-innerHeight*.15;
     const angle=pin.wineAngle ?? entranceAngle(top,start,end);
     for(const {holder,update} of intros){
-      if(!tabletLayout.matches || pin.wineAngle!=null){update(angle,preload);continue}
+      if(!tabletLayout.matches || pin.wineAngle!=null){update(holder.parentNode.turnFrame ?? angle,preload);continue}
       const box=holder.getBoundingClientRect();
       update(entranceAngle(box.top,innerHeight,Math.max(0,(innerHeight-box.height)/2)),
         box.top<innerHeight*1.6 && box.bottom>0);

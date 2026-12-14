@@ -3,6 +3,51 @@
   const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:721px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere detto La Mormoraia, con casa per suo uso. Terre lavorative di 46 staiora, 5 staiora di vigna, terreni incolti e boschi. 50 barili di vino.”</p>';
+
+  // Extra scroll distance inside the film. Keep the bottle and card clocks separate.
+  const tourLength=3.2;
+  const afterTour=time=>time-clamp((time-1.55)/tourLength)*tourLength;
+  const places=[['Pisa',84,124],['Livorno',74,151],['Firenze',190,115],['Siena',198,191],['San Gimignano',164,164],['TUSCANY',192,251],['La Mormoraia',165,150]];
+  const mapMarkup=`<div class="wine-map" role="img" aria-label="Tuscany · La Mormoraia, San Gimignano">
+    <svg class="tuscany" viewBox="0 0 327 352" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 13.642 0.031 C 20.962 -0.215 24.263 1.026 28.363 3.603 C 29.492 14.602 38.842 15.527 46.207 20.126 C 52.349 23.963 57.283 31.916 64.497 34.417 L 75.167 33.854 C 80.137 36.458 84.062 38.512 89.032 41.115 L 94.831 50.494 C 97.971 54.915 103.217 58.228 108.214 60.765 C 114.058 59.372 114.847 51.329 124.273 53.62 C 130.688 55.178 144.423 70.116 151.039 68.357 C 153.818 67.053 155.308 64.177 156.838 61.658 C 160.991 62.23 160.924 64.4 163.529 65.231 C 171.546 67.781 185.482 64.279 192.079 62.998 C 189.8 59.791 188.805 58.612 187.172 54.959 C 196.522 52.686 204.061 46.89 210.851 41.982 L 212.604 42.464 C 214.973 48.229 223.15 55.169 230.599 53.253 L 230.889 53.62 L 229.551 56.299 L 237.135 57.639 L 236.689 59.872 L 247.395 60.318 C 246.034 67.481 241.399 71.255 237.135 75.502 C 237.639 80.079 240.119 81.584 241.596 84.88 C 247.81 98.733 252.315 106.074 266.577 111.674 L 273.714 112.568 C 278.702 114.698 281.798 119.793 288.436 121.053 C 290.706 121.486 310.74 123.732 310.74 123.732 L 311.186 123.732 C 314.345 122.91 316.936 118.489 321.893 120.159 C 324.373 121.075 327.362 123.594 326.353 125.518 C 323.476 131.284 317.851 126.979 312.971 130.431 C 304.138 136.674 303.201 152.429 293.343 157.225 C 294.77 159.708 296.135 161.365 297.357 164.37 C 294.984 168.332 289.908 170.27 285.759 172.409 L 287.097 174.195 C 288.146 174.682 297.986 186.824 300.034 188.932 L 298.696 195.184 C 300.734 195.89 301.573 196.769 302.711 198.31 C 300.663 201.977 291.879 200.686 287.097 201.436 C 284.091 203.816 285.264 207.568 283.082 210.814 C 276.337 220.862 269.12 210.881 272.822 233.143 C 276.204 233.616 277.332 233.603 278.621 236.269 C 276.4 243.883 275.445 261.603 271.484 267.529 L 258.547 276.014 C 256.576 276.488 254.207 274.567 251.856 276.014 C 250.892 276.961 250.968 277.551 250.964 279.587 L 257.209 288.965 C 255.665 291.658 253.671 291.904 253.194 295.664 C 254.002 297.316 255.103 299.763 254.532 301.469 C 252.342 307.596 231.666 316.112 229.105 321.119 C 227.334 327.268 230.724 331.577 231.782 336.302 C 228.097 338.035 220.777 337.99 217.061 340.321 C 214.246 342.085 214.446 346.622 211.261 347.913 C 204.913 345.627 191.227 339.133 184.05 343.447 L 176.466 351.486 L 175.128 350.593 C 172.746 349.543 172.09 348.127 172.005 344.787 C 176.341 344.148 180.195 342.371 183.157 340.321 C 187.052 328.148 179.406 322.391 172.897 316.653 L 166.652 305.042 L 159.514 301.469 C 156.633 296.981 155.361 291.461 151.039 288.518 L 128.734 280.034 C 135.193 270.361 129.189 256.53 119.366 253.239 C 110.698 250.332 101.219 253.677 95.277 255.472 L 95.277 250.113 L 101.522 231.357 C 108.053 196.895 79.503 183.252 72.526 159.905 C 68.355 145.954 70.403 129.229 67.173 113.461 C 63.586 95.937 51.81 78.659 38.177 71.036 L 39.961 64.337 C 35.781 60.193 39.288 63.726 36.839 58.979 L 28.363 54.066 C 27.386 52.762 27.221 49.851 26.579 48.707 C 22.702 47.944 20.94 47.89 17.657 48.261 C 18.585 45.193 18.348 43.13 17.211 40.222 L 14.534 41.562 C 13.66 35.498 8.106 28.861 2.342 24.222 C -0.816 21.681 -0.78 16.871 2.449 14.424 C 7.437 10.646 11.434 5.113 13.642 0.031 Z"/></svg>
+    <svg class="farm" viewBox="0 0 181 119" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M 3.875 2.182 C 11.376 0.375 14.437 -0.227 18.264 0.074 C 22.091 0.375 23.928 2.182 25.459 2.182 C 26.99 2.182 27.755 0.224 30.204 2.182 C 32.654 4.14 34.95 4.743 37.399 6.249 C 39.848 7.755 40.308 8.207 42.91 10.165 C 45.512 12.122 45.206 12.725 47.655 14.231 C 55.156 16.038 59.136 20.255 64.494 10.165 C 69.852 0.074 79.343 6.249 82.404 6.249 C 85.466 6.249 96.794 6.249 105.825 6.249 C 114.857 6.249 113.326 10.165 121.439 10.165 C 129.552 10.165 142.411 8.056 147.156 6.249 C 151.902 4.442 154.198 -1.884 159.709 2.182 C 165.22 6.249 168.128 8.357 169.965 14.231 C 171.802 20.104 175.017 24.171 177.16 27.183 C 179.303 30.195 180.834 33.809 180.068 39.532 C 179.303 45.255 180.68 49.773 175.323 53.99 C 169.965 58.207 164.913 67.545 164.607 69.653 C 164.301 71.762 163.995 75.978 161.852 79.141 C 159.709 82.304 162.005 82.454 159.709 86.22 C 157.413 89.985 155.882 94.051 155.269 95.858 C 154.657 97.665 150.218 104.744 148.687 105.346 C 147.156 105.949 145.166 106.551 141.186 107.455 C 137.206 108.358 137.053 111.973 133.379 109.714 C 124.348 107.455 123.582 108.208 121.439 109.714 C 119.725 110.919 116.541 112.425 115.163 113.027 C 113.377 114.282 109.009 117.033 105.825 117.997 C 101.845 119.202 91.895 117.997 87.15 117.997 C 82.404 117.997 78.271 116.34 69.546 115.738 C 60.82 115.136 60.055 118.449 49.492 115.738 C 38.93 113.027 38.318 118.449 30.204 109.714 C 22.091 100.979 8.161 82.756 6.018 72.364 C 3.875 61.972 2.957 66.49 1.732 56.4 C 0.507 46.31 -0.717 46.159 0.507 38.478 C 1.732 30.797 -0.717 35.165 0.507 27.183 C 3.875 14.231 1.732 2.694 3.875 2.182 Z"/></svg>
+    ${places.map(([name],i)=>'<div class="place p'+i+'"><b>'+name+'</b></div>').join('')}
+  </div>`;
+  function tour(root,time,w,h,small){
+    const at=(a,b)=>ease(clamp((time-a)/(b-a)));
+    const layer=root.querySelector('.wine-map');
+    layer.style.visibility=time>1.55&&time<4.75?'visible':'hidden';
+    if(time<=1.55||time>=4.75)return;
+    const appear=at(1.69,2.38), zoom=at(2.52,4.27), out=at(4.44,4.75);
+    const base=small?Math.min((w-48)/327,h/455):Math.min(w/1100,h/710);
+    const end=small?Math.min(w/59,h/118):Math.min(w/116,h/60);
+    const scale=base*Math.pow(end/base,zoom);
+    const cx=w*(small?.5:.7-.2*zoom), cy=h*(small?.5:.53-.03*zoom)+30*(1-appear);
+    const x=cx-164*scale,y=cy-(176-20*zoom)*scale;
+    const border=layer.querySelector('.tuscany');
+    border.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
+    border.style.opacity=appear*(1-out);
+    const detail=at(3.43,4.1), size=(small?19:12)*scale;
+    const farm=layer.querySelector('.farm');
+    farm.style.width=size+'px';
+    move(farm,cx-size/2,y+150*scale-size*.33,detail*(1-out));
+    places.forEach(([,px,py],i)=>{
+      const label=layer.querySelector('.p'+i);
+      const reveal=i===6?at(3.89,4.26):at(1.85+i*.055,2.28+i*.055);
+      const fade=i===4||i===6?out:at(2.84,3.54);
+      const dx=i===6?(small?-size/2:size*.56):(px-164)*scale;
+      const dy=i===6?(small?size*.41:0):0;
+      move(label,cx+dx,y+py*scale+dy,reveal*(1-fade));
+      label.style.fontSize=(small?(i>=5?16:12):(i===5?26:i===6?21:15)+zoom*3)+'px';
+      label.querySelector('b').style.transform='translateY('+(105*(1-reveal-fade))+'%)';
+    });
+  }
+  function filmTitle(el,i,enter,raw,h){
+    const leave=ease(clamp((raw-1.55-i*.075)/.6));
+    el.style.clipPath='inset(0 0 '+(100*(1-enter))+'% 0)';
+    move(el,0,44*(1-enter)-h*.85*leave,enter*(1-leave));
+  }
+
   const scene=document.createElement('div');
   scene.className='vintage';
   scene.innerHTML=`
@@ -16,7 +61,7 @@
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
     <canvas class="yulus" width="238" height="900" role="img" aria-label="Yulus"></canvas>
     <div class="wine-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
-    <h3><span>The Land We Tend.</span><span>The Harvest We Share.</span></h3></div>`;
+    <h3><span>The Land We Tend.</span><span>The Harvest We Share.</span></h3>${mapMarkup}</div>`;
   pin.prepend(scene);
   const get=s=>scene.querySelector(s), film=get('.wine-film'), video=get('video');
   const ink=get('.ink'), bottle=get('.yulus'), ctx=bottle.getContext('2d');
@@ -88,7 +133,9 @@
     const filmStart=writingStart+photoHeight/photoSpeed;
     // Stretch only the ascent. Keep expansion and subsequent cues at their original pace.
     const ascent=1.19, elapsed=p-filmStart;
-    const filmTime=elapsed<0 ? elapsed : elapsed<ascent ? .42*elapsed/ascent : elapsed-ascent+.42;
+    const rawFilm=elapsed<0 ? elapsed : elapsed<ascent ? .42*elapsed/ascent : elapsed-ascent+.42;
+    const filmTime=afterTour(rawFilm);
+    tour(film,rawFilm,w,h,false);
     const filmStep=(a,b)=>ease(clamp((filmTime-a)/(b-a)));
     const up=step(.59,1.43), tilt=filmStep(1.95,2.97), back=filmStep(5.16,6.14);
     const finish=filmStep(5.26,6.53), shrink=filmStep(5.55,6.25);
@@ -122,10 +169,11 @@
     move(get('.harvest'),0,h*photoTop);
     // Lock the pivot until the final card alignment. Axial spin follows the film.
     spin(filmStep(2.34,5.07));
-    const x=92*u*finish;
-    const y=h*.576*(1-step(-.24,w>1024?.70:.35))+96*u*finish;
+    const wide=w>1024;
+    const x=wide?0:92*u*finish;
+    const y=h*.576*(1-step(-.24,w>1024?.70:.35))+(wide?-32*Math.min(1,u):96*u)*finish;
     const baseHeight=Math.min(w<=1024?w*.45:500,h*.82444);
-    const scale=1+(Math.min(500,500*u)/baseHeight-1)*shrink;
+    const scale=1+(Math.min(wide?400:500,(wide?400:500)*u)/baseHeight-1)*shrink;
     bottle.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotate('+(22*tilt*(1-back))+'deg) scale('+scale+')';
     const centered=.42;
     const center=filmStep(0,centered), full=filmStep(centered,1.13);
@@ -138,18 +186,21 @@
     if(filmTime>-.62&&filmTime<2.33){if(video.paused)video.play().catch(()=>{})}else if(!video.paused)video.pause();
     get('h3').querySelectorAll('span').forEach((el,i)=>{
       const t=filmStep(1.03+i*.08,1.38+i*.08);
-      move(el,(i?1:-1)*60*(1-t),0,t);
+      filmTitle(el,i,t,rawFilm,h);
     });
     const text=get('.estate-words');
     const ascentText=filmStep(2.36,3.9);
     move(get('.art-title'),0,-h*ascentText,filmStep(1.8,2.28)*(1-back));
-    move(text,0,(h+text.offsetHeight)*.5*(1-ascentText)-h*.97*back,ascentText>0?1:0);
-    [...text.children].forEach((line,i)=>line.style.setProperty('--fill',100*clamp((filmTime-2.51)*5/2.54-i)+'%'));
+    const travel=clamp((filmTime-2.34)/2.73);
+    move(text,0,(h+text.offsetHeight)*(.5-travel),travel>0&&travel<1?1:0);
+    [...text.children].forEach((line,i)=>line.style.setProperty('--fill',100*clamp((filmTime-2.54)*5/2.16-i)+'%'));
     stage.inert=filmTime<6.1;
     stage.style.visibility=filmTime>5.26?'visible':'hidden';
     cards.forEach((card,i)=>{
-      const t=i===1?filmStep(6.12,6.56):finish;
-      card.style.translate='0 '+((1-t)*(i===1?40:600)*u)+'px';
+      const t=wide?filmStep(5.26+i*.065,6.31+i*.065):i===1?filmStep(6.12,6.56):finish;
+      if(wide&&i!==1)card.turnFrame=36*(1-t);
+      else delete card.turnFrame;
+      card.style.translate='0 '+((1-t)*(wide?(i===1?54*u:h*.92):(i===1?40:600)*u))+'px';
       card.style.setProperty('opacity',t,'important');
     });
     pin.wineAngle=9*(1-finish);
@@ -165,7 +216,8 @@
   }
   function update(){
     if(!desktop.matches)return;
-    target=reducedMotion.matches?8.33:Math.max(-1,Math.min(8.33,-section.getBoundingClientRect().top/innerHeight));
+    const end=8.33+tourLength;
+    target=reducedMotion.matches?end:Math.max(-1,Math.min(end,-section.getBoundingClientRect().top*end/Math.max(1,section.offsetHeight-pin.offsetHeight)));
     if(!raf&&target!==p){previous=performance.now();raf=requestAnimationFrame(tick)}
   }
   // Mobile keeps the editorial opening in normal flow, followed by one sticky scene.
@@ -177,18 +229,18 @@
     ['OSTREA','Vernaccia di San Gimignano<br>Selezione','2024','Le uve sono raccolte e selezionate dal nostro singolo vigneto più vecchio, di circa 40 anni.','ostrea-vernaccia-di-san-gimignano-selezione']
   ];
   mobile.innerHTML=`
-    <header><h2><span>Written</span><span>in Wine.</span></h2>
+    <div class="cellar-opening"><header><h2><span>Written</span><span>in Wine.</span></h2>
     <strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
     <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
     <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
     <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
-    ${transcript}
+    ${transcript}</div>
     <div class="cellar-run"><div class="cellar-view">
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
       <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
-        <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3></div>
-      <div class="art-title">The Art of Wine</div>
+        <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3>${mapMarkup}</div>
+      <div class="art-title">The Art<br><em>of Wine</em></div>
       <p class="cellar-line"></p>
       <canvas class="cellar-spin" width="438" height="1000" aria-hidden="true"></canvas>
       ${wines.map(([title,type,year,copy,url])=>`<article class="cellar-card" inert>
@@ -245,18 +297,30 @@
     if(change)paint(index+1,change);
     brush.globalAlpha=1;brush.globalCompositeOperation='source-over';
   }
+  let smoothTour=null,lastTourTime=0;
   function mobileFrame(){
     pending=0;
     if(desktop.matches)return;
     const rect=run.getBoundingClientRect(), h=view.offsetHeight;
     if(!h)return;
-    unit=(rect.height-h)/6.5;
-    progress=-rect.top/unit;
+    unit=(rect.height-h)/(6.5+tourLength);
+    const native=-rect.top/unit, now=performance.now();
+    // Ease just the map, preserving native scroll and exact snap destinations.
+    let raw=native;
+    if(native>1.46&&native<4.96&&!reducedMotion.matches&&smoothTour!==null&&Math.abs(native-smoothTour)<1.2){
+      raw=smoothTour+(native-smoothTour)*(1-Math.exp(-Math.min(50,now-lastTourTime)/110));
+      if(Math.abs(raw-native)>.0005)scheduleMobile();else raw=native;
+    }
+    smoothTour=raw;lastTourTime=now;
+    progress=afterTour(raw);
+    tour(screen,raw,innerWidth,h,true);
     const t=progress, quiet=reducedMotion.matches;
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
     if(rect.top>h*4||rect.bottom<-h){movie.pause();return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     const fromBottom=(el,range)=>quiet?1:ease(clamp((h-el.getBoundingClientRect().top)/(range*h)));
+    const lock=Math.min(unit*1.1,Math.max(0,-rect.top));
+    one('.cellar-opening').style.transform='translate3d(0,'+lock+'px,0)';
     const start=one('header').getBoundingClientRect().top;
     intro.forEach((el,i)=>{
       if(i<2)return;
@@ -271,7 +335,8 @@
     cover.style.visibility=t<1?'visible':'hidden';
     // Keep the preceding transcript visible until the centered image pins.
     const inset=Math.max(0,(h-innerWidth+48)/2);
-    view.style.clipPath=t<1?'inset('+Math.max(0,inset-Math.max(0,-rect.top))+'px 0 0)':'none';
+    cover.style.clipPath='inset('+inset+'px 0 0)';
+    view.style.setProperty('--under-film',t<1?'hidden':'visible');
     const entering=step(0,1), leaving=step(1.67,2.4);
     move(screen,0,h*(1-entering));
     curtain(screen,1-leaving);
@@ -279,7 +344,7 @@
     if(t>-.5&&t<2.4&&!quiet){if(movie.paused)movie.play().catch(()=>{})}else movie.pause();
     headlines.forEach((el,i)=>{
       const f=step(.89+.11*i,1.29+.11*i);
-      move(el,(i?1:-1)*45*(1-f),0,f);
+      filmTitle(el,i,f,raw,h);
     });
     const rise=step(2.5,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
     const lineTop=Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
@@ -289,7 +354,7 @@
     words.forEach((word,i)=>word.style.setProperty('--lit',100*clamp(lit-i)+'%'));
     const pos=clamp((t-4.5)/2)*2, index=Math.min(1,Math.floor(pos)), angle=ease(pos-index);
     const colors=[[228,172,172],[231,237,232],[245,244,242]];
-    view.style.background='rgb('+colors[index].map((x,i)=>Math.round(x+(colors[index+1][i]-x)*angle)).join(',')+')';
+    view.style.background=t<1?'transparent':'rgb('+colors[index].map((x,i)=>Math.round(x+(colors[index+1][i]-x)*angle)).join(',')+')';
     const lean=step(2.42,2.94)*(1-exit);
     const bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
     glass.style.height=bh+'px';
@@ -324,7 +389,7 @@
   function goToWine(i){
     cancelAnimationFrame(snap);
     clearTimeout(settling);
-    const start=scrollY, distance=run.getBoundingClientRect().top+(4.5+i)*unit;
+    const start=scrollY, distance=run.getBoundingClientRect().top+(4.5+i+tourLength)*unit;
     if(Math.abs(distance)<1)return;
     const began=performance.now();
     function glide(now){
@@ -379,11 +444,18 @@
       purchase.href=oldLink;variety.innerHTML=oldVariety;
       holders.forEach((holder,i)=>cards[i].append(holder));stage.inert=false;
       stage.style.visibility=pin.style.background='';
-      cards.forEach(c=>{c.style.translate='';c.style.opacity=''});
+      cards.forEach(c=>{delete c.turnFrame;c.style.translate='';c.style.opacity=''});
       delete pin.wineAngle;pin.refreshBottles();initMobile();return;
     }
     document.documentElement.classList.remove("wine-fullscreen");movie.pause();
     name.textContent='YULUS';
+    if(innerWidth>1024){
+      [1,0,2].forEach((index,i)=>{
+        const card=cards[i], wine=wines[index];
+        card.querySelector('.layout239').textContent=wine[3];
+        if(i!==1)card.querySelector('.layout238').innerHTML=wine[1];
+      });
+    }
     purchase.href='https://wineclub.mormoraia.it/en/shop/vino/yulus-syrah-rosso-toscana/';
     variety.textContent='Toscana Syrah';
     if(holders[1].parentNode!==cards[0]){
