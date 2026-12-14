@@ -18,7 +18,7 @@
     const preload=top<=innerHeight*2.2 && top>=-pin.offsetHeight;
     const start=innerHeight-Math.min(innerHeight*.35,document.getElementById('n1204').offsetTop);
     const end=(parseFloat(getComputedStyle(stage).top)||0)-innerHeight*.15;
-    const angle=entranceAngle(top,start,end);
+    const angle=pin.wineAngle ?? entranceAngle(top,start,end);
     for(const {holder,update} of intros){
       if(!tabletLayout.matches){update(angle,preload);continue}
       const box=holder.getBoundingClientRect();
@@ -27,6 +27,7 @@
     }
   }
   function scheduleEntrance(){if(!tick)tick=requestAnimationFrame(updateEntrance);}
+  pin.refreshBottles=updateEntrance;
   addEventListener('scroll',scheduleEntrance,{passive:true});
   addEventListener('resize',scheduleEntrance);
   preference.addEventListener('change',updateEntrance);
