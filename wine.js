@@ -245,9 +245,10 @@
     ${transcript}
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
     </div>
-    <div class="cellar-run"><div class="cellar-view">
+    <div class="cellar-run"><div class="cellar-film-track">
       <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
         <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3>${mapMarkup}</div>
+    </div><div class="cellar-view">
       <div class="art-title">The Art<br><em>of Wine</em></div>
       <p class="cellar-line"></p>
       <canvas class="cellar-spin" width="438" height="1000" aria-hidden="true"></canvas>
@@ -363,14 +364,24 @@
     }
   }
   document.addEventListener('visibilitychange',scheduleMobile);
-  let smoothTour=null,lastTourTime=0;
+  let smoothTour=null,lastTourTime=0, filmTravel=0, filmPlaying=false, openingPhase=false;
+  // The film travels one stable viewport before pinning. Later beats use svh.
+  const mobileTime=distance=>distance<filmTravel ? distance/filmTravel : 1+(distance-filmTravel)/unit;
+  function playFilm(active){
+    if(active===filmPlaying&&(!active||!movie.paused))return;
+    filmPlaying=active;
+    if(active)movie.play().catch(()=>{filmPlaying=false});
+    else movie.pause();
+  }
   function mobileFrame(){
     pending=0;
     if(desktop.matches)return;
     const rect=run.getBoundingClientRect(), h=view.offsetHeight;
     if(!h)return;
-    unit=(rect.height-h)/(6.5+tourLength);
-    const native=-rect.top/unit, now=performance.now();
+    filmTravel=screen.offsetHeight;
+    if(!filmTravel)return;
+    unit=(rect.height-h-filmTravel)/(5.5+tourLength);
+    const native=mobileTime(-rect.top), now=performance.now();
     // Ease just the map, preserving native scroll and exact snap destinations.
     let raw=native;
     if(native>1.46&&native<1.75+tourLength&&!reducedMotion.matches&&smoothTour!==null&&Math.abs(native-smoothTour)<1.2){
@@ -379,23 +390,41 @@
     }
     smoothTour=raw;lastTourTime=now;
     progress=afterTour(raw);
-    tour(screen,raw,innerWidth,h,true);
+    if(raw>=1)tour(screen,raw,innerWidth,filmTravel,true);
     const t=progress, quiet=reducedMotion.matches;
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
-    if(rect.top>h*4||rect.bottom<-h){movie.pause();return}
+    if(rect.top>h*4||rect.bottom<-h){playFilm(false);return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     revealOpening(h,quiet);
-    const curtain=(el,f)=>el.style.clipPath='inset(0 0 '+(100-100*f)+'% 0)';
-    if(t< -1.1){movie.pause();return}
-    view.style.setProperty('--under-film',t<1?'hidden':'visible');
-    const entering=step(0,1), leaving=step(1.67,2.4);
-    move(screen,0,h*(1-entering));
-    curtain(screen,1-leaving);
-    screen.style.visibility=t>0&&t<2.4?'visible':'hidden';
-    if(t>-.5&&t<2.4&&!quiet){if(movie.paused)movie.play().catch(()=>{})}else movie.pause();
+    if(!quiet&&t>-2.25&&movie.preload==='none'){
+      movie.preload='auto';
+      movie.load();
+    }
+    playFilm(!quiet&&t>-.85&&t<2.4);
+    if(t<1){
+      if(!openingPhase){
+        openingPhase=true;
+        view.style.background='transparent';
+        view.style.setProperty('--under-film','hidden');
+        view.style.visibility='hidden';
+        view.style.opacity=0;
+        screen.style.clipPath='none';
+        screen.style.visibility='visible';
+        screen.querySelector('.wine-map').style.visibility='hidden';
+        headlines.forEach((el,i)=>filmTitle(el,0,raw,filmTravel));
+      }
+      return;
+    }
+    openingPhase=false;
+    view.style.visibility='visible';
+    view.style.opacity=1;
+    view.style.setProperty('--under-film','visible');
+    const leaving=step(1.67,2.4);
+    screen.style.clipPath=leaving?'inset(0 0 '+(100*leaving)+'% 0)':'none';
+    screen.style.visibility=t<2.4?'visible':'hidden';
     headlines.forEach((el,i)=>{
-      const f=step(.89+.11*i,1.29+.11*i);
-      filmTitle(el,f,raw,h);
+      const f=step(1+.09*i,1.32+.09*i);
+      filmTitle(el,f,raw,filmTravel);
     });
     const rise=step(2.5,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
     const lineTop=Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
@@ -405,7 +434,7 @@
     words.forEach((word,i)=>word.style.setProperty('--lit',100*clamp(lit-i)+'%'));
     const pos=clamp((t-4.5)/2)*2, index=Math.min(1,Math.floor(pos)), angle=ease(pos-index);
     const colors=[[228,172,172],[231,237,232],[245,244,242]];
-    view.style.background=t<1?'transparent':'rgb('+colors[index].map((x,i)=>Math.round(x+(colors[index+1][i]-x)*angle)).join(',')+')';
+    view.style.background='rgb('+colors[index].map((x,i)=>Math.round(x+(colors[index+1][i]-x)*angle)).join(',')+')';
     const lean=step(2.42,2.94)*(1-exit);
     const bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
     glass.style.height=bh+'px';
@@ -440,7 +469,7 @@
   function goToWine(i){
     cancelAnimationFrame(snap);
     clearTimeout(settling);
-    const start=scrollY, distance=run.getBoundingClientRect().top+(4.5+i+tourLength)*unit;
+    const start=scrollY, distance=run.getBoundingClientRect().top+filmTravel+(3.5+i+tourLength)*unit;
     snap=0;
     if(Math.abs(distance)<1)return;
     const began=performance.now();
@@ -462,7 +491,7 @@
   view.addEventListener('touchstart',e=>{
     clearTimeout(settling);
     const start=e.touches[0];
-    const from=afterTour(-run.getBoundingClientRect().top/unit);
+    const from=afterTour(mobileTime(-run.getBoundingClientRect().top));
     touch=e.touches.length===1&&from>=4.13&&from<=6.54
       ?{y:start.clientY,x:start.clientX,from,used:false}:null;
   },{passive:true});
@@ -509,7 +538,7 @@
       cards.forEach(c=>{delete c.turnFrame;c.style.translate='';c.style.opacity=''});
       delete pin.wineAngle;pin.refreshBottles();initMobile();return;
     }
-    document.documentElement.classList.remove("wine-fullscreen");movie.pause();
+    document.documentElement.classList.remove("wine-fullscreen");playFilm(false);
     name.textContent='YULUS';
     if(innerWidth>1024){
       [1,0,2].forEach((index,i)=>{
