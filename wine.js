@@ -73,7 +73,7 @@
     <div class="vineyard-window"><img src="assets/wine-vineyard.jpg" alt="" decoding="async"></div>
     <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
     <div class="archive"><strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
-    <div>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
+    <div>In 1536, a handwritten record named Giomo Giomi’s farm: La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
     <img class="harvest" alt="" src="assets/wine-16-desktop.webp">
     <div class="art-title">The Art <em>of Wine</em></div>
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
@@ -275,17 +275,9 @@
   ];
   mobile.innerHTML=`
     <div class="cellar-opening">
-      <svg class="wine-pour" viewBox="0 0 375 280" aria-hidden="true">
-        <svg width="375" height="280" overflow="hidden"><g transform="translate(19.912 39) rotate(22.2525)">
-          <svg width="170.859" height="298.165" overflow="hidden"><image x="-4.115%" width="108.231%" height="110.199%" preserveAspectRatio="none"/></svg>
-        </g></svg>
-        <g transform="translate(178 50.5) rotate(-30)">
-          <svg width="137" height="500" overflow="visible"><image x="-20.074%" y="-2.879%" width="139.411%" height="104.95%" preserveAspectRatio="none"/></svg>
-        </g>
-      </svg>
       <header><h2><span>Written</span><span>in Wine.</span></h2>
     <strong>An ancient manuscript. A familiar name.<br class="tablet-break"> And a vineyard already part of our story.</strong>
-    <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
+    <p>In 1536, a handwritten record named Giomo Giomi’s farm: La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
     <picture class="cellar-landscape">
       <source media="(min-width:721px)" srcset="assets/wine-16-desktop.webp">
@@ -319,13 +311,11 @@
   const pen=one('.cellar-ink'), glass=one('.cellar-spin'), brush=glass.getContext('2d');
   const details=all('article'), intro=all('header strong,header p'), headlines=all('h3 span');
   const openingBottle=one('.cellar-parallax img');
-  const mobileCopy=intro[1].innerHTML;
+  const mobileCopy=intro[1].textContent;
   const tabletCopy='Long before our time, a handwritten record described a property belonging to Giomo Giomi. Its name was La Mormoraia. Among its fields and woodland,<br> over half a hectare was already dedicated to growing grapes.';
   function syncCopy(){
     intro[1].innerHTML=tablet.matches ? tabletCopy : mobileCopy;
   }
-  tablet.addEventListener('change',syncCopy);
-  syncCopy();
   const words=get('.estate-words').textContent.trim().split(/\s+/).map(word=>{
     const span=document.createElement('span');span.textContent=word;line.append(span,' ');return span;
   });
@@ -337,17 +327,6 @@
   revealOppositeTitle(get('h2'));
   const wineHeading=mobile.querySelector('h2');
   revealOppositeTitle(wineHeading);
-  const pour=one('.wine-pour'), [pourGlass,bottleNeck]=pour.querySelectorAll('g');
-  let pourProgress=-1;
-  function drawPour(h,quiet){
-    if(tablet.matches)return;
-    const next=quiet ? 1 : clamp((h*.94-pour.getBoundingClientRect().top)/(h*.62));
-    if(next===pourProgress)return;
-    pourProgress=next;
-    const f=ease(next);
-    pourGlass.setAttribute('transform',`translate(${19.912+37.931*f} ${39-.80977*f}) rotate(${22.2525+12.67765*f})`);
-    bottleNeck.setAttribute('transform',`translate(${178-40.59953*f} ${50.5+40.25397*f}) rotate(${-30-21.12065*f})`);
-  }
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -409,11 +388,33 @@
 
   const firstPhoto=one('.cellar-bw'), secondPhoto=one('.cellar-cover img');
   const translation=one('.transcript');
-  const cues=[one('h2'),...intro,firstPhoto,pen,translation,secondPhoto];
-  // Minimum separation when a deep link or a fast swipe brings several cues into view.
-  const intervals=[0,440,185,165,200,280,0,230];
+  const bottleIntro=new Image(92,350);
+  bottleIntro.className='cellar-bottle';
+  bottleIntro.alt='Yulus';
+  const copyHeader=one('header'), landscape=one('.cellar-landscape');
+  const parallax=one('.cellar-parallax');
+  const phoneCues=[wineHeading,bottleIntro,pen,translation,firstPhoto,...intro,secondPhoto];
+  const tabletCues=[wineHeading,...intro,firstPhoto,pen,translation,secondPhoto];
+  const intervals=[0,540,440,0,320,380,160,160,280];
   const tabletIntervals=[0,220,220,220,200,280,0,230];
-  let cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
+  let cues, cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
+  function arrangeOpening(){
+    syncCopy();
+    if(tablet.matches){
+      bottleIntro.remove();
+      copyHeader.prepend(wineHeading);
+      opening.prepend(copyHeader,landscape,parallax,pen,translation);
+      cues=tabletCues;
+    }else{
+      opening.prepend(wineHeading,bottleIntro,pen,translation,landscape,copyHeader);
+      cues=phoneCues;
+    }
+    cue=eligible=0;
+    lastCue=-Infinity;
+    scheduleMobile();
+  }
+  tablet.addEventListener('change',arrangeOpening);
+  arrangeOpening();
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
     if(cue===cues.length){write(1,pen);return}
@@ -475,7 +476,6 @@
     if(raw>=1)tour(screen,raw,innerWidth,filmTravel,true);
     const t=progress, quiet=reducedMotion.matches;
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
-    drawPour(h,quiet);
     if(rect.top>h*4||rect.bottom<-h){playFilm(false);return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     revealOpening(h,quiet);
@@ -552,14 +552,11 @@
   }
   function initMobile(){
     if(desktop.matches)return;
+    if(!tablet.matches&&!bottleIntro.src)bottleIntro.src='assets/yulus.png';
     const filmSrc=tablet.matches?'assets/WineVid.mp4':'assets/wine-portrait.mp4';
     if(movie.getAttribute('src')!==filmSrc){
       filmPlaying=false;
       movie.src=filmSrc;
-    }
-    if(!tablet.matches&&!pourGlass.querySelector('image').hasAttribute('href')){
-      pourGlass.querySelector('image').setAttribute('href','assets/pour-glass.webp');
-      bottleNeck.querySelector('image').setAttribute('href','assets/pour-bottle.webp');
     }
     if(!stills[1].src){
       for(const img of [front,original,atlas,...sheets.slice(1),...stills.slice(1)]){
