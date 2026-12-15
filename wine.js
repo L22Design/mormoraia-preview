@@ -38,12 +38,14 @@
     border.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
     border.style.opacity=appear*(1-at(3.65,4.22));
     // Push through the regional map into the estate without changing stroke weight.
-    const detail=at(3.36,4.34);
-    const size=Math.min(w*.38,h*.76)*(.105+.895*detail);
+    // Track the region's eased zoom, starting at a two-pixel point.
+    const startZoom=.22;
+    const detail=clamp((zoom-startZoom)/(1-startZoom));
+    const size=2+(Math.min(w*.38,h*.76)-2)*Math.pow(detail,2.8);
     const farm=layer.querySelector('.farm');
     const farmY=(y+150*scale)*(1-detail)+h*.5*detail;
     farm.style.width=size+'px';
-    move(farm,cx-size/2,farmY-size*59.5/181,time<3.36 ? 0 : 1-out);
+    move(farm,cx-size/2,farmY-size*59.5/181,zoom<startZoom ? 0 : 1-out);
     places.forEach(([,px,py],i)=>{
       const label=layer.querySelector('.p'+i);
       const reveal=at(1.85+i*.055,2.28+i*.055);
