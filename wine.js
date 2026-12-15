@@ -37,20 +37,23 @@
     const border=layer.querySelector('.tuscany');
     border.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
     border.style.opacity=appear*(1-at(3.65,4.22));
-    // Push through the regional map into the estate without changing stroke weight.
-    // Track the region's eased zoom, starting at a two-pixel point.
-    const startZoom=.22;
-    const detail=clamp((zoom-startZoom)/(1-startZoom));
-    const size=2+(Math.min(w*.38,h*.76)-2)*Math.pow(detail,2.8);
+    // Keep San Gimignano below the estate as the camera moves in.
+    // The outline and the city share one reversible scroll timeline.
+    const detail=at(3.12,4.27);
+    const size=2+(Math.min(w*.20,h*.38)-2)*detail;
     const farm=layer.querySelector('.farm');
+    const halfHeight=size*59.5/181;
     const farmY=(y+150*scale)*(1-detail)+h*.5*detail;
+    const cityY=y+164*scale;
+    const gap=Math.max(22,Math.min(w*.074,h*.14));
+    const labelY=Math.max(cityY,farmY+halfHeight+gap*at(2.62,3.32));
     farm.style.width=size+'px';
-    move(farm,cx-size/2,farmY-size*59.5/181,zoom<startZoom ? 0 : 1-out);
+    move(farm,cx-size/2,farmY-halfHeight,time<3.12 ? 0 : 1-out);
     places.forEach(([,px,py],i)=>{
       const label=layer.querySelector('.p'+i);
       const reveal=at(1.85+i*.055,2.28+i*.055);
-      const fade=i===4?at(3.62,4.02):at(2.84,3.54);
-      move(label,cx+(px-164)*scale,y+py*scale,reveal*(1-fade));
+      const fade=i===4?at(4.01,4.34):at(2.84,3.54);
+      move(label,cx+(px-164)*scale,i===4?labelY:y+py*scale,reveal*(1-fade));
       label.style.fontSize=(small?(i>=5?16:12):(i===5?26:15)+zoom*3)+'px';
       label.querySelector('b').style.transform='translateY('+(105*(1-reveal-fade))+'%)';
     });
