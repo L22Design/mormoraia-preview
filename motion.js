@@ -31,7 +31,10 @@ reveal(photo, 0, 'mask-right', photoSlot);
 function homeTitle(id, copy, anchor) {
   if (desktopBooking.matches) {
     revealOppositeTitle(node(id), node(anchor));
-    if (copy) reveal(node(copy), .22, id === 1125 ? 'stay-intro-fade' : 'reveal', node(anchor));
+    if (copy) reveal(node(copy), .22, 'stay-intro-fade', node(anchor));
+  } else if (id === 1102) {
+    reveal(node(id), 0, 'reveal', node(anchor));
+    reveal(node(copy), .22, 'stay-intro-fade', node(anchor));
   } else if (copy) sequence([id,copy], .22, node(anchor));
   else reveal(node(id));
 }
