@@ -150,7 +150,7 @@
   object-position: var(--detail-photo-position, center);
 }
 
-.room-detail-gallery[data-room="classic"] .room-detail-photo:nth-of-type(4n + 1) img {
+html:not([data-residence]) .room-detail-gallery[data-room="classic"] .room-detail-photo:nth-of-type(4n + 1) img {
   position: absolute;
   inset: -28.18% auto auto -30.56%;
   width: 130.56%;
@@ -163,11 +163,23 @@
   gap: 12px;
   padding-block: 16px;
   color: #000;
-  font: 400 clamp(16px, 1.39vw, 24px)/1.6 "Satoshi UI", sans-serif;
+  font: 400 24px/1.6 "Satoshi UI", sans-serif;
   letter-spacing: .08em;
 }
 
-.room-photo-total {color: #a4b1bd}
+@font-face {
+  font-family: "Room Caption";
+  src: url("assets/Satoshi-Italic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.room-photo-caption {font: italic 400 1em/1.6 "Room Caption", "Satoshi UI", sans-serif}
+.caption-mobile {display: none}
+@media (max-width: 720px) {
+  .caption-wide {display: none}
+  .caption-mobile {display: inline}
+}
 .room-detail-stage + .site-footer {position: relative; z-index: 1}
 .room-detail-book {display: none}
 
@@ -250,7 +262,7 @@
   .room-detail-photo:nth-of-type(6n + 4) {--photo-mobile-height: 218}
   .room-detail-photo-image {aspect-ratio: var(--photo-mobile-width) / var(--photo-mobile-height)}
   .room-detail-photo figcaption {padding: 0; font-size: 16px}
-  .room-detail-photo:nth-of-type(6n + 3) figcaption {width: 81.43%}
+
 
   .room-detail-book:not([hidden]) {
     position: fixed;

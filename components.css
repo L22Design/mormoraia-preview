@@ -103,14 +103,14 @@ body {background-color: #fff}
  --cta-state-text:var(--light-cta-hover-text)
 }
 [id="booking-toggle"]{color:#111}
-.ds-button[data-name="Button primary dark"]:not([aria-disabled="true"]){color:#fff}
-:is(.ds-button[data-name^="Button primary"],[id="booking-toggle"]):not([aria-disabled="true"]) > :is(span,p){color:inherit}
-:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not([aria-disabled="true"],:disabled):active{
+.ds-button[data-name="Button primary dark"]:not(:where(:not(a))[aria-disabled="true"]){color:#fff}
+:is(.ds-button[data-name^="Button primary"],[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"]) > :is(span,p){color:inherit}
+:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"],:disabled):active{
  background-color:var(--cta-state-fill,var(--dark-cta-hover));
  color:var(--cta-state-text,var(--dark-cta-hover-text))
 }
 @media (any-hover:hover) {
-  :is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not([aria-disabled="true"],:disabled):hover{
+  :is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"],:disabled):hover{
     background-color:var(--cta-state-fill,var(--dark-cta-hover));
     color:var(--cta-state-text,var(--dark-cta-hover-text))
   }
@@ -131,19 +131,19 @@ body {background-color: #fff}
 }
 :is(.ds-text-link,.experience-packages-link,.experience-back,.offer-back,.offer-breadcrumb,
     .room-detail-breadcrumb,.room-detail-explore,.palagio-room-link,.stay-hub a.layout62,
-    .discovery-card-title a,.experience-detail-facts p a):not([aria-disabled="true"]):is(:active,:focus-visible) {
+    .discovery-card-title a,.experience-detail-facts p a):not(:where(:not(a))[aria-disabled="true"]):is(:active,:focus-visible) {
   color:var(--text-link-hover);
 }
 @media (any-hover:hover) {
   :is(.ds-text-link,.experience-packages-link,.experience-back,.offer-back,.offer-breadcrumb,
       .room-detail-breadcrumb,.room-detail-explore,.palagio-room-link,.stay-hub a.layout62,
-      .discovery-card-title a,.experience-detail-facts p a):not([aria-disabled="true"]):hover {
+      .discovery-card-title a,.experience-detail-facts p a):not(:where(:not(a))[aria-disabled="true"]):hover {
     color:var(--text-link-hover);
   }
 }
-.ds-button[aria-disabled="true"]{background:#e6e8ea;pointer-events:none}
-.ds-button[aria-disabled="true"] span{color:#a4b1bd}
-.ds-text-link[aria-disabled="true"]{color:#ccd2d7;pointer-events:none}
+.ds-button:where(:not(a))[aria-disabled="true"]{background:#e6e8ea;pointer-events:none}
+.ds-button:where(:not(a))[aria-disabled="true"] span{color:#a4b1bd}
+.ds-text-link:where(:not(a))[aria-disabled="true"]{color:#ccd2d7;pointer-events:none}
 
 .disclosure-panel {display:grid;grid-template-rows:1fr}
 .disclosure-panel[inert] {grid-template-rows:0fr}
@@ -616,3 +616,9 @@ body {background-color: #fff}
   }
   .footer-socials {justify-self:start}
 }
+
+/* Preview links without destinations keep the presentation styles. */
+a[aria-disabled="true"]:not([href]) {cursor:pointer}
+.residence-room-link {color:inherit;text-decoration:none;transition:color .4s var(--silk)}
+.residence-room-link:is(:hover,:focus-visible) {color:#c7bbb0}
+.residence-room-link:focus-visible {outline:1px solid currentColor;outline-offset:6px}

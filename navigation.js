@@ -336,7 +336,7 @@
   shell.addEventListener('click', event => {
     if (event.defaultPrevented) return;
     const anchor = event.target.closest('a');
-    if (!anchor || (!open && !dropdown.contains(anchor))) return;
+    if (!anchor || !anchor.hasAttribute('href') || (!open && !dropdown.contains(anchor))) return;
     if (open) showMenu(false);
     else {
       currentSection?.link.focus({preventScroll:true});
