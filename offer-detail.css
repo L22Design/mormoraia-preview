@@ -178,7 +178,7 @@
   .offer-info-copy,.offer-step-photo {position:sticky;top:var(--offer-layer-stop)}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .offer-curtain {clip-path:inset(0 0 0 100%);transition:clip-path 1.65s var(--curtain)}
+  .offer-curtain {clip-path:inset(0 0 0 100%);transition:clip-path var(--photo-curtain)}
   .offer-curtain.seen {clip-path:inset(0)}
   .offer-lead-caption {opacity:0;transition:opacity .85s var(--silk) var(--delay,0s)}
   .offer-lead-caption.seen {opacity:1}

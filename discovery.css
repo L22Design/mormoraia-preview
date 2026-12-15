@@ -307,7 +307,7 @@
 @media (width > 1024px) and (prefers-reduced-motion:no-preference) {
   .experience-feature-photo {transform:translate3d(0,var(--feature-shift,0px),0)}
   .experience-feature-photo img {transform:translate3d(0,var(--feature-pan,0px),0) scale(var(--feature-zoom,1))}
-  .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path 1.65s var(--curtain)}
+  .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path var(--photo-curtain)}
   .experience-feature-estate .feature-curtain {clip-path:inset(0 0 0 100%)}
   .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
   .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity 1.12s var(--silk) var(--delay,0s)}

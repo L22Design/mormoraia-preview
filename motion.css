@@ -9,7 +9,7 @@
 #n1143,#n1161{color:white;text-align:center}
 :is(#n1143,#n1161) > .layout219 {font:700 calc(48 * var(--u))/1.4 Boska,serif;white-space:nowrap}
 :is(#n1143,#n1161) > .layout219 em {font-weight:400}
-.reveal{opacity:0;transition:opacity .9s var(--ease) var(--delay,0s),translate .9s var(--ease) var(--delay,0s);translate:0 9px}.reveal.seen{opacity:1;translate:0}.line{scale:0 1;transform-origin:center;transition:scale 1.15s var(--ease) var(--delay,0s)}.line.seen{scale:1}.mask-right,.panel-mask{clip-path:inset(0 0 0 100%);transition:clip-path 1.2s var(--ease)}.panel-mask{clip-path:inset(0 100% 0 0)}.mask-right.seen,.panel-mask.seen{clip-path:inset(0)}
+.reveal{opacity:0;transition:opacity .9s var(--ease) var(--delay,0s),translate .9s var(--ease) var(--delay,0s);translate:0 9px}.reveal.seen{opacity:1;translate:0}.line{scale:0 1;transform-origin:center;transition:scale 1.15s var(--ease) var(--delay,0s)}.line.seen{scale:1}.panel-mask{clip-path:inset(0 100% 0 0)}.panel-mask.seen{clip-path:inset(0)}
 #n1123{position:sticky;top:max(0px,calc((100svh - 800 * var(--u)) / 2))}#n1688,#n1758,#n1762,#n1763{overflow:clip}#n1689,#n1677{pointer-events:none}
 .gallery-window{overflow:clip;touch-action:pan-y;user-select:none;position:relative}.gallery-window:focus-visible{outline:2px solid #a08e76;outline-offset:-3px}.gallery-track{transition:transform .82s var(--ease);width:max-content}.gallery-track>div{overflow:clip}.gallery-window.dragging{cursor:grabbing}#n1893,#n1838,#n1834{display:none}.gallery-cursor{position:fixed;z-index:40;width:clamp(48px,5.55vw,96px);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .15s;transform:translate(-50%,-50%)}.gallery-cursor.on{opacity:1}.gallery-cursor.prev{scale:-1 1;transform:translate(50%,-50%)}@media(pointer:fine){.gallery-window{cursor:none}}
 #n1107,.pinned-stage{position:sticky;top:0}#n1112{display:none}#n1759{height:calc(800 * var(--u) + 80svh)}#n1107{top:max(0px,calc((100svh - 800 * var(--u))/2))}#n1108,#n1341{transform-origin:center}.pin-space{width:100%;position:relative}.closing-space{height:180svh}#n1011{position:sticky;top:0;transform-origin:center}#n1016{top:50%}
@@ -33,7 +33,7 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 
 /* Match the static Regular cut for all 400-weight Satoshi text. */
 @font-face{font-family:Satoshi;src:url(assets/Satoshi-Regular.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
-:root{--ease:cubic-bezier(.22,.61,.21,1);--curtain:cubic-bezier(.45,.02,.16,1)}
+:root{--ease:cubic-bezier(.22,.61,.21,1);--curtain:cubic-bezier(.45,.02,.16,1);--photo-curtain:1.65s var(--curtain)}
 .nav-row .layout18,.mobile-book,.mobile-menu{font:400 16px/1.25 Satoshi,sans-serif}
 .icon-label{display:inline-flex;align-items:center;gap:calc(4 * var(--u));white-space:nowrap}
 .icon-label p{margin:0}
@@ -51,8 +51,6 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 .section-enter.seen{opacity:1}
 .reveal{transition:opacity 1.2s var(--ease) var(--delay,0s),translate 1.4s var(--ease) var(--delay,0s)}
 .line{transition:scale 1.55s var(--curtain) var(--delay,0s)}
-.mask-right{opacity:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.85s var(--curtain),opacity 1.35s var(--ease)}
-.mask-right.seen{opacity:1;clip-path:inset(0)}
 #n1508 img{display:block}
 .panel-slot{position:absolute;left:0;top:calc(184 * var(--u));z-index:2}
 #n1762 .panel-slot{top:calc(106 * var(--u))}
@@ -164,14 +162,14 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 }
 .intro-photo-slot{overflow:clip}
 #n1336.mask-right{
-  clip-path:none;overflow:hidden;transform:translate3d(100%,0,0);opacity:0;
-  transition:transform 1.75s var(--curtain),opacity 1.35s var(--ease);
+  clip-path:none;overflow:hidden;transform:translate3d(100%,0,0);
+  transition:transform var(--photo-curtain);
 }
 #n1336 .intro-photo-inner{
   position:absolute;inset:0;transform:translate3d(-100%,0,0);
-  transition:transform 1.75s var(--curtain);
+  transition:transform var(--photo-curtain);
 }
-#n1336.mask-right.seen,#n1336.seen .intro-photo-inner{opacity:1;transform:translate3d(0,0,0)}
+#n1336.mask-right.seen,#n1336.seen .intro-photo-inner{transform:translate3d(0,0,0)}
 #n1508 img{top:-6%;height:112%}
 #n1480{padding-top:calc(128 * var(--u))}
 #n1479{min-height:calc(636 * var(--u))}
