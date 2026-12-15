@@ -572,13 +572,17 @@ body {background-color: #fff}
 .footer-information {
   grid-row:5;
   display:grid;
-  grid-template-columns:repeat(2,250px) minmax(0,1fr);
+  grid-template-columns:250px 300px minmax(0,1fr);
   grid-template-areas:"contacts location ." "policies company socials";
   gap:var(--footer-info-gap) 32px;
 }
 .footer-contacts {grid-area:contacts}
 .footer-location {grid-area:location}
 .footer-company {grid-area:company}
+.footer-company p:has(a[data-enquiry]),.footer-entries a[data-enquiry] {
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
 .footer-policies {grid-area:policies}
 .footer-socials {grid-area:socials}
 .footer-information section {
