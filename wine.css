@@ -213,7 +213,7 @@
 }
 @media (max-width:720px) {
   #n1139 #n1165 {padding-bottom:96px}
-  .cellar-opening > h2 {margin:96px 32px 64px;text-transform:uppercase}
+  .cellar-opening > h2 {margin:96px 32px 64px;text-transform:none}
   .cellar-bottle {display:block;width:66px;height:250px;object-fit:contain;margin:auto}
   .cellar-ink {width:calc(100% - 64px);margin:32px auto}
   .cellar .transcript {margin-inline:32px}
