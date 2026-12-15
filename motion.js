@@ -127,11 +127,14 @@ function editorialGallery(section, track, slides) {
     const bounds = runway.getBoundingClientRect();
     const start = scrollY + bounds.top - pinTop;
     const fraction = clamp((scrollY-start)/Math.max(1,distance));
-    // Start when the entering section fills the bottom 30% of the viewport.
-    const entrance = reduce.matches ? 1 : clamp((innerHeight * .7 - bounds.top) / (innerHeight * .7));
-    panel.style.setProperty('--title-visibility',easePanel(entrance/.58));
-    panel.style.setProperty('--copy-visibility',easePanel((entrance-.25)/.75));
-    actions.inert = entrance <= .25;
+    // The tablet restaurant uses the same one-shot panel entrance as desktop.
+    if(section.id !== 'n1758' || compact.matches){
+      // Start when the entering section fills the bottom 30% of the viewport.
+      const entrance = reduce.matches ? 1 : clamp((innerHeight * .7 - bounds.top) / (innerHeight * .7));
+      panel.style.setProperty('--title-visibility',easePanel(entrance/.58));
+      panel.style.setProperty('--copy-visibility',easePanel((entrance-.25)/.75));
+      actions.inert = entrance <= .25;
+    }
     const offset = travel * fraction;
     model.position = offset;
     model.start = start;
@@ -145,14 +148,16 @@ function editorialGallery(section, track, slides) {
   function sync() {
     model.active = tabletLayout.matches;
     if(model.active && section.id==='n1758'){
-      const ids = compact.matches ? [1563,1566] : [1563,1565,1566];
+      const ids = [1563,1566];
       activeSlides = ids.map(id => slides.find(slide => slide.id === 'n'+id));
     }else activeSlides = slides;
     if(!model.active && section.id==='n1762'){
       // Repeat the whole panorama so both original framing positions wrap.
       track.replaceChildren(...slides.map(duplicateSlide), ...slides, ...slides.map(duplicateSlide));
     }else track.replaceChildren(...activeSlides);
-    panel.querySelector('.panel-mask').lastElementChild.inert=false;
+    actions.inert=false;
+    panel.style.removeProperty('--title-visibility');
+    panel.style.removeProperty('--copy-visibility');
     track.style.transform = '';
     track.style.transition = '';
     panel.style.transform = '';
