@@ -73,7 +73,8 @@
       const key = link.dataset.navSection;
       const title = document.createElement('a');
       title.className = 'mast-dropdown-title';
-      title.href = link.href;
+      if (link.hasAttribute('href')) title.href = link.href;
+      else title.setAttribute('aria-disabled', 'true');
       title.textContent = link.textContent;
       const list = menuGroups.get(key).choices.cloneNode(true);
       list.className = 'mast-dropdown-links';
@@ -141,7 +142,8 @@
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.textContent = label;
-    link.href = href;
+    if (href) link.href = href;
+    else link.setAttribute('aria-disabled', 'true');
     item.append(link);
     return item;
   }

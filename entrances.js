@@ -31,6 +31,22 @@ function reveal(element, delay = 0, type = 'reveal', trigger = element) {
   entrances.get(trigger).push(element);
 }
 
+// Desktop plays once. Smaller screens replay after a full exit.
+const titleObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting, intersectionRatio, boundingClientRect, rootBounds} of entries) {
+    if (!isIntersecting) target.classList.remove('title-in-view');
+    else if (intersectionRatio >= .8 || boundingClientRect.top < (rootBounds?.top ?? 0))
+      target.classList.add('title-in-view');
+  }
+}, {rootMargin:'0px 0px -5% 0px', threshold:[0, .8]});
+
+function revealOppositeTitle(heading, trigger = heading) {
+  heading.classList.add('opposite-title');
+  [...heading.children].filter(line => !line.matches('.stay-intro-trigger')).forEach((line, index) =>
+    reveal(line, (index % 2) * .12, 'opposite-line', trigger));
+  titleObserver.observe(heading);
+}
+
 function revealInOrder(cues, type) {
   let next = 0;
   let lastStart;
@@ -251,6 +267,7 @@ function animateEditorialPanel(panel, anchor) {
 function trackEditorialIntro(heading) {
   const intro = heading.closest('.stay-intro');
   let target = 0, progress = null, frame = 0, lastTime = 0;
+  revealOppositeTitle(heading);
   intro.classList.add('stay-intro-motion');
 
   function follow(now) {
@@ -259,8 +276,6 @@ function trackEditorialIntro(heading) {
     progress += (target - progress) * factor;
     const settled = Math.abs(target - progress) < .001;
     if (settled) progress = target;
-    intro.style.setProperty('--intro-first', phase(progress, 0, .82));
-    intro.style.setProperty('--intro-second', phase(progress, .09, .91));
     intro.style.setProperty('--intro-copy', phase(progress, .58, 1));
     lastTime = settled ? 0 : now;
     frame = settled ? 0 : requestAnimationFrame(follow);
@@ -320,21 +335,9 @@ function setupAccommodations() {
   const stayHeading = node(1135);
   const stayIntroTrigger = document.querySelector('.stay-intro-trigger');
   const stayIntroCopy = node(1138);
-  [...stayHeading.querySelectorAll('p')].forEach((line, index) =>
-    reveal(line, index * .12, 'stay-heading-reveal', stayIntroTrigger));
+  revealOppositeTitle(stayHeading, stayIntroTrigger);
   reveal(node(1137), 1.02, 'stay-intro-fade', stayIntroTrigger);
   reveal(stayIntroCopy, 1.18, 'stay-intro-fade', stayIntroTrigger);
-
-  // Observe the title itself, including when scroll restoration brings it into view.
-  const stayHeadingObserver = new IntersectionObserver(entries => {
-    const entry = entries.at(-1);
-    if (!entry.isIntersecting) {
-      stayHeading.classList.remove('stay-heading-in-view');
-    } else if (entry.intersectionRatio >= .8 || entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0)) {
-      stayHeading.classList.add('stay-heading-in-view');
-    }
-  }, {rootMargin: '0px 0px -5% 0px', threshold: [0, .8]});
-  stayHeadingObserver.observe(stayHeading);
 
   const stayFrames = [node(1141), node(1159)];
   const stayCards = node(1139);

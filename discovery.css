@@ -315,7 +315,6 @@
   .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity 1.12s var(--silk) var(--delay,0s)}
   .experience-feature .feature-fade.seen,.experience-showcase .discovery-card-enter.seen,.experience-showcase .discovery-card-enter:focus-within {opacity:1}
   .experience-feature .experience-feature-title.feature-fade {transition-duration:1.9s}
-  .experience-feature-title .stay-heading-reveal {opacity:1;translate:none}
 }
 
 @media (max-width:1024px) {
@@ -488,28 +487,9 @@
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
   .experience-feature {
-    --experience-title-duration:.96s;
     --experience-title-stagger:.14s;
     --experience-opening-photo-delay:calc(var(--experience-title-stagger) + .08s);
     --experience-photo-offset-y:-56px;
-  }
-  .experience-feature-title > .stay-heading-reveal {
-    --experience-title-offset:calc(-1 * var(--stay-heading-travel));
-    opacity:0;
-    translate:var(--experience-title-offset) 0;
-    transition:none;
-  }
-  .experience-feature-title > .stay-heading-reveal + .stay-heading-reveal {
-    --experience-title-offset:var(--stay-heading-travel);
-    --experience-title-delay:var(--experience-title-stagger);
-  }
-  .entered .experience-feature-title > .stay-heading-reveal {
-    animation:experience-title-slide var(--experience-title-duration) var(--silk) var(--experience-title-delay,0s) both,
-              hero-fade .78s var(--silk) var(--experience-title-delay,0s) both;
-  }
-  @keyframes experience-title-slide {
-    from {translate:var(--experience-title-offset) 0}
-    to {translate:0 0}
   }
   .experience-feature-photo.feature-curtain {
     opacity:0;
@@ -557,4 +537,14 @@
 @media (prefers-reduced-motion:reduce) {
   .offers-showcase .discovery-card {position:relative}
   .discovery-rule.line {scale:1}
+}
+
+/* The opening title uses a single fade on larger screens. */
+@media (width > 720px) {
+  .experience-feature-title.opposite-title > .opposite-line:nth-child(n) {
+    animation:none;transition:none;opacity:1;translate:none;
+  }
+}
+@media (max-width:720px) {
+  .experience-feature .experience-feature-title.feature-fade {opacity:1;transition:none}
 }

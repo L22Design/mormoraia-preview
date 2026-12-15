@@ -9,9 +9,7 @@
   const introButton = intro.querySelector('.offer-package-button');
 
   presentHero(page, leadPhoto.querySelector('img').currentSrc);
-  for (const line of intro.querySelector('.offer-page-title').children) {
-    reveal(line, 0, 'detail-intro-title-line', intro);
-  }
+  revealOppositeTitle(intro.querySelector('.offer-page-title'), intro);
   reveal(intro.querySelector('.offer-page-rule'), 0, 'detail-intro-line', intro);
   reveal(introCopy, 0, 'detail-intro-part', intro);
   reveal(introButton, 0, 'detail-intro-part', intro);

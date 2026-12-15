@@ -35,15 +35,6 @@
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .stay-intro-motion {--intro-travel:clamp(44px,7vw,112px)}
-  .stay-intro-motion h2 > span {
-    translate:calc(-1 * var(--intro-travel) * (1 - var(--intro-first,0))) 0;
-    opacity:var(--intro-first,0);
-  }
-  .stay-intro-motion h2 > em {
-    translate:calc(var(--intro-travel) * (1 - var(--intro-second,0))) 0;
-    opacity:var(--intro-second,0);
-  }
   .stay-intro-motion .stay-intro-copy {opacity:var(--intro-copy,0)}
   .room-photo-entrance {opacity:0}
   .room-photo-entrance.seen {opacity:1;transition:opacity 1.05s var(--silk)}
@@ -185,7 +176,6 @@
   .stay-page #n1010 {font-size:clamp(16px,5.333vw,20px)}
   .stay-intro {gap:48px;padding:64px 32px}
   .stay-intro h2 {font-size:clamp(36px,12.8vw,48px)}
-  .stay-intro-motion {--intro-travel:44px}
   .stay-intro-copy {gap:48px}
   .stay-intro-paragraph {display:block;margin-top:16px}
   .room-scene,.room-scene:last-child {

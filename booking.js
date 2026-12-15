@@ -4,8 +4,7 @@
   const bookingBar = node(1051);
   const bookingLink = bookingBar.querySelector('a.ds-button');
   const bookingLabel = bookingLink.firstElementChild;
-  const bookingDestination = new URL(bookingLink.href);
-  const emailBooking = bookingDestination.protocol === 'mailto:';
+  const emailBooking = bookingLink.hasAttribute('data-enquiry');
   const dateTrigger = bookingBar.querySelector('.date-trigger');
   const dates = document.getElementById('booking-dates');
   const arrival = dates.querySelector('[name=arrival]');
@@ -54,22 +53,7 @@
       }
       showDates(false);
     }
-    if(emailBooking){
-      const details = [];
-      if(arrival.value) details.push('Check in: '+arrival.value, 'Check out: '+departure.value);
-      for(const input of counts) if(input.value) details.push(input.getAttribute('aria-label')+': '+input.value);
-      bookingLink.href = bookingDestination.href;
-      if(details.length) {
-        const separator = bookingDestination.search ? '&' : '?';
-        bookingLink.href += separator + 'body=' + encodeURIComponent(details.join('\r\n'));
-      }
-      return;
-    }
-    const params=new URLSearchParams();
-    if(arrival.value){params.set('in',arrival.value);params.set('out',departure.value)}
-    const adults=counts[0].valueAsNumber;
-    if(adults>0 && adults<=100 && !(counts[1].valueAsNumber>0) && !(counts[2].valueAsNumber>1))params.set('guests',Array(adults).fill('A').join(','));
-    bookingLink.hash=params.size?'/q&'+params.toString():'';
+    event.preventDefault();
   });
   document.addEventListener('pointerdown',event=>{
     if(!dates.contains(event.target) && event.target!==dateTrigger)showDates(false);

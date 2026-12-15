@@ -130,7 +130,7 @@
   }
   const cards=[...stage.children], name=document.querySelector('#n1211'), oldName=name.textContent;
   const holders=cards.map(card=>card.querySelector('.bottle-view'));
-  const purchase=cards[1].querySelector('a'), oldLink=purchase.href;
+  
   const variety=cards[1].querySelector('.layout238'), oldVariety=variety.innerHTML;
   let p=0,target=0,raf=0,previous=0;
   function render(){
@@ -255,7 +255,7 @@
       ${wines.map(([title,type,year,copy,url])=>`<article class="cellar-card" inert>
       <div><h4>${title}</h4><label>${type}</label></div>
       <small>${year}</small>
-      <div><p lang="it">${copy}</p><a href="https://wineclub.mormoraia.it/en/shop/vino/${url}/" aria-label="Explore ${title}">Explore</a></div></article>`).join('')}
+      <div><p lang="it">${copy}</p><a aria-disabled="true" aria-label="Explore ${title}">Explore</a></div></article>`).join('')}
     </div></div>`;
   section.append(mobile);
   const one=s=>mobile.querySelector(s), all=s=>Array.from(mobile.querySelectorAll(s));
@@ -275,14 +275,8 @@
   let lastView='', pending=0, unit=1, progress=0, snap=0, settling=0;
   movie.muted=true;
   let penProgress=0;
-  const entrance=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting)continue;
-      target.classList.add('entered');
-      entrance.unobserve(target);
-    }
-  });
-  entrance.observe(get('h2'));
+  revealOppositeTitle(get('h2'));
+  revealOppositeTitle(mobile.querySelector('h2'));
 
   function paintWine(index,angle,solo=false){
     const key=solo+':'+index+':'+angle.toFixed(4);
@@ -532,7 +526,7 @@
     cancelAnimationFrame(raf);raf=0;
     if(!desktop.matches){
       video.pause();name.textContent=oldName;
-      purchase.href=oldLink;variety.innerHTML=oldVariety;
+      variety.innerHTML=oldVariety;
       holders.forEach((holder,i)=>cards[i].append(holder));stage.inert=false;
       stage.style.visibility=pin.style.background='';
       cards.forEach(c=>{delete c.turnFrame;c.style.translate='';c.style.opacity=''});
@@ -547,7 +541,6 @@
         if(i!==1)card.querySelector('.layout238').innerHTML=wine[1];
       });
     }
-    purchase.href='https://wineclub.mormoraia.it/en/shop/vino/yulus-syrah-rosso-toscana/';
     variety.textContent='Toscana Syrah';
     if(holders[1].parentNode!==cards[0]){
       cards[0].append(holders[1]);cards[1].append(holders[2]);cards[2].append(holders[0]);

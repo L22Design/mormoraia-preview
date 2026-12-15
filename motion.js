@@ -1,5 +1,3 @@
-const official = 'https://www.mormoraia.it/en/';
-const email = 'mailto:info@mormoraia.it';
 // The first-view timeline is independent of scroll position and clipping.
 const hero = node(986);
 const film = document.getElementById('hero-film');
@@ -71,7 +69,6 @@ function experienceCopy(index,animate) {
   node(1747).textContent=content[0];node(1748).textContent=content[1];
   experienceBooking.firstElementChild.textContent = content[2];
   experienceLink.firstElementChild.textContent = content[3];
-  experienceBooking.href = index<2 ? 'https://visit.mormoraia.it/' : email;
   experienceLink.href = experienceLinks[index];
   experienceFade?.cancel();
   if(animate&&!reduce.matches) {
@@ -564,17 +561,14 @@ function photographyMotion() {
 }
 
 // Ease only the foreground offsets. Native page scrolling remains immediate.
-let wineTarget=64, wineOffset=64, photoTarget=0, photoOffset=0;
+let photoTarget=0, photoOffset=0;
 let followFrame=0, previousTime=0;
 function followScroll(time) {
   const elapsed=previousTime ? Math.min(64,time-previousTime) : 16.7;
   const factor=reduce.matches ? 1 : 1-Math.exp(-elapsed/125);
-  wineOffset+=(wineTarget-wineOffset)*factor;
   photoOffset+=(photoTarget-photoOffset)*factor;
-  const settled=Math.abs(wineTarget-wineOffset)<.045 && Math.abs(photoTarget-photoOffset)<.045;
-  if(settled){wineOffset=wineTarget;photoOffset=photoTarget}
-  node(1173).style.transform='translate3d('+(-wineOffset)+'px,0,0)';
-  node(1174).style.transform='translate3d('+wineOffset+'px,0,0)';
+  const settled=Math.abs(photoTarget-photoOffset)<.045;
+  if(settled){photoOffset=photoTarget}
   introImage.style.transform='translate3d(0,'+photoOffset+'px,0)';
   previousTime=settled?0:time;
   followFrame=settled?0:requestAnimationFrame(followScroll);
@@ -611,11 +605,8 @@ function update(){
  node(1341).style.scale=vertical?small+(1-small)*swap:1+.974*swap;
  photographyMotion();
  for(const draw of editorialTimelines)draw();
- const wineBox=node(1761).getBoundingClientRect();
- const wineProgress=reduced?1:smooth(clamp((h*.98-wineBox.top)/(h*.82)));
  const photoBox=photoSlot.getBoundingClientRect();
  const photoProgress=smooth(clamp((h-photoBox.top)/(h+photoBox.height)));
- wineTarget=64*(1-wineProgress);
  photoTarget=reduced || !photoOpen ? 0 :(2*photoProgress-1)*photoBox.height*.052;
  if(!followFrame)followFrame=requestAnimationFrame(followScroll);
  node(1205).style.transform=tabletLayout.matches?'none':'translateY('+(-node(1205).offsetTop*(reduced?1:pinned(wine,stage)))+'px)';

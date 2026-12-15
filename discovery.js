@@ -4,12 +4,6 @@
   const openingImage = feature?.querySelector('.experience-feature-spa img');
   presentHero(main, compact.matches ? openingImage?.currentSrc : undefined);
 
-  function revealHeading(heading, delay = 0, trigger = heading) {
-    [...heading.children].forEach((line, index) => {
-      reveal(line, delay + index * .14, 'stay-heading-reveal', trigger);
-    });
-  }
-
   function revealFeatureWords(copy) {
     let order = 0;
     for (const sentence of copy.children) {
@@ -39,7 +33,7 @@
       reveal(frame.firstElementChild, 0, 'feature-curtain', frame);
       reveal(index === 0 ? title : copy, .06, 'feature-fade', frame);
     });
-    revealHeading(title, 0);
+    revealOppositeTitle(title);
     feature.dataset.featureMotion = '';
 
     function syncFeatureWords() {
@@ -100,7 +94,7 @@
 
     const heading = main.querySelector('.experience-showcase-heading');
     reveal(heading.querySelector('.discovery-eyebrow'), 0, 'stay-intro-fade', heading);
-    revealHeading(heading.querySelector('h2'), 0, heading);
+    revealOppositeTitle(heading.querySelector('h2'), heading);
     const carouselEntrance = new IntersectionObserver((entries, observer) => {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
@@ -122,7 +116,7 @@
     separator.dataset.motion = '';
     reveal(separator, 0, 'offer-separator');
     reveal(heading.querySelector('.discovery-eyebrow'), 0, 'stay-intro-fade', heading);
-    revealHeading(heading.querySelector('h2'), 0, heading);
+    revealOppositeTitle(heading.querySelector('h2'), heading);
     experienceOffers.querySelectorAll('.experience-offers-copy p').forEach((paragraph, index) => {
       reveal(paragraph, 1.12 + index * .36, 'stay-intro-fade', heading);
     });
@@ -131,15 +125,13 @@
 
   const offers = main.querySelector('.offers-discovery-intro');
   if (offers) {
-    revealHeading(offers.querySelector('h1'), 0, offers);
+    revealOppositeTitle(offers.querySelector('h1'), offers);
     offers.querySelectorAll('p').forEach((paragraph, index) => reveal(paragraph, 1 + .2 * index, 'reveal', offers));
   }
 
   const detail = main.querySelector('.experience-detail-intro');
   if (detail) {
-    for (const line of detail.querySelector('h1').children) {
-      reveal(line, 0, 'detail-intro-title-line', detail);
-    }
+    revealOppositeTitle(detail.querySelector('h1'), detail);
     for (const part of detail.children) {
       if (part.tagName !== 'H1') reveal(part, 0, 'detail-intro-part', detail);
     }

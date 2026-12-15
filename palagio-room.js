@@ -48,7 +48,6 @@
   const footer = document.querySelector('.site-footer');
   const mobileBooking = document.querySelector('.room-detail-book');
   const description = stage.querySelector('.room-detail-description');
-  const bookingSubject = encodeURIComponent(`Il Palagio early access – ${room.name}`);
 
   document.title = `${room.name} | Il Palagio | Mormoraia`;
   document.getElementById('room-detail-title').textContent = room.name;
@@ -56,7 +55,6 @@
   gallery.dataset.room = slug;
   gallery.setAttribute('aria-label', `${room.name} photos`);
   for (const booking of document.querySelectorAll('[data-room-book]')) {
-    booking.href = `mailto:info@mormoraia.it?subject=${bookingSubject}`;
     if (!booking.classList.contains('sticky-booking')) {
       booking.setAttribute('aria-label', `Book ${room.name}`);
     }
