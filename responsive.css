@@ -261,6 +261,10 @@
   #n1479 {min-height:0}
   #n1485 {flex-direction:column;gap:16px}
 }
+@media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
+  /* Keep the next section below the viewport throughout the emblem reveal. */
+  #n1122 .photo-finale {--photo-height:100lvh;--photo-trim:0px}
+}
 @media (max-width:720px) {
   :root {--gutter:32px;--heading:48px}
   .masthead {padding:24px 24px 0}

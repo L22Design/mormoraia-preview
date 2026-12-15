@@ -546,14 +546,15 @@ function photographyMotion() {
   const progress = travel <= 0 ? 0 : clamp(-finale.getBoundingClientRect().top / travel);
   const stacked = tabletLayout.matches;
   const animated = !reduce.matches;
-  const state = [progress, stacked, animated].join('/');
+  const tabletFinale = stacked && !compact.matches;
+  const state = [progress, stacked, tabletFinale, animated].join('/');
   if (state === previousPhotoState) return;
   previousPhotoState = state;
 
   const center = phase(progress, 0, .19);
   const aperture = phase(progress, .19, .43);
   const fadeStart = stacked ? .22 : .46;
-  const opacity = animated ? 1 - phase(progress, fadeStart, 1) : 1;
+  const opacity = animated ? 1 - phase(progress, fadeStart, tabletFinale ? .96 : 1) : 1;
   photoSection.style.setProperty('--caption-opacity', animated ? 1 - center : 1);
   photoSection.style.setProperty('--earlier-photos', stacked && animated && progress > fadeStart ? 'hidden' : 'visible');
   photoWindow.style.setProperty('--photo-shift', stacked || !animated ? '0%' : 25 * (1 - center) + '%');
