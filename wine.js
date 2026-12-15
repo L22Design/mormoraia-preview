@@ -436,26 +436,18 @@
   }
   tablet.addEventListener('change',arrangeOpening);
   arrangeOpening();
-  // Start each layer at its revealed position, without jumping on animationend.
-  const layers=new Map([[secondPhoto,.065],[bottleIntro,-.12],[firstPhoto,.035]]);
-  const origins=new Map();
-  for(const layer of layers.keys()){
-    layer.addEventListener('animationend',event=>{
-      if(!tablet.matches && (event.animationName==='wine-curtain'||event.animationName==='wine-copy')){
-        origins.set(layer,scrollY);
-        scheduleMobile();
-      }
-    });
-  }
+  let bottleOrigin=null;
+  bottleIntro.addEventListener('animationend',event=>{
+    if(!tablet.matches && event.animationName==='wine-copy'){
+      bottleOrigin=scrollY;
+      scheduleMobile();
+    }
+  });
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
-    if(!tablet.matches&&!quiet){
-      const y=scrollY;
-      for(const [layer,speed] of layers){
-        if(!origins.has(layer))continue;
-        const distance=Math.max(-420,Math.min(420,y-origins.get(layer)));
-        layer.style.setProperty('--drift',(speed*distance)+'px');
-      }
+    if(!tablet.matches&&!quiet&&bottleOrigin!==null){
+      const distance=Math.max(-420,Math.min(420,scrollY-bottleOrigin));
+      bottleIntro.style.setProperty('--drift',(-.12*distance)+'px');
     }
     if(cue===cues.length){write(1,pen);return}
     const now=performance.now();

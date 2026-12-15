@@ -231,7 +231,7 @@
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
   .cellar-opening > h2 b {display:inline-block;opacity:0}
   .cellar-opening > h2.entered b {animation:wine-copy var(--rise-motion) calc(var(--letter) * 44ms) both}
-  .cellar-collage img {translate:0 var(--drift,0px)}
+  .cellar-bottle {translate:0 var(--drift,0px)}
   .cellar-bottle {opacity:0}
   .cellar-bottle.entered {animation:wine-copy var(--rise-motion) both}
   .cellar-opening header :is(strong,p).entered {animation:wine-fade var(--text-fade) var(--silk) both}
