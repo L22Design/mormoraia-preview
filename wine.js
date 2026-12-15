@@ -3,7 +3,7 @@
   const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:1025px)');
   const tablet=matchMedia('(min-width:721px) and (max-width:1024px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere<br class="trans-mobile"> detto La Mormoraia,<br class="trans-wide"> con casa per suo uso.<br class="trans-mobile"> Terre lavorative di 46 staiora, 5 staiora di vigna,<br> terreni incolti e boschi. 50 barili di vino.”</p>';
+  const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere<br class="trans-mobile"> detto La Mormoraia,<br class="trans-wide"> con casa per suo uso.<br class="trans-mobile"> Terre lavorative di 46 staiora, 5 staiora di vigna,<br> terreni incolti e boschi. 50 barili di vino.”<strong>Manoscritto del 1536</strong></p>';
 
   // Extra scroll distance inside the film. Keep the bottle and card clocks separate.
   const tourLength=4;
@@ -172,8 +172,8 @@
   function render(){
     const w=innerWidth,h=innerHeight,u=Math.min(w/1728,h/900);
     const step=(a,b)=>ease(clamp((p-a)/(b-a)));
-    const writingStart=.19, photoSpeed=.72, photoHeight=.5544;
-    const filmStart=writingStart+photoHeight/photoSpeed;
+    const harvestStart=.19, photoSpeed=.72, photoHeight=.5544;
+    const filmStart=harvestStart+photoHeight/photoSpeed;
     // Stretch only the ascent. Keep expansion and subsequent cues at their original pace.
     const ascent=1.19, elapsed=p-filmStart;
     const rawFilm=elapsed<0 ? elapsed : elapsed<ascent ? .42*elapsed/ascent : elapsed-ascent+.42;
@@ -197,18 +197,17 @@
     // Lead the copy while retaining the centered Figma crop at rest.
     const drift=.24*(step(copyReady,copyReady+.54)-1+step(-.83,copyReady));
     get('.vineyard-window img').style.transform='translate3d(0,'+(100*drift)+'%,0) scale('+(1+2*Math.abs(drift))+')';
-    const written=step(writingStart,.55);
-    write(written);
+    // The full record fades in before the desktop scene pins.
+    write(1);
     const record=get('.record');
-    get('.transcript').style.opacity=step(.55,.65);
-    const clearance=record.offsetHeight+(w>1024?97:24)+h*(photoSpeed*(p-writingStart)-.6);
-    move(record,0,-Math.max(h*.68*up,clearance));
+    const clearance=record.offsetHeight+(w>1024?97:24)+h*(photoSpeed*(p-harvestStart)-.6);
+    move(record,0,-Math.max(h*.68*up,clearance),step(-.52,-.08));
     [...get('.archive').children].forEach((el,i)=>{
       const t=step(.34+i*.14,i===0 ? .63 : copyReady);
       move(el,0,42*(1-t)-h*archiveTravel,t);
     });
     // One uninterrupted linear pass behind the film, reversible with scroll.
-    const photoTop=1-photoSpeed*(p-writingStart);
+    const photoTop=1-photoSpeed*(p-harvestStart);
     move(get('.harvest'),0,h*photoTop);
     // Lock the pivot until the final card alignment. Axial spin follows the film.
     spin(filmStep(2.34,5.07));
