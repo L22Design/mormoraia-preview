@@ -27,6 +27,24 @@
 
 .room-detail-breadcrumb {display: none}
 
+@media (width > 1024px) {
+  .room-detail-breadcrumb {
+    position: absolute;
+    top: calc(96px + 32px);
+    left: clamp(32px, 3.704vw, 64px);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    color: var(--room-detail-neutral);
+    font: 400 16px/1.6 "Satoshi UI", sans-serif;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+}
+
 .room-detail-hero {
   position: sticky;
   top: 0;
