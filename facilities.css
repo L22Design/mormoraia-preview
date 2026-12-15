@@ -76,7 +76,7 @@
   border:0;
   background:transparent;
   color:inherit;
-  font:400 20px/1.4 "Satoshi UI",sans-serif;
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
   letter-spacing:.04em;
   text-align:left;
   cursor:pointer;
@@ -94,7 +94,7 @@
 .stay-facility-description {
   width:min(100%,370px);
   padding-top:16px;
-  font:300 16px/1.4 "Satoshi UI",sans-serif;
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
   letter-spacing:.04em;
 }
 
@@ -112,10 +112,10 @@
   }
   .stay-facilities-grid > ul + ul li:first-child {padding-block-start:24px}
   .stay-facility {background-image:url(assets/facilities/divider-mobile.svg)}
-  .stay-facility-toggle {font-size:16px}
 }
 @media (max-width:720px) {
   .stay-facilities h2 {font-size:min(48px,12.8vw)}
+  .stay-facility-toggle,.stay-facility-description {font-size:14px}
   .stay-facility-toggle {align-items:start}
   .stay-facility-chevron {align-self:center}
   .stay-facility-break {display:inline}

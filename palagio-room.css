@@ -292,7 +292,8 @@ html:not([data-residence]) .room-detail-gallery[data-room="classic"] .room-detai
 
 .room-word + .room-word {font-weight:300;font-style:italic}
 @media (width > 1024px) {
-  .room-detail-explore {position:absolute;bottom:128px;justify-self:center;font-size:16px;z-index:1}
+  .room-detail-breadcrumb {background:#f5f4f2}
+  .room-detail-explore {background:transparent;position:absolute;bottom:128px;justify-self:center;font-size:16px;z-index:1}
   .room-detail-copy {max-width:100%}
   .room-detail-description {max-width:650px}
   @media (max-height:680px) {

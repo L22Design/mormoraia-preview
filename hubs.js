@@ -15,9 +15,13 @@
         item.style.setProperty('--stay-card-item-delay', (230 + index * 260) + 'ms');
       });
     }
-    const crop = main.querySelector('.stay-hub-card-crop');
-    if (crop) reveal(crop, 0, 'dining-curtain', crop.parentElement);
-    revealInOrder(cards.map(card => ({element:card, anchor:card, after:360})), 'stay-hub-card-motion');
+    const row = main.querySelector('.stay-hub-cards');
+    const dining = row.querySelector('.stay-hub-card-crop');
+    // Trigger all three desktop entrances when the actual photo reaches the viewport.
+    const together = desktopBooking.matches;
+    revealInOrder(cards.map(card => ({
+      element:card, anchor:together ? dining : card, after:together ? 0 : 360
+    })), 'stay-hub-card-motion');
     return;
   }
 

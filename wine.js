@@ -47,8 +47,8 @@
     const cityY=y+164*scale;
     const gap=Math.max(22,Math.min(w*.074,h*.14));
     const desiredY=Math.max(cityY,farmY+halfHeight+gap*at(2.62,3.32));
-    // Keep a full line between the two city names until Siena has faded.
-    const labelY=small ? desiredY : Math.min(desiredY,y+191*scale-30+gap*at(3.54,4.27));
+    // Follow the same map transform as Siena, then ease towards the estate.
+    const labelY=small ? desiredY : cityY+(h*.5+halfHeight+gap-cityY)*detail;
     farm.style.width=size+'px';
     move(farm,cx-size/2,farmY-halfHeight,time<3.12 ? 0 : 1-out);
     places.forEach(([,px,py],i)=>{
@@ -440,8 +440,11 @@
       const offset=quiet ? 0 : Math.max(-18,h*.12+Math.min(filmTravel,-rect.top)*.18);
       openingBottle.style.transform='translate3d(0,'+offset+'px,0)';
     } else {
-      const offset=quiet ? 0 : Math.max(-34,Math.min(50,(h*.48-wineHeading.getBoundingClientRect().top)*.22));
-      mobileStill.firstElementChild.style.transform='translate3d(0,'+offset+'px,0)';
+      const image=mobileStill.firstElementChild;
+      const title=wineHeading.getBoundingClientRect();
+      const stop=title.bottom-opening.getBoundingClientRect().top-mobileStill.offsetTop-image.offsetHeight;
+      const offset=quiet ? stop : Math.min(stop,Math.max(-34,(h*.48-title.top)*.22));
+      image.style.transform='translate3d(0,'+offset+'px,0)';
     }
     if(!quiet&&t>-2.25&&movie.preload==='none'){
       movie.preload='auto';

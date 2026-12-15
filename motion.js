@@ -41,7 +41,6 @@ function homeTitle(id, copy, anchor) {
 homeTitle(1102,1103,1100);
 setupAccommodations();
 homeTitle(1689,null,1688);
-[...node(1725).children].forEach((el,i)=>reveal(el,.22,'reveal',node(1688)));
 [...node(1746).children].forEach((el,i) =>
   reveal(el,[.44,.66,.86][i],'reveal',desktopBooking.matches ? node(1688) : node(1745)));
 homeTitle(1125,1126,1124);
@@ -243,6 +242,9 @@ function nativeFilmstrip(container, track, slides, selection, select, clickDirec
   }
   function recenter() {
     if (!cycle || destination !== null) return;
+    // Fractional widths can round scrollLeft just below the first stop.
+    // Avoid wrapping by an entire cycle when already at that stop.
+    if (Math.abs(container.scrollLeft-origin) <= 1) return;
     const next = origin + position();
     const shift = next-container.scrollLeft;
     if (Math.abs(shift) <= 1) return;
@@ -327,6 +329,8 @@ function gallery(id,label,icon,onChange) {
   container.className='gallery-window';
   container.setAttribute('role','region');container.setAttribute('aria-label',label+' gallery. Use left and right arrow keys to browse.');container.tabIndex=0;
   track.before(container);container.append(track);
+  // One entrance for the viewport keeps originals and loop copies in sync.
+  if (id===1725 && desktopBooking.matches) reveal(container,.22,'reveal',node(1688));
   if(id===1340||id===1118){
     Object.assign(container.style,{position:'absolute',top:'0',left:'30.8%',width:'69.2%'});
     Object.assign(track.style,{position:'relative',left:'0',top:'0'});
