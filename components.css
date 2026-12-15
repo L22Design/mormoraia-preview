@@ -95,25 +95,76 @@ body {background-color: #fff}
  --dark-cta-fade:.72s cubic-bezier(.42,.04,.32,1);
  --detail-fade-duration:.4s;
 }
-:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]){
- transition:background-color var(--dark-cta-fade),color var(--dark-cta-fade),border-color .42s var(--ease)
+/* Keep the hit area and text metrics fixed. Only the painted surface contracts. */
+.ds-button.primary-cta {
+  --cta-base:#000;
+  --cta-ink:#fff;
+  --cta-state-fill:var(--dark-cta-hover);
+  --cta-state-text:var(--dark-cta-hover-text);
+  --cta-shift:20px;
+  --cta-motion:.48s cubic-bezier(.22,1,.36,1);
+  position:relative;
+  isolation:isolate;
+  background-color:transparent!important;
 }
-:is(.ds-button[data-name="Button primary light"],[id="booking-toggle"]){
- --cta-state-fill:var(--light-cta-hover);
- --cta-state-text:var(--light-cta-hover-text)
+.primary-cta:is([data-name="Button primary light"],#booking-toggle) {
+  --cta-base:#fff;
+  --cta-ink:#000;
+  --cta-state-fill:var(--light-cta-hover);
+  --cta-state-text:var(--light-cta-hover-text);
 }
-[id="booking-toggle"]{color:#111}
-.ds-button[data-name="Button primary dark"]:not(:where(:not(a))[aria-disabled="true"]){color:#fff}
-:is(.ds-button[data-name^="Button primary"],[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"]) > :is(span,p){color:inherit}
-:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"],:disabled):active{
- background-color:var(--cta-state-fill,var(--dark-cta-hover));
- color:var(--cta-state-text,var(--dark-cta-hover-text))
+@media (width > 1024px) {
+  .palagio-page .room-panel .primary-cta {
+    --cta-base:#fff;
+    --cta-ink:#000;
+    --cta-state-fill:var(--light-cta-hover);
+    --cta-state-text:var(--light-cta-hover-text);
+  }
+}
+@media (720px < width <= 1024px) {
+  .experience-showcase .primary-cta {--cta-base:#fff;--cta-ink:#000}
+}
+.offers-showcase .primary-cta {--cta-base:#fff;--cta-ink:#000}
+.ds-button.primary-cta.stay-hub-card-cta {--cta-shift:12px}
+@media (max-width:720px) {
+  .ds-button.primary-cta.sticky-booking {--cta-shift:12px}
+}
+.ds-button.primary-cta::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:var(--cta-inset,0px);
+  background-color:var(--cta-paint,var(--cta-base));
+  transition:inset var(--cta-motion),background-color var(--cta-motion);
+}
+.ds-button.primary-cta > span.cta-copy:first-child {font:inherit;letter-spacing:inherit}
+.ds-button.primary-cta > span:first-child {
+  position:relative;
+  translate:calc(-1 * var(--cta-arrow,0) * var(--cta-shift)) 0;
+  color:var(--cta-color,var(--cta-ink))!important;
+  transition:translate var(--cta-motion),color var(--cta-motion);
+}
+.primary-cta > span:first-child::after {
+  content:"";position:absolute;pointer-events:none;top:50%;
+  left:calc(100% + 2 * var(--cta-shift) - 16px);
+  width:16px;height:16px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8H14L8.333 2.333M14 8l-5.667 5.667' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:var(--cta-arrow,0);
+  translate:calc((var(--cta-arrow,0) - 1) * 12px) -50%;
+  transition:opacity .16s ease,translate .32s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--cta-enter,0s);
 }
 @media (any-hover:hover) {
-  :is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not(:where(:not(a))[aria-disabled="true"],:disabled):hover{
-    background-color:var(--cta-state-fill,var(--dark-cta-hover));
-    color:var(--cta-state-text,var(--dark-cta-hover-text))
+  .primary-cta:not(:disabled):hover {
+    --cta-inset:4px;--cta-arrow:1;--cta-enter:.16s;
+    --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
   }
+}
+.primary-cta:not(:disabled):is(:focus-visible,:active) {
+  --cta-inset:4px;--cta-arrow:1;--cta-enter:.16s;
+  --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
+}
+@media (prefers-reduced-motion:reduce) {
+  .ds-button.primary-cta::after,.ds-button.primary-cta > span:first-child,
+  .ds-button.primary-cta > span:first-child::after {transition:none}
 }
 @media (width > 720px) and (hover:hover) and (pointer:fine) {
   .ds-button[data-name="Button secondary light"]:hover{border-color:var(--ink)}
