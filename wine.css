@@ -155,8 +155,8 @@
 }
 
 .wine-map .estate-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:auto;filter:brightness(0) invert(1);opacity:0}
-@media(min-width:721px){#n1761 .trans-mobile{display:none}}
-@media(max-width:720px){#n1761 .trans-wide{display:none}}
+@media(min-width:1025px){#n1761 .trans-mobile{display:none}}
+@media(max-width:1024px){#n1761 .trans-wide{display:none}}
 @media(max-width:1024px){
  .wine-map .estate-logo{width:180px}
 }
@@ -175,7 +175,8 @@
 }
 @media(min-width:721px) and (max-width:1024px){
  .cellar{--pin-offset:calc(max(560px,(100lvh + 391px) / 2) + min(14lvh,160px));line-height:1.4}
- .cellar header{padding:64px}
+ #n1139 :is(#n1147,#n1165){padding-bottom:96px}
+ .cellar header{padding:96px 64px 64px}
  .cellar :is(h2,h3,h4),.cellar-view .art-title{font-size:min(60px,8svh)}
  .cellar header h2{font-size:60px;text-transform:none}
  @media(prefers-reduced-motion:no-preference){
@@ -184,11 +185,11 @@
    .cellar header h2.opposite-title.wine-read > .opposite-line{opacity:1;translate:none}
  }
  .cellar header .tablet-break{display:inline}
- .cellar .cellar-bw{width:min(73.39vw,calc(100% - 198px));height:327px;margin:0 0 0 64px}
+ .cellar .cellar-bw{width:calc(100% - 128px);height:327px;margin:0 64px}
  .cellar .cellar-parallax{display:block;position:relative;height:0;pointer-events:none}
  .cellar-parallax img{position:absolute;left:64px;top:29px;width:132px;height:500px;object-fit:contain}
- .cellar-ink{width:414px;margin:48px 90.5px 32px auto}
- .cellar .transcript{width:440px;margin:0 77.5px 0 auto;padding-bottom:48px}
+ .cellar-ink{width:343px;margin:64px 100.5px 48px auto}
+ .cellar .transcript{width:416px;margin:0 64px 0 auto;padding-bottom:64px}
  .cellar-cover{background:transparent;padding-bottom:64px}
  .cellar-cover img{width:min(55.914vw,calc(100% - 328px));height:391px;margin-inline:auto 64px}
  .cellar-film{padding-inline:64px}
@@ -211,6 +212,7 @@
   #n1746 #n1747 {font:700 32px/1.4 Boska,serif;letter-spacing:.04em}
 }
 @media (max-width:720px) {
+  #n1139 #n1165 {padding-bottom:96px}
   .cellar-opening > h2 {margin:96px 32px 64px;text-transform:uppercase}
   .cellar-bottle {display:block;width:92px;height:350px;object-fit:contain;margin:auto}
   .cellar-ink {width:calc(100% - 64px);margin:32px auto}
