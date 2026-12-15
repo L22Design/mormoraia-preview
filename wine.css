@@ -172,7 +172,7 @@
  #n1761 .wine-stage .ds-button{width:calc(327 * var(--u));height:calc(48 * var(--u));padding:0;font-size:max(12px,calc(16 * var(--u)))}
 }
 @media(min-width:721px) and (max-width:1024px){
- .cellar{--pin-offset:max(560px,calc((100lvh + 391px) / 2));line-height:1.4}
+ .cellar{--pin-offset:calc(max(560px,(100lvh + 391px) / 2) + min(14lvh,160px));line-height:1.4}
  .cellar header{padding:64px}
  .cellar :is(h2,h3,h4),.cellar-view .art-title{font-size:min(60px,8svh)}
  .cellar header h2{font-size:60px;text-transform:none}
@@ -208,9 +208,8 @@
 @media (width > 1024px) {
   #n1746 #n1747 {font:700 32px/1.4 Boska,serif;letter-spacing:.04em}
 }
-.wine-mobile-still {display:none}
+.wine-pour {display:none}
 @media (max-width:720px) {
   .cellar header {padding-top:64px}
-  .wine-mobile-still {display:block;position:absolute;top:48px;left:73.6%;width:35px;pointer-events:none}
-  .wine-mobile-still img {display:block;width:100%;height:134px;object-fit:contain}
+  .wine-pour {display:block;width:100%;height:auto;overflow:hidden;background:white;pointer-events:none}
 }

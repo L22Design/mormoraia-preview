@@ -274,7 +274,16 @@
     ['OSTREA','Vernaccia di San Gimignano<br>Selezione','2024','Le uve sono raccolte e selezionate dal nostro singolo vigneto più vecchio, di circa 40 anni.','ostrea-vernaccia-di-san-gimignano-selezione']
   ];
   mobile.innerHTML=`
-    <div class="cellar-opening"><header><div class="wine-mobile-still" aria-hidden="true"><img src="assets/yulus.png" alt=""></div><h2><span>Written</span><span>in Wine.</span></h2>
+    <div class="cellar-opening">
+      <svg class="wine-pour" viewBox="0 0 375 280" aria-hidden="true">
+        <g transform="translate(19.912 39) rotate(22.2525)">
+          <svg width="170.859" height="298.165" overflow="hidden"><image x="-4.115%" width="108.231%" height="110.199%" preserveAspectRatio="none"/></svg>
+        </g>
+        <g transform="translate(178 26.5) rotate(-30)">
+          <svg width="137" height="500" overflow="hidden"><image x="-20.074%" y="-2.879%" width="139.411%" height="104.95%" preserveAspectRatio="none"/></svg>
+        </g>
+      </svg>
+      <header><h2><span>Written</span><span>in Wine.</span></h2>
     <strong>An ancient manuscript. A familiar name.<br class="tablet-break"> And a vineyard already part of our story.</strong>
     <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
@@ -288,7 +297,7 @@
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
     </div>
     <div class="cellar-run"><div class="cellar-film-track">
-      <div class="cellar-film"><video muted playsinline loop preload="none" src="assets/WineVid.mp4"></video>
+      <div class="cellar-film"><video muted playsinline loop preload="none"></video>
         <h3><span>The Land<br>We Tend.</span><span>The Harvest<br>We Share.</span></h3>${mapMarkup}</div>
     </div><div class="cellar-view">
       <div class="art-title">The Art<br><em>of Wine</em></div>
@@ -328,8 +337,21 @@
   revealOppositeTitle(get('h2'));
   const wineHeading=mobile.querySelector('h2');
   revealOppositeTitle(wineHeading);
-  const mobileStill=one('.wine-mobile-still');
-  reveal(mobileStill,0,'reveal',wineHeading);
+  const pour=one('.wine-pour'), [pourGlass,bottleNeck]=pour.children;
+  let pourProgress=0, lastPourY=-1;
+  function drawPour(h,quiet){
+    if(tablet.matches||pourProgress===1)return;
+    const y=window.scrollY, down=y>lastPourY;
+    lastPourY=y;
+    if(!down&&!quiet)return;
+    // Keep the furthest pose when scrolling back through the opening.
+    const next=quiet ? 1 : clamp((h*.94-pour.getBoundingClientRect().top)/(h*.62));
+    if(next<=pourProgress)return;
+    pourProgress=next;
+    const f=ease(next);
+    pourGlass.setAttribute('transform',`translate(${19.912+37.931*f} ${39-.80977*f}) rotate(${22.2525+12.67765*f})`);
+    bottleNeck.setAttribute('transform',`translate(${178-40.59953*f} ${26.5+64.25397*f}) rotate(${-30-21.12065*f})`);
+  }
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -457,19 +479,14 @@
     if(raw>=1)tour(screen,raw,innerWidth,filmTravel,true);
     const t=progress, quiet=reducedMotion.matches;
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
+    drawPour(h,quiet);
     if(rect.top>h*4||rect.bottom<-h){playFilm(false);return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     revealOpening(h,quiet);
     // Keep the decorative still behind the film. The spin canvas has its own clock.
     if(tablet.matches){
-      const offset=quiet ? 0 : Math.max(-18,h*.12+Math.min(filmTravel,-rect.top)*.18);
+      const offset=quiet ? 0 : Math.max(-96,Math.min(96,(rect.top-h*.55)*.22));
       openingBottle.style.transform='translate3d(0,'+offset+'px,0)';
-    } else {
-      const image=mobileStill.firstElementChild;
-      const title=wineHeading.getBoundingClientRect();
-      const stop=title.bottom-opening.getBoundingClientRect().top-mobileStill.offsetTop-image.offsetHeight;
-      const offset=quiet ? stop : Math.min(stop,Math.max(-34,(h*.48-title.top)*.22));
-      image.style.transform='translate3d(0,'+offset+'px,0)';
     }
     if(!quiet&&t>-2.25&&movie.preload==='none'){
       movie.preload='auto';
@@ -539,6 +556,15 @@
   }
   function initMobile(){
     if(desktop.matches)return;
+    const filmSrc=tablet.matches?'assets/WineVid.mp4':'assets/wine-portrait.mp4';
+    if(movie.getAttribute('src')!==filmSrc){
+      filmPlaying=false;
+      movie.src=filmSrc;
+    }
+    if(!tablet.matches&&!pourGlass.querySelector('image').hasAttribute('href')){
+      pourGlass.querySelector('image').setAttribute('href','assets/pour-glass.webp');
+      bottleNeck.querySelector('image').setAttribute('href','assets/pour-bottle.webp');
+    }
     if(!stills[1].src){
       for(const img of [front,original,atlas,...sheets.slice(1),...stills.slice(1)]){
         img.addEventListener('load',()=>{lastView='';lastFrame=-1;scheduleMobile()});
