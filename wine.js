@@ -169,7 +169,15 @@
   
   const variety=cards[1].querySelector('.layout238'), oldVariety=variety.innerHTML;
   let p=0,target=0,raf=0,previous=0,wasFilmVisible=false;
-  function render(){
+  const titleStart=.36, recordDelay=660, recordCatchup=320;
+  let titleStartedAt=null;
+  function recordFollow(now){
+    if(p<=titleStart){titleStartedAt=null;return 0}
+    if(reducedMotion.matches)return 1;
+    if(titleStartedAt===null)titleStartedAt=now;
+    return ease(clamp((now-titleStartedAt-recordDelay)/recordCatchup));
+  }
+  function render(now=performance.now()){
     const w=innerWidth,h=innerHeight,u=Math.min(w/1728,h/900);
     const step=(a,b)=>ease(clamp((p-a)/(b-a)));
     const harvestStart=.19, photoSpeed=.72, photoHeight=.5544;
@@ -186,7 +194,8 @@
     // #F5F4F2 to #E4ACAC under the full film, then #F5F4F2 with the side cards.
     const rose=filmStep(1.14,1.34);
     pin.style.background='rgb('+(245-17*rose+17*finish)+','+(244-72*rose+72*finish)+','+(242-70*rose+70*finish)+')';
-    move(get('h2'),0,-h*Math.max(0,p-.36));
+    const titleTravel=h*Math.max(0,p-titleStart);
+    move(get('h2'),0,-titleTravel);
     const copyReady=.78;
     // One scroll distance for the column, with no intermediate holds.
     const archiveTravel=Math.min(1.1,Math.max(0,p-copyReady));
@@ -200,15 +209,16 @@
     // The full record fades in before the desktop scene pins.
     write(1);
     const record=get('.record');
-    const clearance=record.offsetHeight+(w>1024?97:24)+h*(photoSpeed*(p-harvestStart)-.6);
-    move(record,0,-Math.max(h*.68*up,clearance),step(-.52,-.08));
+    const recordBottom=h*.4+record.offsetHeight+97;
+    const photoTop=h*(1-photoSpeed*(p-harvestStart));
+    const recordTravel=recordFollow(now)*Math.max(titleTravel*photoSpeed,h*.68*up,recordBottom-photoTop);
+    move(record,0,-recordTravel,step(-.52,-.08));
     [...get('.archive').children].forEach((el,i)=>{
       const t=step(.34+i*.14,i===0 ? .63 : copyReady);
       move(el,0,42*(1-t)-h*archiveTravel,t);
     });
-    // One uninterrupted linear pass behind the film, reversible with scroll.
-    const photoTop=1-photoSpeed*(p-harvestStart);
-    move(get('.harvest'),0,h*photoTop);
+    // Keep the photo clear of the caption during the delayed departure.
+    move(get('.harvest'),0,Math.max(photoTop,recordBottom-recordTravel));
     // Lock the pivot until the final card alignment. Axial spin follows the film.
     spin(filmStep(2.34,5.07));
     const wide=w>1024;
@@ -255,8 +265,9 @@
     p+=(target-p)*(1-Math.exp(-Math.min(80,now-previous)/(innerWidth>1024&&p<.8?145:83)));
     previous=now;
     if(Math.abs(target-p)<.0005)p=target;
-    render();
-    if(target!==p)raf=requestAnimationFrame(tick);
+    render(now);
+    const following=titleStartedAt!==null && now-titleStartedAt<recordDelay+recordCatchup;
+    if(target!==p||following)raf=requestAnimationFrame(tick);
   }
   function update(){
     if(!desktop.matches)return;
@@ -674,7 +685,10 @@
       front.src='assets/yulus.png';original.src='assets/manuscript-1536.webp';
       atlas.src='assets/yulus-spin.webp';
     }
-    update();p=target;render();
+    update();p=target;
+    // Restoring an already-scrolled page should show its settled position.
+    titleStartedAt=p>titleStart ? performance.now()-recordDelay-recordCatchup : null;
+    render();
   }
   addEventListener('scroll',update,{passive:true});
   let lastWidth=innerWidth;
