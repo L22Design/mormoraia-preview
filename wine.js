@@ -1,6 +1,7 @@
 (() => {
   const section=document.querySelector('#n1761'), pin=section.querySelector('.wine-pin');
-  const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:721px)');
+  const stage=pin.querySelector('.wine-stage'), desktop=matchMedia('(min-width:1025px)');
+  const tablet=matchMedia('(min-width:721px) and (max-width:1024px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const transcript='<p class="transcript" lang="it">“Giomo Giomi ha nella villa di Mucchio un podere<br class="trans-mobile"> detto La Mormoraia,<br class="trans-wide"> con casa per suo uso.<br class="trans-mobile"> Terre lavorative di 46 staiora, 5 staiora di vigna,<br> terreni incolti e boschi. 50 barili di vino.”</p>';
 
@@ -227,7 +228,7 @@
     target=reducedMotion.matches?end:Math.max(-1,Math.min(end,-section.getBoundingClientRect().top*end/Math.max(1,section.offsetHeight-pin.offsetHeight)));
     if(!raf&&target!==p){previous=performance.now();raf=requestAnimationFrame(tick)}
   }
-  // Mobile keeps the editorial opening in normal flow, followed by one sticky scene.
+  // Mobile and tablet keep the editorial opening in normal flow, followed by one sticky scene.
   const mobile=document.createElement('div');
   mobile.className='cellar';
   const wines=[
@@ -237,10 +238,14 @@
   ];
   mobile.innerHTML=`
     <div class="cellar-opening"><header><h2><span>Written</span><span>in Wine.</span></h2>
-    <strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
+    <strong>An ancient manuscript. A familiar name.<br class="tablet-break"> And a vineyard already part of our story.</strong>
     <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
-    <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
+    <picture class="cellar-landscape">
+      <source media="(min-width:721px)" srcset="assets/wine-16-desktop.webp">
+      <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
+    </picture>
+    <div class="cellar-parallax" aria-hidden="true"><img src="assets/yulus.png" alt=""></div>
     <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
     ${transcript}
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
@@ -267,6 +272,14 @@
   const movie=one('video'), screen=one('.cellar-film'), line=one('.cellar-line');
   const pen=one('.cellar-ink'), glass=one('.cellar-spin'), brush=glass.getContext('2d');
   const details=all('article'), intro=all('header strong,header p'), headlines=all('h3 span');
+  const openingBottle=one('.cellar-parallax img');
+  const mobileCopy=intro[1].innerHTML;
+  const tabletCopy='Long before our time, a handwritten record described a property belonging to Giomo Giomi. Its name was La Mormoraia. Among its fields and woodland,<br> over half a hectare was already dedicated to growing grapes.';
+  function syncCopy(){
+    intro[1].innerHTML=tablet.matches ? tabletCopy : mobileCopy;
+  }
+  tablet.addEventListener('change',syncCopy);
+  syncCopy();
   const words=get('.estate-words').textContent.trim().split(/\s+/).map(word=>{
     const span=document.createElement('span');span.textContent=word;line.append(span,' ');return span;
   });
@@ -325,6 +338,7 @@
   const cues=[one('h2'),...intro,firstPhoto,pen,translation,secondPhoto];
   // Minimum separation when a deep link or a fast swipe brings several cues into view.
   const intervals=[0,440,185,165,200,280,0,230];
+  const tabletIntervals=[0,220,220,220,200,280,0,230];
   let cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
@@ -339,7 +353,7 @@
     while(cue<eligible){
       const item=cues[cue];
       const skip=quiet||top+item.offsetTop+item.offsetHeight<0;
-      if(!skip&&now-lastCue<intervals[cue]){scheduleMobile();break}
+      if(!skip&&now-lastCue<(tablet.matches ? tabletIntervals : intervals)[cue]){scheduleMobile();break}
       if(item===pen){
         if(!original.naturalWidth&&!original.complete)return;
         const dt=inkTime?Math.min(48,now-inkTime):16;
@@ -390,6 +404,11 @@
     if(rect.top>h*4||rect.bottom<-h){playFilm(false);return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     revealOpening(h,quiet);
+    // Keep the decorative still behind the film. The spin canvas has its own clock.
+    if(tablet.matches){
+      const offset=quiet ? 0 : Math.min(196, Math.max(-18, (h*.62-rect.top)*.24));
+      openingBottle.style.transform='translate3d(0,'+offset+'px,0)';
+    }
     if(!quiet&&t>-2.25&&movie.preload==='none'){
       movie.preload='auto';
       movie.load();
