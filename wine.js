@@ -279,7 +279,7 @@
         <svg width="375" height="280" overflow="hidden"><g transform="translate(19.912 39) rotate(22.2525)">
           <svg width="170.859" height="298.165" overflow="hidden"><image x="-4.115%" width="108.231%" height="110.199%" preserveAspectRatio="none"/></svg>
         </g></svg>
-        <g transform="translate(178 26.5) rotate(-30)">
+        <g transform="translate(178 50.5) rotate(-30)">
           <svg width="137" height="500" overflow="visible"><image x="-20.074%" y="-2.879%" width="139.411%" height="104.95%" preserveAspectRatio="none"/></svg>
         </g>
       </svg>
@@ -346,7 +346,7 @@
     pourProgress=next;
     const f=ease(next);
     pourGlass.setAttribute('transform',`translate(${19.912+37.931*f} ${39-.80977*f}) rotate(${22.2525+12.67765*f})`);
-    bottleNeck.setAttribute('transform',`translate(${178-40.59953*f} ${26.5+64.25397*f}) rotate(${-30-21.12065*f})`);
+    bottleNeck.setAttribute('transform',`translate(${178-40.59953*f} ${50.5+40.25397*f}) rotate(${-30-21.12065*f})`);
   }
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
