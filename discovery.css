@@ -97,10 +97,9 @@
   display:grid;
   justify-items:center;
   gap:64px;
-  overflow:clip;
   text-align:center;
 }
-.experience-showcase-heading {padding-inline:24px}
+.experience-showcase-heading {padding-inline:24px;overflow:clip}
 .experience-showcase-heading .discovery-heading,.experience-offers-heading .discovery-heading {font-size:60px}
 .experience-scroll-runway {display:contents}
 .experience-showcase[data-scroll-carousel] .experience-scroll-runway {display:block;min-width:0}
@@ -142,7 +141,6 @@
   justify-items:center;
   gap:64px;
   padding:64px var(--discovery-gutter) clamp(96px,9.259vw,160px);
-  overflow:clip;
 }
 .experience-offers-copy {
   display:grid;
