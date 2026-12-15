@@ -283,9 +283,9 @@
   mobile.innerHTML=`
     <div class="cellar-opening">
       <header><h2><span>Written</span><span>in Wine.</span></h2>
-    <strong>${wineLead}A vineyard part of our story.</strong>
-    <p>${wineStory}</p>
-    <p>${wineClosing}</p></header>
+    <strong>${wineLead.replace(". A",'. <br class="phone-break">A')}A vineyard part of our story.</strong>
+    <p>${wineStory.replace(' <em>', ' <br class="phone-break"><em>')}</p>
+    <p>${wineClosing.replace('. The', '. <br class="phone-break">The')}</p></header>
     <picture class="cellar-landscape">
       <source srcset="assets/wine-16-desktop.webp">
       <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
@@ -406,31 +406,24 @@
 
   const firstPhoto=one('.cellar-bw'), secondPhoto=one('.cellar-cover img');
   const translation=one('.transcript');
-  const bottleIntro=new Image(79,300);
-  bottleIntro.className='cellar-bottle';
-  bottleIntro.alt='Yulus';
   const copyHeader=one('header'), landscape=one('.cellar-landscape');
   const parallax=one('.cellar-parallax');
   const cover=one('.cellar-cover');
-  const collage=document.createElement('div');
-  collage.className='cellar-collage';
-  const phoneCues=[phoneTitle,...intro,pen,translation,secondPhoto,bottleIntro,firstPhoto];
+  const phoneCues=[phoneTitle,...intro,firstPhoto,pen,translation,secondPhoto];
   const tabletCues=[wineHeading,...intro,firstPhoto,pen,translation,secondPhoto];
-  const intervals=[0,800,180,160,280,0,320,300,260];
+  const intervals=[0,800,180,160,280,320,0,320];
   const tabletIntervals=[0,220,220,220,200,280,0,230];
   let cues, cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
   function arrangeOpening(){
     phoneTitle.remove();
     if(tablet.matches){
-      bottleIntro.remove();
       copyHeader.prepend(wineHeading);
       opening.prepend(copyHeader,landscape,parallax,pen,translation,cover);
-      collage.remove();
       cues=tabletCues;
     }else{
       wineHeading.remove();
-      collage.append(cover,bottleIntro,landscape);
-      opening.prepend(phoneTitle,copyHeader,pen,translation,collage);
+      parallax.remove();
+      opening.prepend(phoneTitle,copyHeader,landscape,pen,translation,cover);
       cues=phoneCues;
     }
     cue=eligible=0;
@@ -439,19 +432,8 @@
   }
   tablet.addEventListener('change',arrangeOpening);
   arrangeOpening();
-  let bottleOrigin=null;
-  bottleIntro.addEventListener('animationend',event=>{
-    if(!tablet.matches && event.animationName==='wine-copy'){
-      bottleOrigin=scrollY;
-      scheduleMobile();
-    }
-  });
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
-    if(!tablet.matches&&!quiet&&bottleOrigin!==null){
-      const distance=Math.max(-420,Math.min(420,scrollY-bottleOrigin));
-      bottleIntro.style.setProperty('--drift',(-.12*distance)+'px');
-    }
     if(cue===cues.length){write(1,pen);return}
     const now=performance.now();
     const top=mobile.getBoundingClientRect().top;
@@ -588,7 +570,6 @@
   }
   function initMobile(){
     if(desktop.matches)return;
-    if(!tablet.matches&&!bottleIntro.src)bottleIntro.src='assets/yulus.png';
     const filmSrc=tablet.matches?'assets/WineVid.mp4':'assets/wine-portrait.mp4';
     if(movie.getAttribute('src')!==filmSrc){
       filmPlaying=false;

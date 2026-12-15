@@ -28,7 +28,7 @@
 #n1761 #n1205 .bottle-view{display:none}
 @media(prefers-reduced-motion:reduce){#n1761{height:100svh}}
 }
-.cellar,.cellar-parallax,.tablet-break{display:none}
+.cellar,.cellar-parallax,.tablet-break,.phone-break{display:none}
 @media(min-width:721px){
   #n1761 :is(.archive,.cellar-opening header) em {font-family:"Manuscript Caption",sans-serif;font-style:italic}
 }
@@ -217,16 +217,14 @@
   .cellar {--pin-offset:100lvh}
   .cellar-opening {position:sticky;top:calc(100dvh - var(--opening-height,200vh))}
   .cellar-opening > h2 {margin:96px 32px 32px;text-transform:none}
-  .cellar header {padding:0 32px 32px}
+  .cellar header {padding:0 32px 64px}
   .cellar header strong {margin-top:0}
-  .cellar-collage {display:grid;grid-template-columns:100%;padding:64px 0 128px}
-  .cellar-collage > *, .cellar-collage .cellar-bw {grid-area:1/1;align-self:start}
-  .cellar-collage .cellar-cover {background:transparent}
-  .cellar-cover img {width:calc(100% - 78px);height:292px;margin-left:auto;margin-right:0;--closed:inset(0 0 0 100%)}
-  .cellar-bottle {display:block;width:79px;height:300px;object-fit:contain;margin:88px 0 0 32px;z-index:1}
-  .cellar-collage .cellar-bw {width:calc(100% - 64px);aspect-ratio:311/165;margin:420px 32px 0;--closed:inset(0 100% 0 0)}
-  .cellar-ink {width:calc(100% - 64px);margin:32px auto}
-  .cellar .transcript {margin-inline:32px;padding-bottom:32px}
+  .cellar header .phone-break {display:inline}
+  .cellar-bw {width:100%;aspect-ratio:375/199}
+  .cellar-ink {width:calc(100% - 64px);margin:64px auto 32px}
+  .cellar .transcript {margin-inline:32px;padding-bottom:64px}
+  .cellar-cover {padding:0 64px 128px}
+  .cellar-cover img {width:100%;height:292px}
 }
 .wine-lettered b {font:inherit}
 @media (prefers-reduced-motion:no-preference) {
@@ -237,9 +235,6 @@
   .wine-lettered.wine-read b {opacity:1}
 }
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
-  .cellar-bottle {translate:0 var(--drift,0px)}
-  .cellar-bottle {opacity:0}
-  .cellar-bottle.entered {animation:wine-copy var(--rise-motion) both}
   .cellar-opening header :is(strong,p).entered {animation:wine-fade var(--text-fade) var(--silk) both}
   @keyframes wine-fade {from{opacity:0}to{opacity:1}}
 }
