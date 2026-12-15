@@ -66,8 +66,8 @@
     move(el,0,44*(1-enter)-h*.85*leave,enter*(1-leave));
   }
 
-  const wineLead='An ancient manuscript. A familiar name.<br>A vineyard part of our story.';
-  const wineStory='In 1536, someone wrote the name La Mormoraia by hand. The manuscript lists Giomo Giomi’s farm, its vineyards and fifty barrels of fine wine.';
+  const wineLead='An ancient manuscript. A familiar name.<br>';
+  const wineStory='In 1536, someone wrote the name <em>La Mormoraia</em> by hand. <br class="tablet-break">The manuscript lists Giomo Giomi’s farm, <br class="tablet-break">its vineyards and fifty barrels of fine wine.';
   const wineClosing='The handwriting has faded. The vineyards remain.';
   const scene=document.createElement('div');
   scene.className='vintage';
@@ -75,7 +75,7 @@
     <h2><span>Written</span><span>in Wine</span></h2>
     <div class="vineyard-window"><img src="assets/wine-vineyard.jpg" alt="" decoding="async"></div>
     <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
-    <div class="archive"><strong>${wineLead}</strong>
+    <div class="archive"><strong>${wineLead}And a vineyard already part of our story.</strong>
     <div>${wineStory}<br><br>${wineClosing}</div></div>
     <img class="harvest" alt="" src="assets/wine-16-desktop.webp">
     <div class="art-title">The Art <em>of Wine</em></div>
@@ -283,7 +283,7 @@
   mobile.innerHTML=`
     <div class="cellar-opening">
       <header><h2><span>Written</span><span>in Wine.</span></h2>
-    <strong>${wineLead}</strong>
+    <strong>${wineLead}A vineyard part of our story.</strong>
     <p>${wineStory}</p>
     <p>${wineClosing}</p></header>
     <picture class="cellar-landscape">
