@@ -552,3 +552,5 @@
 @media (max-width:720px) {
   .experience-feature .experience-feature-title.feature-fade {opacity:1;transition:none}
 }
+
+@media (width > 1024px) { .experience-feature-copy > span:first-child {white-space:pre-line} }

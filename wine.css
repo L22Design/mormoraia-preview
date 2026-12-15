@@ -84,7 +84,7 @@
  }
 }
 @media(max-width:1024px){
- html.wine-fullscreen #back-to-top.visible{visibility:hidden;opacity:0;pointer-events:none}
+ .cellar-film{pointer-events:auto}
 }
 @media(max-width:1024px) and (min-height:560px){
  .cellar-card>div:first-child{transition:transform .35s ease}
@@ -141,7 +141,7 @@
  .wine-stage .layout236{inset:0;width:100%;align-items:center;gap:0}
  .wine-stage .layout237{align-items:center}
  .wine-stage .layout135{font-size:calc(48 * var(--u))}
- .wine-stage .layout238{font-size:max(10px,calc(12 * var(--u)));width:calc(210 * var(--u))}
+ .wine-stage .layout238{font-size:max(10px,calc(12 * var(--u)));width:max-content;white-space:nowrap}
  .wine-stage .layout239{position:relative;margin:0;width:calc(327 * var(--u));font-size:calc(16 * var(--u));line-height:1.4}
  .wine-stage .layout237{height:calc(565 * var(--u));flex:none}
  .wine-stage .ds-button{position:relative;margin-top:min(48px,calc(48 * var(--u)))}
@@ -201,4 +201,14 @@
 }
 @media(hover:hover) and (pointer:fine){
  #n1761 .wine-stage .ds-button:hover,#n1761 .cellar-card a:hover{background:#000;color:#fff}
+}
+
+@media (width > 1024px) {
+  #n1746 #n1747 {font:700 32px/1.4 Boska,serif;letter-spacing:.04em}
+}
+.wine-mobile-still {display:none}
+@media (max-width:720px) {
+  .cellar header {padding-top:64px}
+  .wine-mobile-still {display:block;position:absolute;top:48px;left:73.6%;width:35px;pointer-events:none}
+  .wine-mobile-still img {display:block;width:100%;height:134px;object-fit:contain}
 }

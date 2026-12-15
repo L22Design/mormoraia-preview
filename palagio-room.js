@@ -232,6 +232,22 @@
 
   document.title = `${room.name} | ${residence ? "Historic Residence" : "Il Palagio"} | Mormoraia`;
   const heading = document.getElementById('room-detail-title');
+  const crumb = stage.querySelector('.room-detail-breadcrumb');
+  const explore = stage.querySelector('.room-detail-explore');
+  const wide = matchMedia('(width > 1024px)');
+  function placeRoomLinks() {
+    const property = residence ? 'Historic Residence' : 'Il Palagio';
+    crumb.querySelector('span').textContent = (wide.matches ? '' : 'Back to ') + property;
+    if (wide.matches) {
+      heading.before(crumb);
+      stage.querySelector('.room-detail-hero').append(explore);
+    } else {
+      stage.prepend(crumb);
+      heading.before(explore);
+    }
+  }
+  placeRoomLinks();
+  wide.addEventListener('change', placeRoomLinks);
   heading.setAttribute('aria-label',room.name);
   heading.replaceChildren();
   const count = Array.from(room.name.replace(/\s/g,'')).length;

@@ -458,3 +458,9 @@
   .stay-hub :is(#n1147,#n1165) {padding-inline:32px}
   .stay-hub :is(#n1149,#n1166) {max-width:22ch}
 }
+
+@media (width > 1024px) and (prefers-reduced-motion:no-preference) {
+  .stay-hub-card-motion .stay-hub-card-crop.dining-curtain:not(.seen) {clip-path:inset(0 0 0 100%)}
+  .stay-hub-card-motion .stay-hub-card-crop.dining-curtain {transition:clip-path var(--photo-curtain)}
+  .stay-hub-card-motion .stay-hub-card-crop.dining-curtain.seen {clip-path:inset(0)}
+}

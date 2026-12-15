@@ -15,6 +15,8 @@
         item.style.setProperty('--stay-card-item-delay', (230 + index * 260) + 'ms');
       });
     }
+    const crop = main.querySelector('.stay-hub-card-crop');
+    if (crop) reveal(crop, 0, 'dining-curtain', crop.parentElement);
     revealInOrder(cards.map(card => ({element:card, anchor:card, after:360})), 'stay-hub-card-motion');
     return;
   }

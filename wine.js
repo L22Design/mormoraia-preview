@@ -46,7 +46,9 @@
     const farmY=(y+150*scale)*(1-detail)+h*.5*detail;
     const cityY=y+164*scale;
     const gap=Math.max(22,Math.min(w*.074,h*.14));
-    const labelY=Math.max(cityY,farmY+halfHeight+gap*at(2.62,3.32));
+    const desiredY=Math.max(cityY,farmY+halfHeight+gap*at(2.62,3.32));
+    // Keep a full line between the two city names until Siena has faded.
+    const labelY=small ? desiredY : Math.min(desiredY,y+191*scale-30+gap*at(3.54,4.27));
     farm.style.width=size+'px';
     move(farm,cx-size/2,farmY-halfHeight,time<3.12 ? 0 : 1-out);
     places.forEach(([,px,py],i)=>{
@@ -141,7 +143,7 @@
   const holders=cards.map(card=>card.querySelector('.bottle-view'));
   
   const variety=cards[1].querySelector('.layout238'), oldVariety=variety.innerHTML;
-  let p=0,target=0,raf=0,previous=0;
+  let p=0,target=0,raf=0,previous=0,wasFilmVisible=false;
   function render(){
     const w=innerWidth,h=innerHeight,u=Math.min(w/1728,h/900);
     const step=(a,b)=>ease(clamp((p-a)/(b-a)));
@@ -198,6 +200,8 @@
     move(film,(w-width)/2,h*(1-center)+(h-height)/2*center);
     film.style.clipPath='inset(0 0 '+(100*retract)+'% 0)';
     film.style.visibility=center>0&&retract<1?'visible':'hidden';
+    if(center>0 && retract<1 || wasFilmVisible) window.dispatchEvent(new Event('wine-film-change'));
+    wasFilmVisible=center>0 && retract<1;
     video.style.filter='brightness('+(1-.28*full)+')';
     if(filmTime>-.62&&filmTime<2.33){if(video.paused)video.play().catch(()=>{})}else if(!video.paused)video.pause();
     get('h3').querySelectorAll('span').forEach((el,i)=>{
@@ -245,7 +249,7 @@
     ['OSTREA','Vernaccia di San Gimignano<br>Selezione','2024','Le uve sono raccolte e selezionate dal nostro singolo vigneto più vecchio, di circa 40 anni.','ostrea-vernaccia-di-san-gimignano-selezione']
   ];
   mobile.innerHTML=`
-    <div class="cellar-opening"><header><h2><span>Written</span><span>in Wine.</span></h2>
+    <div class="cellar-opening"><header><div class="wine-mobile-still" aria-hidden="true"><img src="assets/yulus.png" alt=""></div><h2><span>Written</span><span>in Wine.</span></h2>
     <strong>An ancient manuscript. A familiar name.<br class="tablet-break"> And a vineyard already part of our story.</strong>
     <p>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
@@ -299,6 +303,8 @@
   revealOppositeTitle(get('h2'));
   const wineHeading=mobile.querySelector('h2');
   revealOppositeTitle(wineHeading);
+  const mobileStill=one('.wine-mobile-still');
+  reveal(mobileStill,0,'reveal',wineHeading);
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -433,6 +439,9 @@
     if(tablet.matches){
       const offset=quiet ? 0 : Math.max(-18,h*.12+Math.min(filmTravel,-rect.top)*.18);
       openingBottle.style.transform='translate3d(0,'+offset+'px,0)';
+    } else {
+      const offset=quiet ? 0 : Math.max(-34,Math.min(50,(h*.48-wineHeading.getBoundingClientRect().top)*.22));
+      mobileStill.firstElementChild.style.transform='translate3d(0,'+offset+'px,0)';
     }
     if(!quiet&&t>-2.25&&movie.preload==='none'){
       movie.preload='auto';

@@ -28,13 +28,20 @@ photo.addEventListener('transitionend', event => {
   }
 });
 reveal(photo, 0, 'mask-right', photoSlot);
-sequence([1102,1103], .22, node(1100));
+function homeTitle(id, copy, anchor) {
+  if (desktopBooking.matches) {
+    revealOppositeTitle(node(id), node(anchor));
+    if (copy) reveal(node(copy), .22, id === 1125 ? 'stay-intro-fade' : 'reveal', node(anchor));
+  } else if (copy) sequence([id,copy], .22, node(anchor));
+  else reveal(node(id));
+}
+homeTitle(1102,1103,1100);
 setupAccommodations();
-reveal(node(1689));
+homeTitle(1689,null,1688);
 [...node(1725).children].forEach((el,i)=>reveal(el,.22,'reveal',node(1688)));
 [...node(1746).children].forEach((el,i) =>
   reveal(el,[.44,.66,.86][i],'reveal',desktopBooking.matches ? node(1688) : node(1745)));
-sequence([1125,1126], .22, node(1124));
+homeTitle(1125,1126,1124);
 [...node(1129).children].forEach(el=>reveal(el));
 for (const id of [1225,1230]) {
   const panel = node(id);
@@ -46,7 +53,7 @@ for (const id of [1225,1230]) {
   animateEditorialPanel(panel, anchor);
 }
 reveal(node(1239),.12);sequence([1195,1205,1215],.16);
-reveal(node(1677));reveal(node(1660));
+revealOppositeTitle(node(1677));reveal(node(1660));
 // Never fade an ancestor of text that already has an entrance.
 for (const [media, section] of [[1340,1758],[1118,1762],[1652,1763],[1759,1759]]) {
   reveal(node(media),0,'section-enter',node(section));
