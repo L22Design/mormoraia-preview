@@ -214,6 +214,7 @@
 @media (max-width:720px) {
   #n1139 #n1165 {padding-bottom:96px}
   .cellar {--pin-offset:100lvh}
+  .cellar-opening {position:relative;top:auto}
   .cellar-opening > h2 {margin:96px 32px 32px;text-transform:none}
   .cellar header {padding:0 32px 32px}
   .cellar header strong {margin-top:0}
