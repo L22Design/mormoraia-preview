@@ -520,7 +520,7 @@
       movie.preload='auto';
       movie.load();
     }
-    const filmAtEdge=tablet.matches ? t>-.85 : rect.top+filmTravel<=h;
+    const filmAtEdge=tablet.matches ? t>-.85 : screen.getBoundingClientRect().top<=h;
     playFilm(!quiet&&filmAtEdge&&t<2.4);
     if(t<1){
       if(!openingPhase){
