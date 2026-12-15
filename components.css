@@ -95,14 +95,14 @@ body {background-color: #fff}
  --dark-cta-fade:.72s cubic-bezier(.42,.04,.32,1);
  --detail-fade-duration:.4s;
 }
-/* Keep the hit area and text metrics fixed. Only the painted surface contracts. */
+/* Keep the hit area and text metrics fixed. The label and arrow share one timeline. */
 .ds-button.primary-cta {
   --cta-base:#000;
   --cta-ink:#fff;
   --cta-state-fill:var(--dark-cta-hover);
   --cta-state-text:var(--dark-cta-hover-text);
   --cta-shift:20px;
-  --cta-motion:.48s cubic-bezier(.22,1,.36,1);
+  --cta-motion:.66s cubic-bezier(.37,0,.2,1);
   position:relative;
   isolation:isolate;
   background-color:transparent!important;
@@ -131,9 +131,9 @@ body {background-color: #fff}
 }
 .ds-button.primary-cta::after {
   content:"";position:absolute;pointer-events:none;z-index:-1;
-  inset:var(--cta-inset,0px);
+  inset:0;
   background-color:var(--cta-paint,var(--cta-base));
-  transition:inset var(--cta-motion),background-color var(--cta-motion);
+  transition:background-color var(--cta-motion);
 }
 .ds-button.primary-cta > span.cta-copy:first-child {font:inherit;letter-spacing:inherit}
 .ds-button.primary-cta > span:first-child {
@@ -148,18 +148,18 @@ body {background-color: #fff}
   width:16px;height:16px;background:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8H14L8.333 2.333M14 8l-5.667 5.667' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   opacity:var(--cta-arrow,0);
-  translate:calc((var(--cta-arrow,0) - 1) * 12px) -50%;
-  transition:opacity .16s ease,translate .32s cubic-bezier(.22,1,.36,1);
-  transition-delay:var(--cta-enter,0s);
+  /* Compensate for the label moving left so the arrow travels 12px right. */
+  translate:calc((var(--cta-arrow,0) - 1) * (var(--cta-shift) + 12px)) -50%;
+  transition:opacity .66s cubic-bezier(.55,0,.35,1),translate var(--cta-motion);
 }
 @media (any-hover:hover) {
   .primary-cta:not(:disabled):hover {
-    --cta-inset:4px;--cta-arrow:1;--cta-enter:.16s;
+    --cta-arrow:1;
     --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
   }
 }
 .primary-cta:not(:disabled):is(:focus-visible,:active) {
-  --cta-inset:4px;--cta-arrow:1;--cta-enter:.16s;
+  --cta-arrow:1;
   --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
 }
 @media (prefers-reduced-motion:reduce) {
