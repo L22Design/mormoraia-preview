@@ -227,15 +227,3 @@
   .cellar-opening header :is(strong,p).entered {animation:wine-fade var(--text-fade) var(--silk) both}
   @keyframes wine-fade {from{opacity:0}to{opacity:1}}
 }
-
-.wine-pour {display:none}
-@media (max-width:720px) {
-  /* Positions and image crops relative to the 375 x 280 artwork. */
-  .wine-pour {display:block;position:relative;width:100%;aspect-ratio:375/280;overflow:hidden;background:white;pointer-events:none}
-  .wine-pour > div {position:absolute;overflow:hidden;transform-origin:0 0}
-  .wine-pour > div:first-child {left:5.31%;top:13.9286%;width:45.5625%;height:106.4875%;transform:rotate(22.2525deg)}
-  .wine-pour > div:last-child {left:47.4667%;top:9.4643%;width:36.5333%;height:178.5714%;transform:rotate(-30deg)}
-  .wine-pour img {position:absolute;max-width:none;object-fit:fill}
-  .wine-pour > div:first-child img {left:-4.115%;top:0;width:108.231%;height:110.199%}
-  .wine-pour > div:last-child img {left:-20.074%;top:-2.879%;width:139.411%;height:104.95%}
-}

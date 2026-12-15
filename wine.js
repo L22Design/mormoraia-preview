@@ -387,25 +387,6 @@
 
   const firstPhoto=one('.cellar-bw'), secondPhoto=one('.cellar-cover img');
   const translation=one('.transcript');
-  const pour=document.createElement('div');
-  pour.className='wine-pour';
-  pour.setAttribute('aria-hidden','true');
-  pour.innerHTML='<div><img alt=""></div><div><img alt=""></div>';
-  const [pourGlass,pourBottle]=pour.children;
-  let pourProgress=0, lastPourY=-1;
-  function drawPour(h,quiet){
-    if(tablet.matches||pourProgress===1)return;
-    const y=scrollY, down=y>lastPourY;
-    lastPourY=y;
-    if(!down&&!quiet)return;
-    // Keep the furthest pose on reverse scroll. Both objects use one clock.
-    const next=quiet ? 1 : clamp((h*.94-pour.getBoundingClientRect().top)/(h*.62));
-    if(next<=pourProgress)return;
-    pourProgress=next;
-    const f=ease(next);
-    pourGlass.style.transform=`translate3d(${37.931*f/170.859*100}%,${-.80977*f/298.165*100}%,0) rotate(${22.2525+12.67765*f}deg)`;
-    pourBottle.style.transform=`translate3d(${-40.59953*f/137*100}%,${64.25397*f/500*100}%,0) rotate(${-30-21.12065*f}deg)`;
-  }
   const bottleIntro=new Image(66,250);
   bottleIntro.className='cellar-bottle';
   bottleIntro.alt='Yulus';
@@ -419,17 +400,12 @@
   function arrangeOpening(){
     syncCopy();
     if(tablet.matches){
-      pour.remove();
       bottleIntro.remove();
       copyHeader.prepend(wineHeading);
       opening.prepend(copyHeader,landscape,parallax,pen,translation);
       cues=tabletCues;
     }else{
-      if(!desktop.matches&&!pourGlass.firstChild.src){
-        pourGlass.firstChild.src='assets/pour-glass.webp';
-        pourBottle.firstChild.src='assets/pour-bottle.webp';
-      }
-      opening.prepend(pour,wineHeading,bottleIntro,pen,translation,landscape,copyHeader);
+      opening.prepend(wineHeading,bottleIntro,pen,translation,landscape,copyHeader);
       cues=phoneCues;
     }
     cue=eligible=0;
@@ -499,7 +475,6 @@
     if(raw>=1)tour(screen,raw,innerWidth,filmTravel,true);
     const t=progress, quiet=reducedMotion.matches;
     document.documentElement.classList.toggle("wine-fullscreen",rect.top<=0 && rect.bottom>=h*.88);
-    drawPour(h,quiet);
     if(rect.top>h*4||rect.bottom<-h){playFilm(false);return}
     const step=(a,b)=>ease(clamp((t-a)/(b-a)));
     revealOpening(h,quiet);
