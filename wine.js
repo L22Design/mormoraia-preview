@@ -406,7 +406,7 @@
     pourGlass.style.transform=`translate3d(${37.931*f/170.859*100}%,${-.80977*f/298.165*100}%,0) rotate(${22.2525+12.67765*f}deg)`;
     pourBottle.style.transform=`translate3d(${-40.59953*f/137*100}%,${64.25397*f/500*100}%,0) rotate(${-30-21.12065*f}deg)`;
   }
-  const bottleIntro=new Image(92,350);
+  const bottleIntro=new Image(66,250);
   bottleIntro.className='cellar-bottle';
   bottleIntro.alt='Yulus';
   const copyHeader=one('header'), landscape=one('.cellar-landscape');

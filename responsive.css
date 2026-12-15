@@ -436,7 +436,12 @@
 @media (max-width:720px) {
   #n1051:not(.expanded) {padding:24px}
   #n985 #n1050 {padding:0;bottom:0}
-  #n985 #n1051:not(.expanded) {padding:32px}
+  #n985 #n986 #n1050:has(> #n1051:not(.expanded)) {
+    inset:auto 32px 32px;
+    width:auto;
+    padding:0;
+  }
+  #n985 #n986 #n1051:not(.expanded) {padding:0}
   #n985 #n1051:not(.expanded) > #booking-toggle {width:100%;max-width:none}
   #n985 #n1010 {white-space:nowrap}
   #n1051:not(.expanded) > #booking-toggle {width:100%}
