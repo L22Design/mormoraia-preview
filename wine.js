@@ -279,7 +279,7 @@
     <p>In 1536, a handwritten record named Giomo Giomi’s farm: La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
     <p>The handwriting has faded. The vineyards remain.</p></header>
     <picture class="cellar-landscape">
-      <source media="(min-width:721px)" srcset="assets/wine-16-desktop.webp">
+      <source srcset="assets/wine-16-desktop.webp">
       <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
     </picture>
     <div class="cellar-parallax" aria-hidden="true"><img src="assets/yulus.png" alt=""></div>
@@ -392,9 +392,12 @@
   bottleIntro.alt='Yulus';
   const copyHeader=one('header'), landscape=one('.cellar-landscape');
   const parallax=one('.cellar-parallax');
-  const phoneCues=[wineHeading,bottleIntro,pen,translation,firstPhoto,...intro,secondPhoto];
+  const cover=one('.cellar-cover');
+  const collage=document.createElement('div');
+  collage.className='cellar-collage';
+  const phoneCues=[wineHeading,...intro,secondPhoto,bottleIntro,firstPhoto,pen,translation];
   const tabletCues=[wineHeading,...intro,firstPhoto,pen,translation,secondPhoto];
-  const intervals=[0,540,440,0,320,380,160,160,280];
+  const intervals=[0,500,180,160,260,300,260,280,0];
   const tabletIntervals=[0,220,220,220,200,280,0,230];
   let cues, cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
   function arrangeOpening(){
@@ -402,10 +405,12 @@
     if(tablet.matches){
       bottleIntro.remove();
       copyHeader.prepend(wineHeading);
-      opening.prepend(copyHeader,landscape,parallax,pen,translation);
+      opening.prepend(copyHeader,landscape,parallax,pen,translation,cover);
+      collage.remove();
       cues=tabletCues;
     }else{
-      opening.prepend(wineHeading,bottleIntro,pen,translation,landscape,copyHeader);
+      collage.append(cover,bottleIntro,landscape);
+      opening.prepend(wineHeading,copyHeader,collage,pen,translation);
       cues=phoneCues;
     }
     cue=eligible=0;
@@ -416,13 +421,20 @@
   arrangeOpening();
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
+    if(!tablet.matches&&!quiet){
+      const center=collage.getBoundingClientRect().top+collage.offsetHeight/2;
+      const phase=Math.max(-1,Math.min(1,(center-h/2)/h));
+      secondPhoto.style.setProperty('--drift',(-24*phase)+'px');
+      bottleIntro.style.setProperty('--drift',(54*phase)+'px');
+      firstPhoto.style.setProperty('--drift',(-12*phase)+'px');
+    }
     if(cue===cues.length){write(1,pen);return}
     const now=performance.now();
     const top=mobile.getBoundingClientRect().top;
     const edge=h-top-Math.min(96,h*.14);
     // Keep progress monotonic. A reverse scroll never removes or restarts a cue.
     while(eligible<cues.length && (quiet||edge>=cues[eligible].offsetTop))eligible++;
-    if(quiet||edge>=secondPhoto.offsetTop)inkTarget=1;
+    if(quiet||edge>=(tablet.matches?secondPhoto:translation).offsetTop)inkTarget=1;
     else inkTarget=Math.max(inkTarget,ease(clamp((edge-pen.offsetTop)/Math.min(h*.22,160))));
     while(cue<eligible){
       const item=cues[cue];
