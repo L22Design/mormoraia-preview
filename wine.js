@@ -66,14 +66,17 @@
     move(el,0,44*(1-enter)-h*.85*leave,enter*(1-leave));
   }
 
+  const wineLead='An ancient manuscript. A familiar name.<br>A vineyard part of our story.';
+  const wineStory='In 1536, someone wrote the name La Mormoraia by hand. The manuscript lists Giomo Giomi’s farm, its vineyards and fifty barrels of fine wine.';
+  const wineClosing='The handwriting has faded. The vineyards remain.';
   const scene=document.createElement('div');
   scene.className='vintage';
   scene.innerHTML=`
     <h2><span>Written</span><span>in Wine</span></h2>
     <div class="vineyard-window"><img src="assets/wine-vineyard.jpg" alt="" decoding="async"></div>
     <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
-    <div class="archive"><strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
-    <div>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
+    <div class="archive"><strong>${wineLead}</strong>
+    <div>${wineStory}<br><br>${wineClosing}</div></div>
     <img class="harvest" alt="" src="assets/wine-16-desktop.webp">
     <div class="art-title">The Art <em>of Wine</em></div>
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
@@ -280,9 +283,9 @@
   mobile.innerHTML=`
     <div class="cellar-opening">
       <header><h2><span>Written</span><span>in Wine.</span></h2>
-    <strong>An ancient manuscript. A familiar name.<br class="tablet-break"> And a vineyard already part of our story.</strong>
-    <p>In 1536, a handwritten record named Giomo Giomi’s farm: La Mormoraia. It recorded vineyards and fifty barrels of wine.</p>
-    <p>The handwriting has faded. The vineyards remain.</p></header>
+    <strong>${wineLead}</strong>
+    <p>${wineStory}</p>
+    <p>${wineClosing}</p></header>
     <picture class="cellar-landscape">
       <source srcset="assets/wine-16-desktop.webp">
       <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
@@ -315,11 +318,6 @@
   const pen=one('.cellar-ink'), glass=one('.cellar-spin'), brush=glass.getContext('2d');
   const details=all('article'), intro=all('header strong,header p'), headlines=all('h3 span');
   const openingBottle=one('.cellar-parallax img');
-  const mobileCopy=intro[1].textContent;
-  const tabletCopy='Long before our time, a handwritten record described a property belonging to Giomo Giomi. Its name was La Mormoraia. Among its fields and woodland,<br> over half a hectare was already dedicated to growing grapes.';
-  function syncCopy(){
-    intro[1].innerHTML=tablet.matches ? tabletCopy : mobileCopy;
-  }
   const words=get('.estate-words').textContent.trim().split(/\s+/).map(word=>{
     const span=document.createElement('span');span.textContent=word;line.append(span,' ');return span;
   });
@@ -330,6 +328,19 @@
   let penProgress=0;
   revealOppositeTitle(get('h2'));
   const wineHeading=mobile.querySelector('h2');
+  const phoneTitle=wineHeading.cloneNode(true);
+  phoneTitle.setAttribute('aria-label','Written in Wine.');
+  let letterIndex=0;
+  for(const line of phoneTitle.children){
+    line.setAttribute('aria-hidden','true');
+    line.replaceChildren(...Array.from(line.textContent,char=>{
+      if(char===' ')return ' ';
+      const letter=document.createElement('b');
+      letter.textContent=char;
+      letter.style.setProperty('--letter',letterIndex++);
+      return letter;
+    }));
+  }
   revealOppositeTitle(wineHeading);
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
@@ -400,13 +411,13 @@
   const cover=one('.cellar-cover');
   const collage=document.createElement('div');
   collage.className='cellar-collage';
-  const phoneCues=[wineHeading,...intro,secondPhoto,bottleIntro,firstPhoto,pen,translation];
+  const phoneCues=[phoneTitle,...intro,pen,translation,secondPhoto,bottleIntro,firstPhoto];
   const tabletCues=[wineHeading,...intro,firstPhoto,pen,translation,secondPhoto];
-  const intervals=[0,500,180,160,260,300,260,280,0];
+  const intervals=[0,800,180,160,280,0,320,300,260];
   const tabletIntervals=[0,220,220,220,200,280,0,230];
   let cues, cue=0, eligible=0, lastCue=-Infinity, inkTarget=0, inkTime=0;
   function arrangeOpening(){
-    syncCopy();
+    phoneTitle.remove();
     if(tablet.matches){
       bottleIntro.remove();
       copyHeader.prepend(wineHeading);
@@ -414,8 +425,9 @@
       collage.remove();
       cues=tabletCues;
     }else{
+      wineHeading.remove();
       collage.append(cover,bottleIntro,landscape);
-      opening.prepend(wineHeading,copyHeader,collage,pen,translation);
+      opening.prepend(phoneTitle,copyHeader,pen,translation,collage);
       cues=phoneCues;
     }
     cue=eligible=0;
@@ -424,14 +436,26 @@
   }
   tablet.addEventListener('change',arrangeOpening);
   arrangeOpening();
+  // Start each layer at its revealed position, without jumping on animationend.
+  const layers=new Map([[secondPhoto,.065],[bottleIntro,-.12],[firstPhoto,.035]]);
+  const origins=new Map();
+  for(const layer of layers.keys()){
+    layer.addEventListener('animationend',event=>{
+      if(!tablet.matches && (event.animationName==='wine-curtain'||event.animationName==='wine-copy')){
+        origins.set(layer,scrollY);
+        scheduleMobile();
+      }
+    });
+  }
   function revealOpening(h,quiet){
     if(!openingReady||document.hidden)return;
     if(!tablet.matches&&!quiet){
-      const center=collage.getBoundingClientRect().top+collage.offsetHeight/2;
-      const phase=Math.max(-1,Math.min(1,(center-h/2)/h));
-      secondPhoto.style.setProperty('--drift',(-24*phase)+'px');
-      bottleIntro.style.setProperty('--drift',(54*phase)+'px');
-      firstPhoto.style.setProperty('--drift',(-12*phase)+'px');
+      const y=scrollY;
+      for(const [layer,speed] of layers){
+        if(!origins.has(layer))continue;
+        const distance=Math.max(-420,Math.min(420,y-origins.get(layer)));
+        layer.style.setProperty('--drift',(speed*distance)+'px');
+      }
     }
     if(cue===cues.length){write(1,pen);return}
     const now=performance.now();
