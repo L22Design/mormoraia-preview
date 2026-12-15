@@ -499,7 +499,8 @@
       movie.preload='auto';
       movie.load();
     }
-    playFilm(!quiet&&t>-.85&&t<2.4);
+    const filmAtEdge=tablet.matches ? t>-.85 : rect.top+filmTravel<=h;
+    playFilm(!quiet&&filmAtEdge&&t<2.4);
     if(t<1){
       if(!openingPhase){
         openingPhase=true;
