@@ -12,8 +12,8 @@
 .vineyard-window{top:7.111%;right:7.407%;width:min(26.852%,51.556svh);aspect-ratio:464/436;overflow:hidden;pointer-events:none}
 .vineyard-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;will-change:transform}
 .record{width:31.13%;left:7.407%;top:40%}
-.record .ink{display:block;width:100%;aspect-ratio:538/154}
-.record .transcript{margin:32px 0 0 18.216%}
+.record .ink{display:block;width:76.95%;margin:auto;aspect-ratio:414/170}
+.record .transcript{width:min(440px,100%);margin:32px auto 0}
 .archive{width:26.85%;left:65.74%;bottom:14.22%}
 .archive strong{display:block;margin-bottom:1.85vw}
 .harvest{filter:grayscale(1);width:48.09%;height:55.44%;object-fit:cover;left:0;top:0}
@@ -43,7 +43,7 @@
  .cellar-square,.cellar-ink{display:block;width:calc(100% - 48px);margin:auto}
  .cellar-square{aspect-ratio:1;object-fit:cover}
  .cellar-bw{filter:grayscale(1)}
- .cellar-ink{aspect-ratio:1614/462;margin-block:64px 32px}
+ .cellar-ink{aspect-ratio:414/170;margin-block:64px 32px}
  .cellar-run{position:relative;height:calc(950svh + 100lvh + 100dvh)}
  .cellar-view{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
  .cellar-view>*{position:absolute;inset:0}
@@ -99,7 +99,9 @@
 }
 
 #n1623 img,#n1621 img{object-position:center;filter:saturate(1.62)}
-#n1761 .transcript{opacity:0;color:#798691;font:italic 400 12px/1.4 Satoshi,sans-serif;letter-spacing:.48px;text-align:right}
+@font-face{font-family:"Manuscript Caption";src:url("assets/Satoshi-Italic.otf") format("opentype");font-style:italic;font-weight:400;font-display:swap}
+#n1761 .transcript{opacity:0;color:#798691;text-align:center;text-wrap:balance}
+#n1761 :is(.record,.cellar-opening) .transcript{font:italic 400 12px/1.4 "Manuscript Caption",sans-serif;letter-spacing:.04em}
 @media(prefers-reduced-motion:no-preference){
  .cellar-opening header :is(strong,p){opacity:0}
  .cellar-opening header :is(strong,p).entered{animation:wine-copy var(--rise-motion) both}
@@ -151,11 +153,12 @@
 }
 
 .wine-map .estate-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:auto;filter:brightness(0) invert(1);opacity:0}
-.record .trans-mobile,.cellar .trans-wide{display:none}
+@media(min-width:721px){#n1761 .trans-mobile{display:none}}
+@media(max-width:720px){#n1761 .trans-wide{display:none}}
 @media(max-width:1024px){
  .wine-map .estate-logo{width:180px}
 }
-@media(min-width:1025px) and (max-width:1640px), (max-width:364px){
+@media(min-width:1025px) and (max-width:1414px), (max-width:364px){
  #n1761 .transcript br{display:none}
 }
 
@@ -182,9 +185,8 @@
  .cellar .cellar-bw{width:min(73.39vw,calc(100% - 198px));height:327px;margin:0 0 0 64px;filter:none}
  .cellar .cellar-parallax{display:block;position:relative;height:0;pointer-events:none}
  .cellar-parallax img{position:absolute;left:64px;top:29px;width:132px;height:500px;object-fit:contain}
- .cellar-ink,.cellar .transcript{width:327px;margin-inline:auto 134px}
- .cellar-ink{margin-block:48px 32px}
- .cellar .transcript{padding-bottom:48px}
+ .cellar-ink{width:414px;margin:48px 90.5px 32px auto}
+ .cellar .transcript{width:440px;margin:0 77.5px 0 auto;padding-bottom:48px}
  .cellar-cover{background:transparent;padding-bottom:64px}
  .cellar-cover img{width:min(55.914vw,calc(100% - 328px));height:391px;margin-inline:auto 64px}
  .cellar-film{padding-inline:64px}

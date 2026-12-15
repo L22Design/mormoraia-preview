@@ -90,32 +90,57 @@
     el.style.transform='translate3d('+x+'px,'+y+'px,0)';
     el.style.opacity=opacity;
   };
-  let lastInk=-1,lastFrame=-1;
-  function write(t,ink=get(".ink")){
-    if(!original.naturalWidth || t===lastInk)return;
-    lastInk=t;
-    const c=ink.getContext('2d'), w=ink.width,h=ink.height;
-    c.clearRect(0,0,w,h);
-    if(t===1){c.drawImage(original,0,0);return}
-    // Follow the slant of the nib, with a different speed for each line.
-    const rows=[0,.265,.494,.74,1], times=[0,.235,.46,.775,1];
-    for(let i=0;i<4;i++){
-      const left=[.17,.23,0,.24][i], progress=clamp((t-times[i])/(times[i+1]-times[i]));
-      if(!progress)continue;
-      const y=Math.floor(rows[i]*h),height=Math.floor(rows[i+1]*h)-y;
-      const x=w*(left+(1-left)*progress);
-      c.save();
-      if(progress<1){
-        c.beginPath();c.moveTo(0,y);
-        for(let j=0;j<=height;j+=2){
-          const tip=x+(.5-j/height)*22+5*Math.sin(j*.1+x*.03);
-          c.lineTo(tip,y+j);
-        }
-        c.lineTo(0,y+height);c.closePath();c.clip();
-      }
-      c.drawImage(original,0,y,w,height,0,y,w,height);
-      c.restore();
+  // Boundaries in the 828 x 340 original follow the long pen strokes
+  // between adjacent lines. Share the timing, but cache each canvas separately.
+  const seams=[
+    [[0,0],[828,0]],
+    [[0,76],[116,76],[123,88],[138,88],[159,82],[168,76],[216,76],[220,82],[230,82],[248,76],[544,76],[550,86],[561,86],[575,76],[828,76]],
+    [[0,141],[643,141],[650,155],[661,155],[682,149],[695,141],[741,141],[747,150],[752,150],[757,141],[828,141]],
+    [[0,216],[124,216],[133,214],[135,216],[621,216],[624,220],[630,220],[633,217],[670,216],[828,216]],
+    [[0,288],[828,288]],[[0,340],[828,340]]
+  ];
+  const strokes=[[0,828],[65,777],[27,780],[60,782],[309,497]];
+  const cuesInk=[0,.265,.49,.727,.94,1];
+  let lastFrame=-1;
+  function write(t,canvas=ink){
+    if(!original.naturalWidth || canvas.inkProgress===t)return;
+    if(canvas.width!==original.naturalWidth || canvas.height!==original.naturalHeight){
+      canvas.width=original.naturalWidth;
+      canvas.height=original.naturalHeight;
     }
+    canvas.inkProgress=t;
+    const c=canvas.getContext('2d');
+    c.clearRect(0,0,canvas.width,canvas.height);
+    if(t<=0)return;
+    if(t>=1){c.drawImage(original,0,0);return}
+    const i=cuesInk.findIndex(end=>end>t)-1;
+    const progress=(t-cuesInk[i])/(cuesInk[i+1]-cuesInk[i]);
+    const [start,end]=strokes[i];
+    const x=start-16+(end-start+32)*progress;
+    const top=seams[i],bottom=seams[i+1];
+    // Clip the completed lines and the advancing nib as a single shape.
+    const tip=y=>x+(top[0][1]+bottom[0][1]-2*y)*.14;
+
+    const outline=[[0,0],[828,0],top.at(-1)];
+    function trace(points,upper){
+      const path=points.slice().reverse();
+      const dist=path.map(([px,py])=>[px-tip(py),py]);
+      for(let j=0;j<path.length;j++){
+        const [d,y]=dist[j];
+        if(j && (dist[j-1][0]>0)!==(d>0)){
+          const [old,prevY]=dist[j-1];
+          const cut=prevY+(y-prevY)*old/(old-d);
+          outline.push([tip(cut),cut]);
+        }
+        if(upper ? d>0 : d<=0)outline.push(path[j]);
+      }
+    }
+    trace(top,true);
+    trace(bottom,false);
+    c.save();
+    c.beginPath();
+    for(const [px,py] of outline)c.lineTo(px,py);
+    c.closePath();c.clip();c.drawImage(original,0,0);c.restore();
   }
   // Blend neighboring views on the same axis, including the seam at 360°.
   function spin(t){
@@ -258,7 +283,7 @@
       <img class="cellar-square cellar-bw" src="assets/wine-16-mobile.webp" alt="">
     </picture>
     <div class="cellar-parallax" aria-hidden="true"><img src="assets/yulus.png" alt=""></div>
-    <canvas class="cellar-ink" width="1614" height="462" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
+    <canvas class="cellar-ink" width="828" height="340" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>
     ${transcript}
       <div class="cellar-cover"><img class="cellar-square" src="assets/wine-vineyard.jpg" alt=""></div>
     </div>
@@ -516,13 +541,13 @@
     if(desktop.matches)return;
     if(!stills[1].src){
       for(const img of [front,original,atlas,...sheets.slice(1),...stills.slice(1)]){
-        img.addEventListener('load',()=>{lastView='';lastInk=lastFrame=-1;scheduleMobile()});
+        img.addEventListener('load',()=>{lastView='';lastFrame=-1;scheduleMobile()});
       }
       stills[1].src='assets/d76cb.png';stills[2].src='assets/e5335.png';
       sheets[1].src='assets/spin-antalis.webp';sheets[2].src='assets/spin-ostrea.webp';
     }
     if(!front.src){
-      front.src='assets/yulus.png';original.src='assets/Manoscritto.png';atlas.src='assets/yulus-spin.webp';
+      front.src='assets/yulus.png';original.src='assets/manuscript-1536.webp';atlas.src='assets/yulus-spin.webp';
     }
     scheduleMobile();
   }
@@ -589,7 +614,7 @@
   new ResizeObserver(scheduleMobile).observe(mobile);
 
   function setup(){
-    cancelAnimationFrame(snap);snap=0;lastView="";lastInk=-1;
+    cancelAnimationFrame(snap);snap=0;lastView="";
     cancelAnimationFrame(raf);raf=0;
     if(!desktop.matches){
       video.pause();name.textContent=oldName;
@@ -612,11 +637,10 @@
     if(holders[1].parentNode!==cards[0]){
       cards[0].append(holders[1]);cards[1].append(holders[2]);cards[2].append(holders[0]);
     }
-    if(original.naturalWidth&&ink.width!==original.width){ink.width=original.width;ink.height=original.height}
     if(!front.src){
       front.onload=atlas.onload=()=>{lastFrame=-1;if(desktop.matches)render()};
-      original.onload=()=>{ink.width=original.width;ink.height=original.height;if(desktop.matches)render()};
-      front.src='assets/yulus.png';original.src='assets/Manoscritto.png';
+      original.onload=()=>{if(desktop.matches)render()};
+      front.src='assets/yulus.png';original.src='assets/manuscript-1536.webp';
       atlas.src='assets/yulus-spin.webp';
     }
     update();p=target;render();

@@ -152,14 +152,19 @@ body {background-color: #fff}
   translate:calc((var(--cta-arrow,0) - 1) * (var(--cta-shift) + 12px)) -50%;
   transition:opacity .66s cubic-bezier(.55,0,.35,1),translate var(--cta-motion);
 }
-@media (any-hover:hover) {
+@media (width > 1024px) and (any-hover:hover) {
   .primary-cta:not(:disabled):hover {
     --cta-arrow:1;
     --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
   }
 }
+@media (width > 1024px) {
+  .primary-cta:not(:disabled):is(:focus-visible,:active) {--cta-arrow:1}
+}
+@media (max-width:1024px) {
+  .primary-cta > span:first-child::after {content:none}
+}
 .primary-cta:not(:disabled):is(:focus-visible,:active) {
-  --cta-arrow:1;
   --cta-paint:var(--cta-state-fill);--cta-color:var(--cta-state-text);
 }
 @media (prefers-reduced-motion:reduce) {
