@@ -93,7 +93,6 @@
   grid-area:room;align-self:start;justify-self:end;position:relative;
   width:70.37%;min-width:0;height:var(--room-media-height);
 }
-.room-gallery-counter {display:none}
 .room-gallery {
   width:100%;height:100%;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
@@ -199,17 +198,19 @@
   .room-slide img[width="1004"] {width:100%;margin:0}
   .room-slide picture img {object-position:center top}
   .room-scene[aria-labelledby="room-7"] .room-slide:first-child img {object-position:center}
-  .room-gallery-counter {
-    display:flex;position:absolute;inset:auto 10px 16px;gap:16px;pointer-events:none;
+  /* Historic Residence: 295 x 346 at 375px, with a 24px preview. */
+  .residence-gallery .room-carousel {
+    width:calc(100% - 32px);
+    justify-self:end;
+    height:auto;
+    aspect-ratio:343 / 346;
   }
-  .room-gallery-counter > span {
-    flex:1;min-width:0;height:2px;
-    background:url(assets/stay-gallery-inactive.svg) center / 100% 2px no-repeat;
-    mix-blend-mode:multiply;
+  .residence-gallery .room-track {gap:24px}
+  .residence-gallery .room-slide {
+    width:calc(100% - 48px);
+    scroll-snap-align:start;
   }
-  .room-gallery-counter > .current {
-    background-image:url(assets/stay-gallery-active.svg);mix-blend-mode:normal;
-  }
+  .residence-gallery .room-slide picture img {object-position:center}
   .room-panel-slot {grid-area:copy;width:100%;min-width:0;height:auto}
   .room-panel,.room-scene-right .room-panel {
     padding:32px;justify-items:start;text-align:left;gap:24px;line-height:22px;

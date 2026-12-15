@@ -111,33 +111,11 @@
     const track = gallery.querySelector('.room-track');
     const slides = [...track.children];
     const photoLink = track.classList.contains('palagio-mobile-photo-link');
-    let syncCounter;
+    const residence = document.documentElement.classList.contains('residence-gallery');
     if (photoLink) {
       const syncPhotoLink = () => { track.inert = !narrow.matches; };
       narrow.addEventListener('change', syncPhotoLink);
       syncPhotoLink();
-    } else {
-      const counter = document.createElement('div');
-      counter.className = 'room-gallery-counter';
-      counter.setAttribute('aria-hidden', 'true');
-      const bars = slides.map(() => document.createElement('span'));
-      let currentBar = bars[0];
-      currentBar.classList.add('current');
-      counter.append(...bars);
-      carousel.append(counter);
-
-      syncCounter = () => {
-        if (!narrow.matches || gallery.clientWidth === 0) return;
-        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
-        const next = bars[Math.max(0, Math.min(bars.length - 1, index))];
-        if (next === currentBar) return;
-        currentBar.classList.remove('current');
-        next.classList.add('current');
-        currentBar = next;
-      };
-      gallery.addEventListener('scroll', syncCounter, {passive:true});
-      addEventListener('resize', syncCounter);
-      syncCounter();
     }
 
     const rtl = () => getComputedStyle(gallery).direction === 'rtl';
@@ -150,8 +128,10 @@
       gallery.classList.remove('room-advancing');
     }
     function syncLoop() {
-      const width = slides[0].getBoundingClientRect().width;
-      const enabled = desktop.matches && !cover && slides.length > 1;
+      const mobileLoop = residence && narrow.matches;
+      const gap = mobileLoop ? parseFloat(getComputedStyle(track).columnGap) || 0 : 0;
+      const width = slides[0].getBoundingClientRect().width + gap;
+      const enabled = (desktop.matches || mobileLoop) && !cover && slides.length > 1;
       if (!width || (enabled ? loop?.width === width : !loop)) return;
       const index = Math.round(offset() / (loop?.width ?? width)) % slides.length;
       interrupt();
@@ -168,7 +148,7 @@
       loop = enabled ? {width, length:width * slides.length, sign:rtl() ? -1 : 1} : null;
       const target = (loop?.length ?? 0) + index * width;
       gallery.scrollLeft = (rtl() ? -1 : 1) * target;
-      syncCounter?.();
+
     }
     function recenter() {
       if (!loop) return;
@@ -192,6 +172,7 @@
       else slideFrame = requestAnimationFrame(animateSlide);
     }
     desktop.addEventListener('change', syncLoop);
+    if (residence) narrow.addEventListener('change', syncLoop);
     new ResizeObserver(syncLoop).observe(gallery);
     syncLoop();
     const physicalDirection = clientX => {
@@ -233,7 +214,19 @@
       gallery.scrollTo({left:(rtl() ? -1 : 1) * target,behavior:reduce.matches ? 'instant' : 'smooth'});
     }
 
-    gallery.addEventListener('scrollend', () => { if (!slideFrame && !press?.drag) recenter(); });
+    function settle() {
+      if (!slideFrame && !press?.drag) recenter();
+    }
+    gallery.addEventListener('scrollend', settle);
+    // Older mobile Safari has no scrollend. Wait for inertial scrolling to finish.
+    if (residence && !('onscrollend' in gallery)) {
+      let timer;
+      gallery.addEventListener('scroll', () => {
+        if (!narrow.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(settle, 160);
+      }, {passive:true});
+    }
     gallery.addEventListener('wheel', event => {
       if (slideFrame && (event.deltaX || event.shiftKey)) interrupt();
     }, {passive:true});
