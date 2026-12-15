@@ -183,9 +183,9 @@
     const up=step(.59,1.43), tilt=filmStep(1.95,2.97), back=filmStep(5.16,6.14);
     const finish=filmStep(5.26,6.53), shrink=filmStep(5.55,6.25);
     const retract=filmStep(1.62,2.32);
-    // White to #E4ACAC under the full film, then #F5F4F2 with the side cards.
+    // #F5F4F2 to #E4ACAC under the full film, then #F5F4F2 with the side cards.
     const rose=filmStep(1.14,1.34);
-    pin.style.background='rgb('+(255-27*rose+17*finish)+','+(255-83*rose+72*finish)+','+(255-83*rose+70*finish)+')';
+    pin.style.background='rgb('+(245-17*rose+17*finish)+','+(244-72*rose+72*finish)+','+(242-70*rose+70*finish)+')';
     move(get('h2'),0,-h*Math.max(0,p-.36));
     const copyReady=.78;
     // One scroll distance for the column, with no intermediate holds.
@@ -276,11 +276,11 @@
   mobile.innerHTML=`
     <div class="cellar-opening">
       <svg class="wine-pour" viewBox="0 0 375 280" aria-hidden="true">
-        <g transform="translate(19.912 39) rotate(22.2525)">
+        <svg width="375" height="280" overflow="hidden"><g transform="translate(19.912 39) rotate(22.2525)">
           <svg width="170.859" height="298.165" overflow="hidden"><image x="-4.115%" width="108.231%" height="110.199%" preserveAspectRatio="none"/></svg>
-        </g>
+        </g></svg>
         <g transform="translate(178 26.5) rotate(-30)">
-          <svg width="137" height="500" overflow="hidden"><image x="-20.074%" y="-2.879%" width="139.411%" height="104.95%" preserveAspectRatio="none"/></svg>
+          <svg width="137" height="500" overflow="visible"><image x="-20.074%" y="-2.879%" width="139.411%" height="104.95%" preserveAspectRatio="none"/></svg>
         </g>
       </svg>
       <header><h2><span>Written</span><span>in Wine.</span></h2>
@@ -337,16 +337,12 @@
   revealOppositeTitle(get('h2'));
   const wineHeading=mobile.querySelector('h2');
   revealOppositeTitle(wineHeading);
-  const pour=one('.wine-pour'), [pourGlass,bottleNeck]=pour.children;
-  let pourProgress=0, lastPourY=-1;
+  const pour=one('.wine-pour'), [pourGlass,bottleNeck]=pour.querySelectorAll('g');
+  let pourProgress=-1;
   function drawPour(h,quiet){
-    if(tablet.matches||pourProgress===1)return;
-    const y=window.scrollY, down=y>lastPourY;
-    lastPourY=y;
-    if(!down&&!quiet)return;
-    // Keep the furthest pose when scrolling back through the opening.
+    if(tablet.matches)return;
     const next=quiet ? 1 : clamp((h*.94-pour.getBoundingClientRect().top)/(h*.62));
-    if(next<=pourProgress)return;
+    if(next===pourProgress)return;
     pourProgress=next;
     const f=ease(next);
     pourGlass.setAttribute('transform',`translate(${19.912+37.931*f} ${39-.80977*f}) rotate(${22.2525+12.67765*f})`);

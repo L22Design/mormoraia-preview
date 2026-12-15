@@ -515,6 +515,8 @@
   .opposite-title.title-in-view > .opposite-line {
     animation:opposite-heading-enter 1.12s var(--silk) var(--delay,0s) both;
   }
+  #n1135 + #n1136 .stay-intro-fade {opacity:0;transition:none}
+  #n1135.title-in-view + #n1136 .stay-intro-fade {opacity:1;transition:opacity var(--text-fade) var(--silk)}
   @keyframes opposite-heading-enter {
     from {opacity:0;translate:var(--opposite-heading-offset) 0}
     to {opacity:1;translate:0 0}
@@ -523,7 +525,6 @@
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
   .stay-intro-trigger {inset:auto 0 0;height:1px}
   .opposite-title > .opposite-line {--opposite-heading-travel:clamp(84px,30vw,132px)}
-  #n1134 .stay-intro-fade.seen {transition-delay:calc(var(--delay) + .22s)}
 }
 @media (max-width:720px) {
   #n1143,#n1161 {padding-inline:32px}

@@ -337,8 +337,8 @@ function setupAccommodations() {
   const stayIntroTrigger = document.querySelector('.stay-intro-trigger');
   const stayIntroCopy = node(1138);
   revealOppositeTitle(stayHeading, stayIntroTrigger);
-  reveal(node(1137), 1.02, 'stay-intro-fade', stayIntroTrigger);
-  reveal(stayIntroCopy, 1.18, 'stay-intro-fade', stayIntroTrigger);
+  reveal(node(1137), 0, 'stay-intro-fade', stayIntroTrigger);
+  reveal(stayIntroCopy, 0, 'stay-intro-fade', stayIntroTrigger);
 
   node(1139).classList.add('stay-compact-motion');
   for (const [card,caption,details] of [

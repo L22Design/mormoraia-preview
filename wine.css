@@ -31,7 +31,7 @@
 .cellar,.cellar-parallax,.tablet-break{display:none}
 .cellar-landscape{display:contents}
 @media(max-width:1024px){
- #n1761{display:block;padding:0;background:white;opacity:1;transform:none}
+ #n1761{display:block;padding:0;background:#f5f4f2;opacity:1;transform:none}
  #n1761>:not(.cellar){display:none!important}
  .cellar{display:block;color:#000;font:400 16px/1.375 Satoshi,sans-serif;letter-spacing:.04em}
  .cellar header{display:block;position:static;padding:32px 32px 64px}
@@ -49,7 +49,7 @@
  .cellar-view>*{position:absolute;inset:0}
  .cellar{--photo-side:calc(100vw - 48px);--pin-offset:calc((100lvh + var(--photo-side)) / 2)}
  .cellar-opening{position:sticky;top:calc(var(--pin-offset) - var(--opening-height,200vh))}
- .cellar-cover{background:white}
+ .cellar-cover{background:#f5f4f2}
  .cellar .transcript{margin:0 24px;padding-bottom:64px;transition:opacity .65s ease}
  @media(max-width:720px){#n1122 .photo-finale{--photo-trim:0px;--photo-height:max(750px,100lvh)}}
  .cellar-run{margin-top:calc(-1 * var(--pin-offset))}
@@ -182,7 +182,7 @@
    .cellar header h2.opposite-title.wine-read > .opposite-line{opacity:1;translate:none}
  }
  .cellar header .tablet-break{display:inline}
- .cellar .cellar-bw{width:min(73.39vw,calc(100% - 198px));height:327px;margin:0 0 0 64px;filter:none}
+ .cellar .cellar-bw{width:min(73.39vw,calc(100% - 198px));height:327px;margin:0 0 0 64px}
  .cellar .cellar-parallax{display:block;position:relative;height:0;pointer-events:none}
  .cellar-parallax img{position:absolute;left:64px;top:29px;width:132px;height:500px;object-fit:contain}
  .cellar-ink{width:414px;margin:48px 90.5px 32px auto}
@@ -211,5 +211,5 @@
 .wine-pour {display:none}
 @media (max-width:720px) {
   .cellar header {padding-top:64px}
-  .wine-pour {display:block;width:100%;height:auto;overflow:hidden;background:white;pointer-events:none}
+  .wine-pour {display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-20% 0 -45%);pointer-events:none}
 }
