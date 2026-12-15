@@ -259,9 +259,10 @@ function playWhenVisible(video) {
   reduce.addEventListener('change', sync);
 }
 function animateEditorialPanel(panel, anchor) {
+  panel.classList.add('panel-sequence');
   reveal(panel, .04, 'panel-mask', anchor);
   [...panel.children].forEach((element, index) =>
-    reveal(element, 1.04 + index * .25, 'reveal', anchor));
+    reveal(element, element.matches('a,button,.ds-button') ? 1.30 : index ? 1.08 : .86, 'reveal', anchor));
 }
 
 function trackEditorialIntro(heading) {
@@ -339,50 +340,27 @@ function setupAccommodations() {
   reveal(node(1137), 1.02, 'stay-intro-fade', stayIntroTrigger);
   reveal(stayIntroCopy, 1.18, 'stay-intro-fade', stayIntroTrigger);
 
-  const stayFrames = [node(1141), node(1159)];
-  const stayCards = node(1139);
-  let frameRequest = 0;
-  let compactEntries = [];
-  function paintStayEntries() {
-    frameRequest = 0;
-    if (desktopBooking.matches || reduce.matches) return;
-    const height = innerHeight;
-    compactEntries = compactEntries.filter(frame => {
-      const top = frame.getBoundingClientRect().top;
-      // Follow the distance travelled so a fast swipe can finish the whole entrance.
-      const progress = smooth(clamp((height * 1.04 - top) / (height * .5)));
-      const previous = Number(frame.style.getPropertyValue('--stay-entry-progress'));
-      if (progress <= previous) return previous < 1;
-      frame.style.setProperty('--stay-entry-progress', progress);
-      frame.parentElement.style.setProperty('--stay-entry-distance', 1 - progress);
-      frame.style.setProperty('--stay-entry-caption', phase(progress, .64, 1));
-      return progress < 1;
-    });
+  node(1139).classList.add('stay-compact-motion');
+  for (const [card,caption,details] of [
+    [node(1140),node(1143),node(1148)],
+    [node(1158),node(1161),document.getElementById('ds11-3180')]
+  ]) {
+    reveal(card);
+    [...caption.children].forEach((el,i) =>
+      reveal(el, [.86,1.08,1.30][i], i === 1 ? 'line' : 'reveal', card));
+    // The paragraph overlaps the second half of the title's rise.
+    [...details.children].forEach((el,i) =>
+      reveal(el, [0,.43,.66][i], 'stay-detail-fade', details));
   }
-  function scheduleStayEntries() {
-    if (compactEntries.length && !frameRequest) frameRequest = requestAnimationFrame(paintStayEntries);
-  }
-  function syncStayEntries() {
-    const enabled = !desktopBooking.matches && !reduce.matches;
-    stayCards.classList.toggle('stay-compact-motion', enabled);
-    compactEntries = enabled ? stayFrames.slice() : [];
-    scheduleStayEntries();
-  }
-  desktopBooking.addEventListener('change', syncStayEntries);
-  reduce.addEventListener('change', syncStayEntries);
-  addEventListener('scroll', scheduleStayEntries, {passive:true});
-  addEventListener('resize', scheduleStayEntries);
-  addEventListener('pageshow', scheduleStayEntries);
-  syncStayEntries();
-  for (const details of [node(1148), document.getElementById('ds11-3180')]) {
-    [...details.children].forEach((item, index) =>
-      reveal(item, .12 + index * .18, 'stay-detail-fade', details));
-  }
-  sequence([1140,1158], .24);
-  for (const id of [1143,1161]) {
-    const caption=node(id);
-    [...caption.children].forEach((el,i)=>reveal(el,i*.2,i===1?'line':'reveal',caption));
-  }
+}
+
+function fadeSlideCopy(copy) {
+  const effects = [...copy.children].map((part,i) =>
+    part.animate([{opacity:0},{opacity:1}], {
+      duration:440, delay:[220,320,440][i] ?? 440,
+      easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'
+    }));
+  return {cancel:() => effects.forEach(effect => effect.cancel())};
 }
 
 function paintAccommodationOffset(height, entersAt) {

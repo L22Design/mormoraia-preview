@@ -23,7 +23,7 @@
       layout.copyStart ??= time;
       layout.slot.classList.add('is-visible');
       if (target === layout.media) {
-        const wait = Math.max(0, 760 - (time - layout.copyStart));
+        const wait = Math.max(0, 860 - (time - layout.copyStart));
         target.style.setProperty('--offer-photo-delay', wait + 'ms');
         target.classList.add('is-visible');
       }

@@ -81,7 +81,7 @@ body {background-color: #fff}
 .mast-rule{height:1px;margin-top:clamp(12px,1.39vw,24px);background:rgba(255,255,255,.8);transform:scaleX(0)}
 .masthead.scrolled .mast-rule{display:none}
 .mast-row>*{opacity:0}
-:root{--hero-header-duration:.85s;--hero-controls-duration:.8s;--hero-title-cue:calc(var(--hero-header-duration) + var(--hero-controls-duration))}
+:root{--hero-header-duration:.86s;--hero-controls-duration:1.22s;--hero-title-cue:var(--hero-header-duration)}
 .page-entered .mast-row>*{animation:hero-fade var(--hero-controls-duration) var(--silk) var(--hero-header-duration) both}
 .page-entered .mast-row>.mast-logo{animation:hero-fade var(--hero-header-duration) var(--silk) both}
 .page-entered .mast-rule{animation:hero-line var(--hero-header-duration) var(--silk) both}
@@ -157,7 +157,7 @@ body {background-color: #fff}
 @media (prefers-reduced-motion:no-preference) {
   .detail-intro-part {opacity:0}
   .detail-intro-part.seen {
-    animation:detail-intro-enter var(--text-fade) var(--silk) both;
+    animation:detail-intro-enter var(--text-fade) var(--silk) var(--delay,0s) both;
   }
   .detail-intro-part:is(:focus-visible,:has(:focus-visible)) {animation:none;opacity:1}
   .detail-intro-line {transform:scaleX(0);transform-origin:center}
@@ -282,7 +282,7 @@ body {background-color: #fff}
 @media(prefers-reduced-motion:no-preference){
  .opening :is(#n993,#n1010){opacity:0}
  .entered #n993{animation:hero-fade var(--text-fade) var(--silk) var(--hero-title-cue) both}
- .entered #n1010{animation:hero-fade var(--text-fade) var(--silk) calc(var(--hero-title-cue) + .16s) both}
+ .entered #n1010{animation:hero-fade var(--text-fade) var(--silk) calc(var(--hero-title-cue) + .22s) both}
 }
 
 /* The caption and final slide share a scroll runway. The image moves first,

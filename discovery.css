@@ -310,8 +310,15 @@
   .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path var(--photo-curtain)}
   .experience-feature-estate .feature-curtain {clip-path:inset(0 0 0 100%)}
   .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
-  .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity var(--text-fade) var(--silk) var(--delay,0s)}
-  .experience-feature .feature-fade.seen,.experience-showcase .discovery-card-enter.seen,.experience-showcase .discovery-card-enter:focus-within {opacity:1}
+  .experience-feature .feature-fade {opacity:0;transition:opacity var(--text-fade) var(--silk) var(--delay,0s)}
+  .experience-feature .feature-fade.seen {opacity:1}
+  .experience-showcase .discovery-card-enter .discovery-photo {--card-cue:.86s}
+  .experience-showcase .discovery-card-enter .discovery-copy {--card-cue:.44s}
+  .experience-showcase .discovery-card-enter .discovery-button {--card-cue:.66s}
+  .experience-showcase .discovery-card-enter :is(.discovery-photo,.discovery-card-copy > *) {
+    transition:opacity var(--text-fade) var(--silk) var(--card-cue,.22s);
+  }
+  .experience-showcase .discovery-card-enter:not(.seen,:focus-within) :is(.discovery-photo,.discovery-card-copy > *) {opacity:0}
 }
 
 @media (max-width:1024px) {
@@ -508,10 +515,10 @@
   .experience-words-visible .experience-feature-word {opacity:1}
 
   .experience-showcase[data-list-motion] .discovery-card-copy > :is(.discovery-card-title,.discovery-copy,.discovery-button) {
-    transition:opacity var(--text-fade) var(--silk) var(--card-step-delay,0s);
+    transition:opacity var(--text-fade) var(--silk) var(--card-step-delay,.22s);
   }
-  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-copy {--card-step-delay:.25s}
-  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-button {--card-step-delay:.52s}
+  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-copy {--card-step-delay:.44s}
+  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-button {--card-step-delay:.66s}
   .experience-showcase[data-list-motion] .discovery-rule {
     transform-origin:center;
     transition:transform .8s var(--silk);

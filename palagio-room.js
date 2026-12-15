@@ -231,7 +231,23 @@
   const description = stage.querySelector('.room-detail-description');
 
   document.title = `${room.name} | ${residence ? "Historic Residence" : "Il Palagio"} | Mormoraia`;
-  document.getElementById('room-detail-title').textContent = room.name;
+  const heading = document.getElementById('room-detail-title');
+  heading.setAttribute('aria-label',room.name);
+  heading.replaceChildren();
+  const count = Array.from(room.name.replace(/\s/g,'')).length;
+  let position = 0;
+  for (const word of room.name.split(' ')) {
+    const group = document.createElement('span');
+    group.className = 'room-word';
+    for (const char of word) {
+      const letter = document.createElement('span');
+      letter.textContent = char;
+      letter.style.setProperty('--drop-delay', (.66 * position++ / Math.max(1,count-1)) + 's');
+      group.append(letter);
+    }
+    if (heading.childNodes.length) heading.append(' ');
+    heading.append(group);
+  }
   description.textContent = room.description;
   if (residence) {
     document.querySelectorAll('.room-detail-specs li').forEach((item, index) => {

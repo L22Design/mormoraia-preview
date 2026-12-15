@@ -163,13 +163,16 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
     --panel-curtain-duration:1s;
     --panel-copy-delay:.86s;
   }
+  .offer-module .panel-sequence.panel-mask > * {--delay:.22s}
+  .offer-module .panel-sequence.panel-mask > .offer-module-copy {--delay:.44s}
+  .offer-module .panel-sequence.panel-mask > .ds-button {--delay:.66s}
   .offer-module .panel-sequence.panel-mask {--panel-copy-translate:none;--panel-copy-motion:var(--text-fade) var(--silk)}
   .panel-sequence.panel-mask::before {transition:transform var(--panel-curtain-duration) var(--curtain)}
   .panel-sequence.panel-mask:not(.seen) > * {opacity:0}
   .panel-sequence.panel-mask > .reveal {transition-property:background-color,color,border-color}
   .panel-sequence.panel-mask.seen > .reveal {opacity:1;translate:none}
   .panel-sequence.panel-mask.seen > * {
-    animation:panel-copy-in var(--panel-copy-motion) var(--panel-copy-delay) backwards;
+    animation:panel-copy-in var(--panel-copy-motion) var(--delay,var(--panel-copy-delay)) backwards;
   }
   .panel-sequence.panel-mask:focus-within::before {transform:scaleX(1);transition-duration:0s}
   .panel-sequence.panel-mask:focus-within > * {opacity:1!important;translate:none!important}

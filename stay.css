@@ -37,7 +37,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .stay-intro-motion .stay-intro-copy {opacity:var(--intro-copy,0)}
   .room-photo-entrance {opacity:0}
-  .room-photo-entrance.seen {opacity:1;transition:opacity 1.05s var(--silk)}
+  .room-photo-entrance.seen {opacity:1;transition:opacity .86s var(--silk)}
   .room-photo-entrance:focus-within {opacity:1}
 }
 

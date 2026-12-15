@@ -31,7 +31,7 @@
     const frames = [...feature.querySelectorAll('.experience-feature-frame')];
     frames.forEach((frame, index) => {
       reveal(frame.firstElementChild, 0, 'feature-curtain', frame);
-      reveal(index === 0 ? title : copy, .06, 'feature-fade', frame);
+      reveal(index === 0 ? title : copy, index ? .22 : 0, 'feature-fade', frame);
     });
     revealOppositeTitle(title);
     feature.dataset.featureMotion = '';
@@ -104,7 +104,6 @@
     });
     main.querySelectorAll('.experience-showcase .discovery-card').forEach((card, index) => {
       card.classList.add('discovery-card-enter');
-      if (index === 1) card.style.setProperty('--delay', '.16s');
       carouselEntrance.observe(card);
     });
   }
@@ -133,7 +132,7 @@
   if (detail) {
     revealOppositeTitle(detail.querySelector('h1'), detail);
     for (const part of detail.children) {
-      if (part.tagName !== 'H1') reveal(part, 0, 'detail-intro-part', detail);
+      if (part.tagName !== 'H1') reveal(part, part.matches('.experience-back') ? 0 : .22, 'detail-intro-part', detail);
     }
     detail.querySelectorAll('.experience-detail-facts details').forEach((details, index) => {
       const summary = details.querySelector('summary');
@@ -163,7 +162,7 @@
 
   function mountExperienceList(showcase, cards) {
     const introStart = new WeakMap();
-    const photoCue = 960;
+    const photoCue = 860;
     const observer = new IntersectionObserver(entries => {
       if (!compact.matches || reduce.matches) return;
       for (const {target, isIntersecting, time} of entries) {
@@ -352,7 +351,7 @@
         copyMotion?.cancel();
         const copy = slides[next].querySelector('.discovery-card-copy');
         if (animated && copy && !reduce.matches) {
-          copyMotion = copy.animate([{opacity:.4},{opacity:1}], {duration:400,easing:'ease-out'});
+          copyMotion = fadeSlideCopy(copy);
         }
       }
       index = next;

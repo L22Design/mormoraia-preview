@@ -28,12 +28,14 @@ photo.addEventListener('transitionend', event => {
   }
 });
 reveal(photo, 0, 'mask-right', photoSlot);
-sequence([1102,1103], .24, node(1100));
+sequence([1102,1103], .22, node(1100));
 setupAccommodations();
 reveal(node(1689));
-[...node(1725).children].forEach((el,i)=>reveal(el,.15+i*.1,'reveal',node(1688)));
-reveal(node(1745));
-reveal(node(1124));[...node(1129).children].forEach(el=>reveal(el));
+[...node(1725).children].forEach((el,i)=>reveal(el,.22,'reveal',node(1688)));
+[...node(1746).children].forEach((el,i) =>
+  reveal(el,[.44,.66,.86][i],'reveal',desktopBooking.matches ? node(1688) : node(1745)));
+sequence([1125,1126], .22, node(1124));
+[...node(1129).children].forEach(el=>reveal(el));
 for (const id of [1225,1230]) {
   const panel = node(id);
   panel.classList.add('editorial-panel');
@@ -73,7 +75,7 @@ function experienceCopy(index,animate) {
   experienceLink.href = experienceLinks[index];
   experienceFade?.cancel();
   if(animate&&!reduce.matches) {
-    experienceFade = node(1745).animate([{opacity:.4},{opacity:1}],{duration:400,easing:'ease-out'});
+    experienceFade = fadeSlideCopy(node(1746));
   }
 }
 node(1747).setAttribute('aria-live','polite');

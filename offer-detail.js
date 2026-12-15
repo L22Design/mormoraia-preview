@@ -11,8 +11,9 @@
   presentHero(page, leadPhoto.querySelector('img').currentSrc);
   revealOppositeTitle(intro.querySelector('.offer-page-title'), intro);
   reveal(intro.querySelector('.offer-page-rule'), 0, 'detail-intro-line', intro);
-  reveal(introCopy, 0, 'detail-intro-part', intro);
-  reveal(introButton, 0, 'detail-intro-part', intro);
+  reveal(intro.querySelector('.offer-back'), 0, 'detail-intro-part', intro);
+  reveal(introCopy, .22, 'detail-intro-part', intro);
+  reveal(introButton, .22, 'detail-intro-part', intro);
   reveal(leadPhoto, 0, 'offer-curtain', lead);
   reveal(lead.querySelector('p'), 1.68, 'offer-lead-caption', lead);
 
@@ -26,11 +27,11 @@
     const heading = step.querySelector('.offer-step-title');
     const content = step.querySelector('.offer-step-content');
     return [
-      {element:heading, anchor:heading, after:index ? 460 : 0},
-      {element:content, anchor:heading, after:420}
+      {element:heading, anchor:heading, after:index ? 440 : 0},
+      {element:content, anchor:heading, after:480}
     ];
   });
   const infoButton = infoCopy.querySelector('.offer-info-book');
-  cues.push({element:infoButton, anchor:infoButton, after:460});
+  cues.push({element:infoButton, anchor:infoButton, after:480});
   revealInOrder(cues, 'offer-info-entry');
 })();

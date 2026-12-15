@@ -186,12 +186,21 @@ html:not([data-residence]) .room-detail-gallery[data-room="classic"] .room-detai
 @media (prefers-reduced-motion: no-preference) {
   .palagio-room-detail {scroll-behavior: smooth}
 
-  .room-detail-stage.ready .room-detail-copy h1 {
-    animation: room-title-in var(--rise-motion) .09s both;
+  .room-word {white-space:nowrap}
+  .room-detail-stage.ready .room-word > span {
+    display:inline-block;
+    animation:room-letter-drop var(--letter-time) var(--silk) var(--drop-delay) backwards;
+  }
+  .room-detail-stage.ready .room-detail-breadcrumb,
+  .room-detail-stage.ready .room-detail-explore {
+    animation:hero-fade var(--text-fade) var(--silk) backwards;
+  }
+  .room-detail-stage.ready .room-detail-explore {
+    animation-delay:.22s;
   }
 
   .room-detail-stage.ready .room-detail-copy :is(.room-detail-description, .room-detail-specs) {
-    animation: room-title-in var(--rise-motion) .26s both;
+    animation: room-title-in var(--rise-motion) .22s both;
   }
 
   .room-detail-stage.ready .room-detail-explore img {
@@ -203,6 +212,7 @@ html:not([data-residence]) .room-detail-gallery[data-room="classic"] .room-detai
   }
 }
 
+@keyframes room-letter-drop {from {opacity:0;transform:translateY(-14px)}}
 @keyframes room-title-in {
   from {opacity: 0; translate: 0 var(--text-rise)}
   to {opacity: 1; translate: 0 0}

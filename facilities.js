@@ -1,7 +1,7 @@
 for (const section of document.querySelectorAll('.stay-facilities')) {
   const content = section.querySelector('.stay-facilities-content');
   [...content.children].forEach((element, index) =>
-    reveal(element, index * .2, 'reveal', content));
+    reveal(element, index < 2 ? .22 : .44, 'reveal', content));
 
   let setPrevious;
   for (const button of section.querySelectorAll('.stay-facility-toggle')) {
