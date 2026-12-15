@@ -36,15 +36,18 @@
     const x=cx-164*scale,y=cy-(176-20*zoom)*scale;
     const border=layer.querySelector('.tuscany');
     border.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
-    border.style.opacity=appear*(1-out);
-    const detail=at(3.43,4.1), size=(small?19:12)*scale;
+    border.style.opacity=appear*(1-at(3.65,4.22));
+    // Push through the regional map into the estate without changing stroke weight.
+    const detail=at(3.36,4.34);
+    const size=Math.min(w*.38,h*.76)*(.105+.895*detail);
     const farm=layer.querySelector('.farm');
+    const farmY=(y+150*scale)*(1-detail)+h*.5*detail;
     farm.style.width=size+'px';
-    move(farm,cx-size/2,y+150*scale-size*.33,detail*(1-out));
+    move(farm,cx-size/2,farmY-size*59.5/181,time<3.36 ? 0 : 1-out);
     places.forEach(([,px,py],i)=>{
       const label=layer.querySelector('.p'+i);
       const reveal=at(1.85+i*.055,2.28+i*.055);
-      const fade=i===4?out:at(2.84,3.54);
+      const fade=i===4?at(3.62,4.02):at(2.84,3.54);
       move(label,cx+(px-164)*scale,y+py*scale,reveal*(1-fade));
       label.style.fontSize=(small?(i>=5?16:12):(i===5?26:15)+zoom*3)+'px';
       label.querySelector('b').style.transform='translateY('+(105*(1-reveal-fade))+'%)';
@@ -289,7 +292,24 @@
   movie.muted=true;
   let penProgress=0;
   revealOppositeTitle(get('h2'));
-  revealOppositeTitle(mobile.querySelector('h2'));
+  const wineHeading=mobile.querySelector('h2');
+  revealOppositeTitle(wineHeading);
+  // Tablet plays once. A return from below must show the finished heading.
+  const once=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!tablet.matches || !entry.isIntersecting)continue;
+      const fromBelow=entry.boundingClientRect.top < 0;
+      if(!fromBelow && entry.intersectionRatio<.8)continue;
+      wineHeading.classList.add(fromBelow ? 'wine-read' : 'wine-enter');
+      once.disconnect();
+    }
+  },{rootMargin:'0px 0px -5% 0px',threshold:[0,.8]});
+  function observeWineHeading(){
+    once.disconnect();
+    if(tablet.matches && !wineHeading.matches('.wine-read,.wine-enter'))once.observe(wineHeading);
+  }
+  tablet.addEventListener('change',observeWineHeading);
+  observeWineHeading();
 
   function paintWine(index,angle,solo=false){
     const key=solo+':'+index+':'+angle.toFixed(4);
@@ -406,7 +426,7 @@
     revealOpening(h,quiet);
     // Keep the decorative still behind the film. The spin canvas has its own clock.
     if(tablet.matches){
-      const offset=quiet ? 0 : Math.min(196, Math.max(-18, (h*.62-rect.top)*.24));
+      const offset=quiet ? 0 : Math.max(-18,h*.12+Math.min(filmTravel,-rect.top)*.18);
       openingBottle.style.transform='translate3d(0,'+offset+'px,0)';
     }
     if(!quiet&&t>-2.25&&movie.preload==='none'){
@@ -440,7 +460,11 @@
       filmTitle(el,f,raw,filmTravel);
     });
     const rise=step(2.5,3.55), exit=step(3.64,4.12), card=step(4.13,4.5);
-    const lineTop=Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
+    const portrait=tablet.matches;
+    const ratio=h/1133;
+    const lineTop=portrait
+      ? Math.max(6,Math.min(333*ratio,505*ratio-line.offsetHeight-16))
+      : Math.min(h*.121,Math.max(6,h*.41-line.offsetHeight-12));
     move(one('.art-title'),0,-h*rise,step(1.85,2.38)*(1-exit));
     move(line,0,h*(1-rise)+lineTop*rise-(lineTop+line.offsetHeight+12)*exit, rise>0?1:0);
     const lit=clamp((t-2.52)/1.1)*words.length;
@@ -449,9 +473,16 @@
     const colors=[[228,172,172],[231,237,232],[245,244,242]];
     view.style.background='rgb('+colors[index].map((x,i)=>Math.round(x+(colors[index+1][i]-x)*angle)).join(',')+')';
     const lean=step(2.42,2.94)*(1-exit);
-    const bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
+    let bh=Math.min(300,h*.4)-Math.min(100,h*.1333)*rise+Math.min(47,h*.06266)*exit;
+    let shift=h*(.055*rise-.073*exit);
+    if(portrait){
+      const large=Math.min(500*ratio,540);
+      const initial=Math.min(300,h*.265);
+      bh=initial+(large-initial)*step(2.4,2.95);
+      shift=ratio*(104*step(2.4,2.95)+96*rise-86*exit-103*card);
+    }
     glass.style.height=bh+'px';
-    glass.style.transform='translate(-50%,-50%) translateY('+(h*(.055*rise-.073*exit))+'px) rotate('+(quiet?0:15*lean)+'deg)';
+    glass.style.transform='translate(-50%,-50%) translateY('+shift+'px) rotate('+(quiet?0:15*lean)+'deg)';
     if(!quiet&&t>=.96&&t<4.13)paintWine(0,step(2.42,3.63),true);
     else if(t>=.96)paintWine(index,quiet?Math.round(angle):angle);
     details.forEach((el,i)=>{
