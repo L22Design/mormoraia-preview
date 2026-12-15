@@ -326,22 +326,25 @@
   let lastView='', pending=0, unit=1, progress=0, snap=0, settling=0;
   movie.muted=true;
   let penProgress=0;
-  revealOppositeTitle(get('h2'));
-  const wineHeading=mobile.querySelector('h2');
-  const phoneTitle=wineHeading.cloneNode(true);
-  phoneTitle.setAttribute('aria-label','Written in Wine.');
-  let letterIndex=0;
-  for(const line of phoneTitle.children){
-    line.setAttribute('aria-hidden','true');
-    line.replaceChildren(...Array.from(line.textContent,char=>{
-      if(char===' ')return ' ';
-      const letter=document.createElement('b');
-      letter.textContent=char;
-      letter.style.setProperty('--letter',letterIndex++);
-      return letter;
-    }));
+  function letterTitle(heading){
+    heading.classList.add('wine-lettered');
+    heading.setAttribute('aria-label',Array.from(heading.children,line=>line.textContent).join(' '));
+    let index=0;
+    for(const line of heading.children){
+      line.setAttribute('aria-hidden','true');
+      line.replaceChildren(...Array.from(line.textContent,char=>{
+        if(char===' ')return ' ';
+        const letter=document.createElement('b');
+        letter.textContent=char;
+        letter.style.setProperty('--letter',index++);
+        return letter;
+      }));
+    }
+    return heading;
   }
-  revealOppositeTitle(wineHeading);
+  reveal(letterTitle(get('h2')),0,'wine-lettered');
+  const wineHeading=letterTitle(mobile.querySelector('h2'));
+  const phoneTitle=wineHeading.cloneNode(true);
   // Tablet plays once. A return from below must show the finished heading.
   const once=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -403,7 +406,7 @@
 
   const firstPhoto=one('.cellar-bw'), secondPhoto=one('.cellar-cover img');
   const translation=one('.transcript');
-  const bottleIntro=new Image(66,250);
+  const bottleIntro=new Image(79,300);
   bottleIntro.className='cellar-bottle';
   bottleIntro.alt='Yulus';
   const copyHeader=one('header'), landscape=one('.cellar-landscape');

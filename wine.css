@@ -185,11 +185,6 @@
  .cellar header{padding:96px 64px 64px}
  .cellar :is(h2,h3,h4),.cellar-view .art-title{font-size:min(60px,8svh)}
  .cellar header h2{font-size:60px;text-transform:none}
- @media(prefers-reduced-motion:no-preference){
-   .cellar header h2.opposite-title > .opposite-line{animation:none}
-   .cellar header h2.opposite-title.wine-enter > .opposite-line{animation:opposite-heading-enter 1.12s var(--silk) var(--delay,0s) both}
-   .cellar header h2.opposite-title.wine-read > .opposite-line{opacity:1;translate:none}
- }
  .cellar header .tablet-break{display:inline}
  .cellar .cellar-bw{width:calc(100% - 128px);height:327px;margin:0 64px}
  .cellar .cellar-parallax{display:block;position:relative;height:0;pointer-events:none}
@@ -221,22 +216,27 @@
   #n1139 #n1165 {padding-bottom:96px}
   .cellar {--pin-offset:100lvh}
   .cellar-opening {position:sticky;top:calc(100dvh - var(--opening-height,200vh))}
-  .cellar-opening > h2 b {font:inherit}
   .cellar-opening > h2 {margin:96px 32px 32px;text-transform:none}
   .cellar header {padding:0 32px 32px}
   .cellar header strong {margin-top:0}
-  .cellar-collage {display:grid;grid-template-columns:100%;padding:64px 0 96px}
+  .cellar-collage {display:grid;grid-template-columns:100%;padding:64px 0 128px}
   .cellar-collage > *, .cellar-collage .cellar-bw {grid-area:1/1;align-self:start}
   .cellar-collage .cellar-cover {background:transparent}
-  .cellar-cover img {width:calc(100% - 128px);height:292px;margin-left:auto;margin-right:0;--closed:inset(0 0 0 100%)}
-  .cellar-bottle {display:block;width:66px;height:250px;object-fit:contain;margin:217px 0 0 48px;z-index:1}
+  .cellar-cover img {width:calc(100% - 78px);height:292px;margin-left:auto;margin-right:0;--closed:inset(0 0 0 100%)}
+  .cellar-bottle {display:block;width:79px;height:300px;object-fit:contain;margin:88px 0 0 32px;z-index:1}
   .cellar-collage .cellar-bw {width:calc(100% - 64px);aspect-ratio:311/165;margin:420px 32px 0;--closed:inset(0 100% 0 0)}
   .cellar-ink {width:calc(100% - 64px);margin:32px auto}
   .cellar .transcript {margin-inline:32px;padding-bottom:32px}
 }
+.wine-lettered b {font:inherit}
+@media (prefers-reduced-motion:no-preference) {
+  .wine-lettered b {display:inline-block;opacity:0}
+  .wine-lettered.seen b, .wine-lettered.wine-enter b, .cellar-opening > .wine-lettered.entered b {
+    animation:wine-copy var(--rise-motion) calc(var(--letter) * 44ms) both
+  }
+  .wine-lettered.wine-read b {opacity:1}
+}
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
-  .cellar-opening > h2 b {display:inline-block;opacity:0}
-  .cellar-opening > h2.entered b {animation:wine-copy var(--rise-motion) calc(var(--letter) * 44ms) both}
   .cellar-bottle {translate:0 var(--drift,0px)}
   .cellar-bottle {opacity:0}
   .cellar-bottle.entered {animation:wine-copy var(--rise-motion) both}
