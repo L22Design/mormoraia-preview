@@ -73,7 +73,7 @@
     <div class="vineyard-window"><img src="assets/wine-vineyard.jpg" alt="" decoding="async"></div>
     <div class="record"><canvas class="ink" role="img" aria-label="Original handwritten record of La Mormoraia"></canvas>${transcript}</div>
     <div class="archive"><strong>An ancient manuscript. A familiar name. And a vineyard already part of our story.</strong>
-    <div>In 1536, a handwritten record named Giomo Giomi’s farm: La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
+    <div>In 1536, a handwritten record named Giomo Giomi’s farm:<br>La Mormoraia. It recorded vineyards and fifty barrels of wine.<br><br>The handwriting has faded. The vineyards remain.</div></div>
     <img class="harvest" alt="" src="assets/wine-16-desktop.webp">
     <div class="art-title">The Art <em>of Wine</em></div>
     <p class="estate-words"><span>Our organically cultivated </span><span>vineyards and olive groves </span><span>produce Mormoraia’s wines and </span><span>olive oil, shaped by the land and </span><span>the people who care for it.</span></p>
