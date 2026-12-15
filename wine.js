@@ -169,15 +169,8 @@
   
   const variety=cards[1].querySelector('.layout238'), oldVariety=variety.innerHTML;
   let p=0,target=0,raf=0,previous=0,wasFilmVisible=false;
-  const titleStart=.36, recordDelay=660, recordCatchup=320;
-  let titleStartedAt=null;
-  function recordFollow(now){
-    if(p<=titleStart){titleStartedAt=null;return 0}
-    if(reducedMotion.matches)return 1;
-    if(titleStartedAt===null)titleStartedAt=now;
-    return ease(clamp((now-titleStartedAt-recordDelay)/recordCatchup));
-  }
-  function render(now=performance.now()){
+  const titleStart=.36;
+  function render(){
     const w=innerWidth,h=innerHeight,u=Math.min(w/1728,h/900);
     const step=(a,b)=>ease(clamp((p-a)/(b-a)));
     const harvestStart=.19, photoSpeed=.72, photoHeight=.5544;
@@ -188,7 +181,7 @@
     const filmTime=afterTour(rawFilm);
     tour(film,rawFilm,w,h,false);
     const filmStep=(a,b)=>ease(clamp((filmTime-a)/(b-a)));
-    const up=step(.59,1.43), tilt=filmStep(1.95,2.97), back=filmStep(5.16,6.14);
+    const tilt=filmStep(1.95,2.97), back=filmStep(5.16,6.14);
     const finish=filmStep(5.26,6.53), shrink=filmStep(5.55,6.25);
     const retract=filmStep(1.62,2.32);
     // #F5F4F2 to #E4ACAC under the full film, then #F5F4F2 with the side cards.
@@ -211,13 +204,14 @@
     const record=get('.record');
     const recordBottom=h*.4+record.offsetHeight+97;
     const photoTop=h*(1-photoSpeed*(p-harvestStart));
-    const recordTravel=recordFollow(now)*Math.max(titleTravel*photoSpeed,h*.68*up,recordBottom-photoTop);
+    // Keep a fixed 12px lead for the title, then move at the vineyard rate.
+    const recordTravel=Math.max(0,titleTravel-12)*photoSpeed;
     move(record,0,-recordTravel,step(-.52,-.08));
     [...get('.archive').children].forEach((el,i)=>{
       const t=step(.34+i*.14,i===0 ? .63 : copyReady);
       move(el,0,42*(1-t)-h*archiveTravel,t);
     });
-    // Keep the photo clear of the caption during the delayed departure.
+    // Keep the photo clear of the caption on short viewports.
     move(get('.harvest'),0,Math.max(photoTop,recordBottom-recordTravel));
     // Lock the pivot until the final card alignment. Axial spin follows the film.
     spin(filmStep(2.34,5.07));
@@ -262,12 +256,12 @@
   }
   function tick(now){
     raf=0;
-    p+=(target-p)*(1-Math.exp(-Math.min(80,now-previous)/(innerWidth>1024&&p<.8?145:83)));
+    const damping=145-62*ease(clamp((p-1.6)/.45));
+    p+=(target-p)*(1-Math.exp(-Math.min(80,now-previous)/damping));
     previous=now;
     if(Math.abs(target-p)<.0005)p=target;
-    render(now);
-    const following=titleStartedAt!==null && now-titleStartedAt<recordDelay+recordCatchup;
-    if(target!==p||following)raf=requestAnimationFrame(tick);
+    render();
+    if(target!==p)raf=requestAnimationFrame(tick);
   }
   function update(){
     if(!desktop.matches)return;
@@ -686,8 +680,6 @@
       atlas.src='assets/yulus-spin.webp';
     }
     update();p=target;
-    // Restoring an already-scrolled page should show its settled position.
-    titleStartedAt=p>titleStart ? performance.now()-recordDelay-recordCatchup : null;
     render();
   }
   addEventListener('scroll',update,{passive:true});
