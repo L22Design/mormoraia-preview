@@ -1,0 +1,81 @@
+/* Figma text styles. Mixed Boska headings keep their existing faces and emphasis. */
+:root {
+  --type-satoshi:"Satoshi UI",Satoshi,sans-serif;
+  --type-p1:400 16px/1.4 var(--type-satoshi);
+  --type-p3:400 12px/1.4 var(--type-satoshi);
+  --type-sh1:400 24px/1.4 var(--type-satoshi);
+  --type-sh2:500 20px/1.4 var(--type-satoshi);
+  --type-sh3:700 16px/1.4 var(--type-satoshi);
+  --type-h6:400 14px/normal var(--type-satoshi);
+  --type-h7:400 12px/normal var(--type-satoshi);
+  --type-l1:400 16px/1.2 var(--type-satoshi);
+  --type-l2:400 14px/1.2 var(--type-satoshi);
+}
+
+/* Navigation and footer */
+.estate-menu .menu-choices {font:300 16px/normal var(--type-satoshi);letter-spacing:.08em}
+.estate-menu :is(.menu-utility,.menu-bottom) {font:var(--type-l1);letter-spacing:.08em}
+.estate-menu .menu-tagline {font-size:32px}
+.site-footer .footer-information {font:var(--type-l1);letter-spacing:.08em}
+.site-footer .footer-label,.discovery-eyebrow {font:var(--type-h6);letter-spacing:.22em;text-transform:uppercase}
+@media (width > 1024px) {
+  .footer-policies p:has(.footer-credit) {font:300 16px/1.2 "Neue Haas Display",sans-serif}
+}
+@media (max-width:1024px) {
+  .site-footer .footer-credit {font:inherit}
+}
+@media (max-width:720px) {
+  .site-footer .footer-information {font:var(--type-l2)}
+  .site-footer .footer-label {font:var(--type-h7)}
+}
+
+/* Home */
+#n985 #n1010 {font:var(--type-sh1);letter-spacing:.08em}
+#n1103 .layout214,#n1126 .layout214,#n1136 #n1138,#n1148 #n1150,#ds11-3180 #n1167,
+#n1746 #n1748,#n1227 #n1228,.cellar-opening header p,.vintage .archive > div,
+#n1761 .cellar-card p {font:var(--type-p1);letter-spacing:.04em}
+#n1136 #n1137,.cellar-opening header strong,.vintage .archive strong {font:var(--type-sh3);letter-spacing:.04em}
+#n1139 .layout221,#n1016 #n1019,.stay-hub-film-caption p,.stay-page #n1010 {
+  font:var(--type-sh2);font-variation-settings:normal;letter-spacing:.04em
+}
+#n1761 .transcript {font:var(--type-p3);letter-spacing:.04em}
+#n1761 .wine-stage .layout238,.cellar-card label {font:var(--type-h7);letter-spacing:.22em;text-transform:uppercase}
+#n1761 .wine-stage > div::after {line-height:1.4}
+.vintage .estate-words {letter-spacing:.04em;line-height:1.4}
+@media (width > 1024px) {
+  #n1761 .wine-stage .layout239 {font:var(--type-p1);letter-spacing:.04em}
+  .vintage :is(h2,h3) {font-size:min(60px,5vw,7.5svh)}
+  .vintage .art-title {font-size:min(192px,11.11112vw,21.33334svh)}
+}
+@media (720px < width <= 1024px) {
+  #n1136 #n1137,.cellar-opening header strong {font:var(--type-sh2)}
+  .cellar-card label {font:var(--type-h6)}
+  #n1661 #n1662 {font:var(--type-p1);letter-spacing:.04em}
+}
+@media (max-width:720px) {
+  #n985 #n1010 {font:var(--type-sh2);font-variation-settings:normal;letter-spacing:.04em}
+  #n1139 :is(#n1149,#n1166) .layout221 {font:var(--type-sh3)}
+}
+
+/* Stay and rooms */
+.stay-page .room-panel > p,.room-detail-copy .room-detail-description {font:var(--type-p1);letter-spacing:.04em}
+.stay-page .stay-intro-copy strong {font:var(--type-sh3);letter-spacing:.04em}
+.stay-hub .stay-hub-closing p {font:var(--type-sh2);letter-spacing:.04em}
+.stay-hub .stay-hub-film-caption h2 {font-size:min(60px,16vw)}
+@media (width > 1024px) {
+  .stay-hub .stay-hub-film-caption h2 {font-size:min(60px,3.704vw)}
+  .room-detail-photo .room-photo-caption {font:var(--type-sh2);letter-spacing:.04em}
+}
+@media (max-width:1024px) {
+  .stay-hub .stay-hub-closing p,.room-detail-photo .room-photo-caption {font:var(--type-p1);letter-spacing:.04em}
+}
+@media (720px < width <= 1024px) {
+  .stay-page #n993 {font-size:64px}
+  .stay-page .stay-intro h2,.stay-page .room-panel h2,.stay-hub-intro h1 {font-size:48px}
+  .experience-feature .experience-feature-title {font-size:60px}
+}
+
+/* Offers and Experiences */
+.offer-info-copy .offer-inclusions li {line-height:1.4}
+.offer-info-copy .offer-inclusion-note {font:var(--type-p3);letter-spacing:.04em}
+.offer-step-title {font-size:32px}
