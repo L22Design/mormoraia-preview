@@ -89,7 +89,7 @@
       if (!frame && !signal.aborted) frame = requestAnimationFrame(checkEntrance);
     }
 
-    const spread = section.hasAttribute('data-letter-intro') ? 660 : 440;
+    const spread = 660;
     const finalLetters = titles.map(title => prepareTitle(title, spread));
     for (const element of controls.length ? controls : finalLetters) {
       element.addEventListener('animationend', finish, {once:true});

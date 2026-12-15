@@ -310,9 +310,8 @@
   .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path var(--photo-curtain)}
   .experience-feature-estate .feature-curtain {clip-path:inset(0 0 0 100%)}
   .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
-  .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity 1.12s var(--silk) var(--delay,0s)}
+  .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity var(--text-fade) var(--silk) var(--delay,0s)}
   .experience-feature .feature-fade.seen,.experience-showcase .discovery-card-enter.seen,.experience-showcase .discovery-card-enter:focus-within {opacity:1}
-  .experience-feature .experience-feature-title.feature-fade {transition-duration:1.9s}
 }
 
 @media (max-width:1024px) {
@@ -505,11 +504,11 @@
     transition:opacity .94s var(--silk),transform 1.12s var(--silk);
   }
   .experience-feature-estate .feature-curtain.seen {opacity:1;transform:none}
-  .experience-feature-word {opacity:0;transition:opacity .58s var(--silk) var(--delay,0s)}
+  .experience-feature-word {opacity:0;transition:opacity var(--word-time) var(--silk) calc(var(--word-start) + var(--story-word-index) * var(--word-step))}
   .experience-words-visible .experience-feature-word {opacity:1}
 
   .experience-showcase[data-list-motion] .discovery-card-copy > :is(.discovery-card-title,.discovery-copy,.discovery-button) {
-    transition:opacity .72s var(--silk) var(--card-step-delay,0s);
+    transition:opacity var(--text-fade) var(--silk) var(--card-step-delay,0s);
   }
   .experience-showcase[data-list-motion] .discovery-card-copy .discovery-copy {--card-step-delay:.25s}
   .experience-showcase[data-list-motion] .discovery-card-copy .discovery-button {--card-step-delay:.52s}

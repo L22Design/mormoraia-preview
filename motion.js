@@ -45,10 +45,9 @@ for (const id of [1225,1230]) {
 }
 reveal(node(1239),.12);sequence([1195,1205,1215],.16);
 reveal(node(1677));reveal(node(1660));
-// Keep the section fade on the copy, independent of the photo curtain.
-reveal(node(1100),0,'section-enter',node(1099));
-for (const id of [1688,1122,1758,1759,1761,1762,1763]) {
-  reveal(node(id),0,'section-enter');
+// Never fade an ancestor of text that already has an entrance.
+for (const [media, section] of [[1340,1758],[1118,1762],[1652,1763],[1759,1759]]) {
+  reveal(node(media),0,'section-enter',node(section));
 }
 const cursor=document.createElement('img');cursor.className='gallery-cursor';cursor.alt='';document.body.append(cursor);
 const experienceBooking = document.getElementById('ds11-3182');

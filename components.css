@@ -157,7 +157,7 @@ body {background-color: #fff}
 @media (prefers-reduced-motion:no-preference) {
   .detail-intro-part {opacity:0}
   .detail-intro-part.seen {
-    animation:detail-intro-enter .96s var(--silk) both;
+    animation:detail-intro-enter var(--text-fade) var(--silk) both;
   }
   .detail-intro-part:is(:focus-visible,:has(:focus-visible)) {animation:none;opacity:1}
   .detail-intro-line {transform:scaleX(0);transform-origin:center}
@@ -264,7 +264,7 @@ body {background-color: #fff}
 /* Instagram travels across the pinned closing image on the same scroll runway. */
 .closing-space{height:auto;isolation:isolate}
 .closing-space #n1763{position:relative;z-index:1;margin-top:80svh;background:white;opacity:1}
-.closing-space #n1763.section-enter>:not(.seen){transition:opacity 1.2s var(--ease)}
+
 @media(prefers-reduced-motion:reduce){
  .page-entered .mast-row>*,.page-entered .mast-row>.mast-logo,.page-entered .mast-rule{animation:none;opacity:1;transform:none}
  .closing-space #n1011{position:relative}
@@ -281,8 +281,8 @@ body {background-color: #fff}
 #n1010{width:100%;min-width:0;font:400 24px/1.6 "Satoshi UI",sans-serif;letter-spacing:.04em}
 @media(prefers-reduced-motion:no-preference){
  .opening :is(#n993,#n1010){opacity:0}
- .entered #n993{animation:hero-fade 1s var(--silk) var(--hero-title-cue) both}
- .entered #n1010{animation:hero-fade 1s var(--silk) calc(var(--hero-title-cue) + .16s) both}
+ .entered #n993{animation:hero-fade var(--text-fade) var(--silk) var(--hero-title-cue) both}
+ .entered #n1010{animation:hero-fade var(--text-fade) var(--silk) calc(var(--hero-title-cue) + .16s) both}
 }
 
 /* The caption and final slide share a scroll runway. The image moves first,

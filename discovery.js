@@ -12,7 +12,7 @@
         const word = document.createElement('span');
         word.className = 'experience-feature-word';
         word.textContent = part;
-        word.style.setProperty('--delay', .35 + order++ * .042 + 's');
+        word.style.setProperty('--story-word-index', order++);
         return word;
       });
       sentence.replaceChildren(...words);

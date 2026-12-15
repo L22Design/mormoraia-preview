@@ -103,7 +103,7 @@
   #n1725 .layout92 {width:100%;height:100%;left:0}
   .native-gallery {overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none}
   .native-gallery::-webkit-scrollbar {display:none}
-  .section-enter.seen .native-gallery .reveal[aria-hidden="true"] {opacity:1;translate:none}
+  #n1688 .native-gallery .reveal[aria-hidden="true"] {opacity:1;translate:none}
   .native-gallery.dragging {cursor:grabbing}
 }
 @media (max-width:1024px) {
@@ -468,7 +468,7 @@
     transition:translate .96s var(--silk) var(--delay),opacity .78s var(--silk) var(--delay);
   }
   .stay-intro-fade {opacity:0}
-  .stay-intro-fade.seen {opacity:1;transition:opacity .68s var(--silk) var(--delay)}
+  .stay-intro-fade.seen {opacity:1;transition:opacity var(--text-fade) var(--silk) var(--delay)}
 }
 @media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
   .opposite-title > .opposite-line {
@@ -526,10 +526,10 @@
   #n1139.stay-compact-motion > .reveal:focus-within {translate:none;opacity:1}
 }
 @media (width > 720px) and (prefers-reduced-motion:no-preference) {
-  .stay-detail-fade {opacity:0;translate:0 7px}
+  .stay-detail-fade {opacity:0;translate:0 var(--text-rise)}
   .stay-detail-fade.seen {
     opacity:1;translate:0;
-    transition:opacity 1s var(--silk) var(--delay,0s),translate 1s var(--silk) var(--delay,0s);
+    transition:opacity var(--rise-motion) var(--delay,0s),translate var(--rise-motion) var(--delay,0s);
   }
   .stay-detail-fade:focus-within {opacity:1;translate:0;transition:none}
 }

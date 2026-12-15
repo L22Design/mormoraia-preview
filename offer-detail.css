@@ -180,18 +180,18 @@
 @media (prefers-reduced-motion:no-preference) {
   .offer-curtain {clip-path:inset(0 0 0 100%);transition:clip-path var(--photo-curtain)}
   .offer-curtain.seen {clip-path:inset(0)}
-  .offer-lead-caption {opacity:0;transition:opacity .85s var(--silk) var(--delay,0s)}
+  .offer-lead-caption {opacity:0;transition:opacity var(--text-fade) var(--silk) var(--delay,0s)}
   .offer-lead-caption.seen {opacity:1}
   .offer-info-entry {opacity:0}
-  .offer-step-title.offer-info-entry {transform:translateX(-20px)}
+  .offer-step-title.offer-info-entry {transform:translateX(var(--side-start))}
   .offer-info-entry:is(.sequence-seen,:focus-within) {
     opacity:1;
     transform:none;
-    transition:opacity .58s var(--silk) var(--sequence-delay,0ms);
+    transition:opacity var(--text-fade) var(--silk) var(--sequence-delay,0ms);
   }
   .offer-step-title.offer-info-entry:is(.sequence-seen,:focus-within) {
-    transition:opacity .58s var(--silk) var(--sequence-delay,0ms),
-      transform .68s var(--silk) var(--sequence-delay,0ms);
+    transition:opacity var(--side-motion) var(--sequence-delay,0ms),
+      transform var(--side-motion) var(--sequence-delay,0ms);
   }
   .offer-info-entry:focus-within,.offer-step-title.offer-info-entry:focus-within {transition-delay:0ms}
 }

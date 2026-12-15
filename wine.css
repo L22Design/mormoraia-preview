@@ -119,12 +119,12 @@
 #n1761 .transcript{opacity:0;color:#798691;font:italic 400 12px/1.4 Satoshi,sans-serif;letter-spacing:.48px;text-align:right}
 @media(prefers-reduced-motion:no-preference){
  .cellar-opening header :is(strong,p){opacity:0}
- .cellar-opening header :is(strong,p).entered{animation:wine-copy .94s cubic-bezier(.22,1,.36,1) both}
+ .cellar-opening header :is(strong,p).entered{animation:wine-copy var(--rise-motion) both}
  .cellar-bw{--closed:inset(0 0 0 100%)}
  .cellar-cover img{--closed:inset(0 100% 0 0)}
  .cellar-square{clip-path:var(--closed)}
  .cellar-square.entered{animation:wine-curtain var(--photo-curtain) both}
- @keyframes wine-copy{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ @keyframes wine-copy{from{opacity:0;transform:translateY(var(--text-rise))}to{opacity:1;transform:none}}
  @keyframes wine-curtain{from{clip-path:var(--closed)}to{clip-path:inset(0)}}
 }
 

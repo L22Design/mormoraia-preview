@@ -60,12 +60,12 @@
   .offer-closing[data-motion]:not(.seen) :is(p,.offer-closing-cta) {opacity:0}
   .offer-closing[data-motion]:not(.seen) .offer-closing-cta {pointer-events:none}
   :is(.offer-closing,[data-letter-intro])[data-motion].seen .offer-closing-letter {
-    --closing-rise:var(--heading-enter-y,14px);
-    animation:offer-closing-in var(--heading-letter-duration,.36s) var(--silk) var(--offer-letter-delay) backwards;
+    --closing-rise:-14px;
+    animation:offer-closing-in var(--letter-time) var(--silk) var(--offer-letter-delay) backwards;
   }
-  .offer-closing[data-motion].seen p {animation:offer-closing-in .42s var(--silk) .76s backwards}
+  .offer-closing[data-motion].seen p {animation:offer-closing-in var(--text-fade) var(--silk) .76s backwards}
   .offer-closing[data-motion].seen .offer-closing-cta {
-    animation:offer-closing-cta-in .42s var(--silk) 1.04s backwards;
+    animation:offer-closing-cta-in var(--text-fade) var(--silk) 1.04s backwards;
   }
   .offer-closing[data-motion]:has(:focus-visible) :is(.offer-closing-letter,p,.offer-closing-cta) {
     opacity:1!important;

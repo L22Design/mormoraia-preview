@@ -9,7 +9,7 @@
 #n1143,#n1161{color:white;text-align:center}
 :is(#n1143,#n1161) > .layout219 {font:700 calc(48 * var(--u))/1.4 Boska,serif;white-space:nowrap}
 :is(#n1143,#n1161) > .layout219 em {font-weight:400}
-.reveal{opacity:0;transition:opacity .9s var(--ease) var(--delay,0s),translate .9s var(--ease) var(--delay,0s);translate:0 9px}.reveal.seen{opacity:1;translate:0}.line{scale:0 1;transform-origin:center;transition:scale 1.15s var(--ease) var(--delay,0s)}.line.seen{scale:1}.panel-mask{clip-path:inset(0 100% 0 0)}.panel-mask.seen{clip-path:inset(0)}
+.reveal{opacity:0;translate:0 var(--text-rise);transition:opacity var(--rise-motion) var(--delay,0s),translate var(--rise-motion) var(--delay,0s)}.reveal.seen{opacity:1;translate:0}.line{scale:0 1;transform-origin:center;transition:scale 1.15s var(--ease) var(--delay,0s)}.line.seen{scale:1}.panel-mask{clip-path:inset(0 100% 0 0)}.panel-mask.seen{clip-path:inset(0)}
 #n1123{position:sticky;top:max(0px,calc((100svh - 800 * var(--u)) / 2))}#n1688,#n1758,#n1762,#n1763{overflow:clip}#n1689,#n1677{pointer-events:none}
 .gallery-window{overflow:clip;touch-action:pan-y;user-select:none;position:relative}.gallery-window:focus-visible{outline:2px solid #a08e76;outline-offset:-3px}.gallery-track{transition:transform .82s var(--ease);width:max-content}.gallery-track>div{overflow:clip}.gallery-window.dragging{cursor:grabbing}#n1893,#n1838,#n1834{display:none}.gallery-cursor{position:fixed;z-index:40;width:clamp(48px,5.55vw,96px);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .15s;transform:translate(-50%,-50%)}.gallery-cursor.on{opacity:1}.gallery-cursor.prev{scale:-1 1;transform:translate(50%,-50%)}@media(pointer:fine){.gallery-window{cursor:none}}
 #n1107,.pinned-stage{position:sticky;top:0}#n1112{display:none}#n1759{height:calc(800 * var(--u) + 80svh)}#n1107{top:max(0px,calc((100svh - 800 * var(--u))/2))}#n1108,#n1341{transform-origin:center}.pin-space{width:100%;position:relative}.closing-space{height:180svh}#n1011{position:sticky;top:0;transform-origin:center}#n1016{top:50%}
@@ -33,6 +33,18 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 
 /* Match the static Regular cut for all 400-weight Satoshi text. */
 @font-face{font-family:Satoshi;src:url(assets/Satoshi-Regular.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+/* Shared editorial text entrances. Photo and scroll timelines stay independent. */
+:root {
+  --text-fade:1.22s;
+  --text-rise:22px;
+  --rise-motion:.86s cubic-bezier(.22,1,.36,1);
+  --letter-time:.54s;
+  --word-time:.58s;
+  --word-start:.35s;
+  --word-step:42ms;
+  --side-motion:.66s var(--silk);
+  --side-start:-22px;
+}
 :root{--ease:cubic-bezier(.22,.61,.21,1);--curtain:cubic-bezier(.45,.02,.16,1);--photo-curtain:1.65s var(--curtain)}
 .nav-row .layout18,.mobile-book,.mobile-menu{font:400 16px/1.25 Satoshi,sans-serif}
 .icon-label{display:inline-flex;align-items:center;gap:calc(4 * var(--u));white-space:nowrap}
@@ -49,7 +61,8 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 @keyframes hero-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .section-enter{opacity:0;transition:opacity 1.25s var(--ease)}
 .section-enter.seen{opacity:1}
-.reveal{transition:opacity 1.2s var(--ease) var(--delay,0s),translate 1.4s var(--ease) var(--delay,0s)}
+:where(#n1725,#n1129,#n1139) > .reveal:where(:not(.seen)){translate:0 9px}
+:where(#n1725,#n1129,#n1139) > .reveal{transition:opacity 1.2s var(--ease) var(--delay,0s),translate 1.4s var(--ease) var(--delay,0s)}
 .line{transition:scale 1.55s var(--curtain) var(--delay,0s)}
 #n1508 img{display:block}
 .panel-slot{position:absolute;left:0;top:calc(184 * var(--u));z-index:2}
@@ -129,34 +142,40 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 }
 .panel-mask.seen::before{transform:scaleX(1)}
 @media (width > 1024px) and (prefers-reduced-motion:no-preference) {
-  :is(#n1758,#n1762).section-enter {transition:opacity .85s var(--silk)}
+  /* The Stay card's media fades independently of the caption and details. */
+  #n1139 > .reveal {opacity:1;translate:none;transition:none}
+  #n1139 > .reveal :is(.stay-media,#n1142,#n1160) {
+    opacity:0;translate:0 9px;
+    transition:opacity 1.2s var(--ease) var(--delay,0s),translate 1.4s var(--ease) var(--delay,0s);
+  }
+  #n1139 > .reveal.seen :is(.stay-media,#n1142,#n1160) {opacity:1;translate:none}
+  :is(#n1340,#n1118).section-enter {transition:opacity .85s var(--silk)}
   .panel-sequence.panel-mask {
     --panel-curtain-duration:1.2s;
     --panel-copy-delay:1.1s;
-    --panel-copy-duration:.86s;
+    --panel-copy-motion:var(--rise-motion);
   }
   .stay-page .panel-sequence.panel-mask {
     --panel-curtain-duration:1.1s;
     --panel-copy-delay:.96s;
-    --panel-copy-duration:.84s;
   }
   .panel-sequence.panel-mask[data-panel-fast] {
     --panel-curtain-duration:1s;
     --panel-copy-delay:.86s;
-    --panel-copy-duration:.8s;
   }
-  .offer-module .panel-sequence {--panel-copy-translate:none}
+  .offer-module .panel-sequence.panel-mask {--panel-copy-translate:none;--panel-copy-motion:var(--text-fade) var(--silk)}
   .panel-sequence.panel-mask::before {transition:transform var(--panel-curtain-duration) var(--curtain)}
   .panel-sequence.panel-mask:not(.seen) > * {opacity:0}
-  .panel-sequence.panel-mask > .reveal:not(.ds-button,.ds-text-link) {transition:none}
+  .panel-sequence.panel-mask > .reveal {transition-property:background-color,color,border-color}
+  .panel-sequence.panel-mask.seen > .reveal {opacity:1;translate:none}
   .panel-sequence.panel-mask.seen > * {
-    animation:panel-copy-in var(--panel-copy-duration) var(--silk) var(--panel-copy-delay) backwards;
+    animation:panel-copy-in var(--panel-copy-motion) var(--panel-copy-delay) backwards;
   }
   .panel-sequence.panel-mask:focus-within::before {transform:scaleX(1);transition-duration:0s}
   .panel-sequence.panel-mask:focus-within > * {opacity:1!important;translate:none!important}
 
   @keyframes panel-copy-in {
-    from {opacity:0;translate:var(--panel-copy-translate,0 6px)}
+    from {opacity:0;translate:var(--panel-copy-translate,0 var(--text-rise))}
     to {opacity:1;translate:none}
   }
 }
